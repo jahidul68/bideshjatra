@@ -22,7 +22,7 @@
 window.APP_DATA = {
 
   META: {
-    lastUpdated: "2026-11-28",
+    lastUpdated: "2026-11-29",
     version: "0.2 (পরীক্ষামূলক)",
     // Put the public link here once hosted (used by the Share button)
     siteUrl: "https://dalalnaki.com",
@@ -683,6 +683,8 @@ window.APP_DATA = {
   // date = "YYYY-MM-DD". The app hides anything older than 30 days automatically.
   // Add a new item at the top each week or month: headline as printed, outlet, link. Do not paste article text.
   NEWS: [
+    { date: "2026-11-27", title: "Cost-free migration to Malaysia: 103 of 112 workers in first batch arrive", outlet: "বিডিনিউজ টোয়েন্টিফোর ডটকম", tag: "মালয়েশিয়া",
+      url: "https://bdnews24.com/diaspora/t0pgco5ii9" },
     { date: "2026-11-27", title: "‘কর্মী প্রেরণে অনিয়মে রিক্রুটিং এজেন্সির বিরুদ্ধে কঠোর ব্যবস্থা’", outlet: "বাংলাদেশ প্রতিদিন", tag: "রিক্রুটিং এজেন্সি",
       url: "https://bd-pratidin.com/minister-speech/2026/11/27/1331622" },
     { date: "2026-11-27", title: "MWN backs BOESL-DHL zero-cost recruitment, urges probe into alleged irregularities", outlet: "দ্য বিজনেস স্ট্যান্ডার্ড", tag: "মালয়েশিয়া",
