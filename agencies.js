@@ -1,5 +1,5 @@
-/* Snapshot of the official BMET agency list, taken 2026-11-28. Rows: [RL, name, status, expiry]. Rebuild with tools/update-agencies.ps1 */
-window.AGENCY_LIST = { date: "2026-11-28", rows: [
+/* Snapshot of the official BMET agency list, taken 2026-11-29. Rows: [RL, name, status, expiry]. Rebuild with tools/update-agencies.ps1 */
+window.AGENCY_LIST = { date: "2026-11-29", rows: [
 ["2058","Job Wheels","expired","2025-05-19"],
 ["1857","1 Plus Overseas Limited","active","2027-03-01"],
 ["2889","2PLUS OVERSEAS LTD","active","2029-02-07"],
@@ -539,7 +539,7 @@ window.AGENCY_LIST = { date: "2026-11-28", rows: [
 ["1142","CONCEPT AIR TRAVEL AND TOURS LTD","active","2026-12-31"],
 ["0818","CONFIDENCE INTERNATIONAL","active","2028-12-31"],
 ["2962","CONFIDER INTERNATIONAL OVESEAS","active","2029-03-14"],
-["2709","CONTINENTAL MANPOWER LIMITED","active","2026-11-28"],
+["2709","CONTINENTAL MANPOWER LIMITED","active","2026-11-29"],
 ["2868","COSMIC OVERSEAS","active","2029-02-23"],
 ["2059","COUNTRY ROAD INTERNATIONAL","active","2028-05-23"],
 ["0085","COX'S BAZAR OVERSEAS","active","2028-12-31"],
@@ -2231,6 +2231,7 @@ window.AGENCY_LIST = { date: "2026-11-28", rows: [
 ["0659","POPULAR TRADE INTERNATIONAL","expired","2025-12-31"],
 ["1338","PORTCITY INTERNATIONAL LIMITED","active","2028-06-21"],
 ["1928","PR OVERSEAS LTD","cancelled","2027-10-12"],
+["3028","PRANTIK SHAKTI LIMITED","active","2029-11-07"],
 ["0310","PRANTIK TRAVELS & TOURISM LTD","active","2028-12-31"],
 ["2414","PRANTO DIGONTO INTERNATIONAL","active","2029-02-03"],
 ["0595","PRIME OVERSEAS LIMITED","active","2028-12-31"],
@@ -2646,7 +2647,7 @@ window.AGENCY_LIST = { date: "2026-11-28", rows: [
 ["2432","TARAF INTERNATIONAL","active","2029-05-02"],
 ["2588","TARIB INTERNATIONAL","active","2029-08-19"],
 ["2908","TARIF OVERSEAS LIMITED","active","2029-02-02"],
-["2635","TASHIRA OVERSEAS","expired","2026-10-19"],
+["2635","TASHIRA OVERSEAS","active","2029-10-18"],
 ["0889","TASLIM AIR INTERNATIONAL","active","2028-12-31"],
 ["2013","TASNIM ENTERPRISE","active","2028-03-22"],
 ["2921","TAWSIF TRADE INTERNATIONAL","active","2029-02-04"],
@@ -2717,7 +2718,7 @@ window.AGENCY_LIST = { date: "2026-11-28", rows: [
 ["1985","TOHA TAWWAB INTERNATIONAL","active","2028-01-15"],
 ["1126","TOTAL MANAGEMENT & SERVICES LTD.","active","2028-12-31"],
 ["2762","TR OVERSEAS","active","2027-02-27"],
-["2204","TRAINED MANPOWER RECRUITING AGENCY","expired","2025-11-13"],
+["2204","TRAINED MANPOWER RECRUITING AGENCY","active","2028-11-12"],
 ["1437","TRAVELOID INTERNATIONAL","active","2029-02-15"],
 ["1468","TRAVELS KING INTERNATIONAL","active","2029-07-17"],
 ["1880","TRAXCOMM ASSOCIATES LTD","active","2027-03-14"],
