@@ -483,5 +483,6 @@ window.APP_DATA_EN = {
   "পর্তুগালের ভিসার আশায় ভারতে গিয়ে খোয়ালেন ৯ লাখ ৭০ হাজার টাকা, দেশে ফিরে সীমান্তে আটক": "Hoping for a Portugal visa, they lost Tk 9.7 lakh in India and were detained at the border on return",
   "‘কর্মী প্রেরণে অনিয়মে রিক্রুটিং এজেন্সির বিরুদ্ধে কঠোর ব্যবস্থা’": "‘Strict action against recruiting agencies over irregularities in sending workers’",
   "রিক্রুটিং এজেন্সি": "Recruiting agency",
-  "আটকে আছে সাব-এজেন্ট নিবন্ধন, অনিয়ন্ত্রিত দালালদের হাতে জিম্মি প্রবাসী কর্মীরা": "Sub-agent registration stalls, leaving migrant workers at the mercy of unregulated brokers"
+  "আটকে আছে সাব-এজেন্ট নিবন্ধন, অনিয়ন্ত্রিত দালালদের হাতে জিম্মি প্রবাসী কর্মীরা": "Sub-agent registration stalls, leaving migrant workers at the mercy of unregulated brokers",
+  "লিবিয়ার পূর্বাঞ্চলে ইউরোপগামী ৩২ বাংলাদেশি আটকের খবর": "32 Europe-bound Bangladeshis reported detained in eastern Libya"
 };

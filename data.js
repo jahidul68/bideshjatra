@@ -22,7 +22,7 @@
 window.APP_DATA = {
 
   META: {
-    lastUpdated: "2026-11-30",
+    lastUpdated: "2026-12-01",
     version: "0.2 (পরীক্ষামূলক)",
     // Put the public link here once hosted (used by the Share button)
     siteUrl: "https://dalalnaki.com",
@@ -683,6 +683,8 @@ window.APP_DATA = {
   // date = "YYYY-MM-DD". The app hides anything older than 30 days automatically.
   // Add a new item at the top each week or month: headline as printed, outlet, link. Do not paste article text.
   NEWS: [
+    { date: "2026-11-30", title: "লিবিয়ার পূর্বাঞ্চলে ইউরোপগামী ৩২ বাংলাদেশি আটকের খবর", outlet: "বিডিনিউজ টোয়েন্টিফোর ডটকম", tag: "লিবিয়া",
+      url: "https://bangla.bdnews24.com/probash/91ibgqfgjd" },
     { date: "2026-11-29", title: "আটকে আছে সাব-এজেন্ট নিবন্ধন, অনিয়ন্ত্রিত দালালদের হাতে জিম্মি প্রবাসী কর্মীরা", outlet: "দ্য বিজনেস স্ট্যান্ডার্ড", tag: "দালাল",
       url: "https://www.tbsnews.net/bangla/bangladesh/news-details-572046" },
     { date: "2026-11-27", title: "Cost-free migration to Malaysia: 103 of 112 workers in first batch arrive", outlet: "বিডিনিউজ টোয়েন্টিফোর ডটকম", tag: "মালয়েশিয়া",
