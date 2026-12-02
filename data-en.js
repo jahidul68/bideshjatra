@@ -484,5 +484,8 @@ window.APP_DATA_EN = {
   "‘কর্মী প্রেরণে অনিয়মে রিক্রুটিং এজেন্সির বিরুদ্ধে কঠোর ব্যবস্থা’": "‘Strict action against recruiting agencies over irregularities in sending workers’",
   "রিক্রুটিং এজেন্সি": "Recruiting agency",
   "আটকে আছে সাব-এজেন্ট নিবন্ধন, অনিয়ন্ত্রিত দালালদের হাতে জিম্মি প্রবাসী কর্মীরা": "Sub-agent registration stalls, leaving migrant workers at the mercy of unregulated brokers",
-  "লিবিয়ার পূর্বাঞ্চলে ইউরোপগামী ৩২ বাংলাদেশি আটকের খবর": "32 Europe-bound Bangladeshis reported detained in eastern Libya"
+  "লিবিয়ার পূর্বাঞ্চলে ইউরোপগামী ৩২ বাংলাদেশি আটকের খবর": "32 Europe-bound Bangladeshis reported detained in eastern Libya",
+  "সৌদিতে বিদেশি কর্মী নিয়োগ বিধি ভাঙলে বড় জরিমানা, নতুন নিয়ম চালু": "Heavy fines for breaking foreign-worker hiring rules in Saudi Arabia as new rule takes effect",
+  "বিদেশে পাঠানোর নামে সিলেটে কোটি কোটি টাকা হাতিয়ে নিচ্ছে দালাল চক্র": "Broker rings in Sylhet taking crores of taka with promises of sending people abroad",
+  "দৈনিক সংগ্রাম": "The Daily Sangram"
 };
