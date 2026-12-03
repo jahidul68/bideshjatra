@@ -22,7 +22,7 @@
 window.APP_DATA = {
 
   META: {
-    lastUpdated: "2026-12-02",
+    lastUpdated: "2026-12-03",
     version: "0.2 (পরীক্ষামূলক)",
     // Put the public link here once hosted (used by the Share button)
     siteUrl: "https://dalalnaki.com",
@@ -683,6 +683,8 @@ window.APP_DATA = {
   // date = "YYYY-MM-DD". The app hides anything older than 30 days automatically.
   // Add a new item at the top each week or month: headline as printed, outlet, link. Do not paste article text.
   NEWS: [
+    { date: "2026-12-01", title: "Sold, traded and tortured", outlet: "দ্য ডেইলি স্টার", tag: "কম্বোডিয়া",
+      url: "https://www.thedailystar.net/news/bangladesh/news/sold-traded-and-tortured-4337221" },
     { date: "2026-12-01", title: "সৌদিতে বিদেশি কর্মী নিয়োগ বিধি ভাঙলে বড় জরিমানা, নতুন নিয়ম চালু", outlet: "চ্যানেল আই অনলাইন", tag: "সৌদি আরব",
       url: "https://www.channelionline.com/saudi-expat-employment-penalty-reminder/" },
     { date: "2026-11-30", title: "লিবিয়ার পূর্বাঞ্চলে ইউরোপগামী ৩২ বাংলাদেশি আটকের খবর", outlet: "বিডিনিউজ টোয়েন্টিফোর ডটকম", tag: "লিবিয়া",
@@ -731,9 +733,7 @@ window.APP_DATA = {
     { date: "2026-11-09", title: "ঋণ নিয়ে রাশিয়ায় যাওয়া তরুণদের পাঠানো হয় ইউক্রেন যুদ্ধের ফ্রন্টলাইনে", outlet: "আমার দেশ", tag: "রাশিয়া",
       url: "https://dailyamardesh.com/national/amd0f4x4lhnx5" },
     { date: "2026-11-04", title: "মন্ত্রণালয়ের অনুমোদন ছাড়া কর্মী পাঠানো যাবে না যে ১২ দেশে", outlet: "ঢাকা মেইল", tag: "নতুন নিয়ম",
-      url: "https://dhakamail.com/national/340986" },
-    { date: "2026-11-02", title: "পাসপোর্টের ৭ ‘দালালকে’ বিভিন্ন মেয়াদে সাজা", outlet: "বাংলা ট্রিবিউন", tag: "দালাল",
-      url: "https://banglatribune.com/law-and-crime/978319/%E0%A6%AA%E0%A6%BE%E0%A6%B8%E0%A6%AA%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%E0%A7%87%E0%A6%B0-%E0%A7%AD-%E2%80%98%E0%A6%A6%E0%A6%BE%E0%A6%B2%E0%A6%BE%E0%A6%B2%E0%A6%95%E0%A7%87%E2%80%99-%E0%A6%AC%E0%A6%BF%E0%A6%AD%E0%A6%BF%E0%A6%A8%E0%A7%8D%E0%A6%A8-%E0%A6%AE%E0%A7%87%E0%A7%9F%E0%A6%BE%E0%A6%A6%E0%A7%87-%E0%A6%B8%E0%A6%BE%E0%A6%9C%E0%A6%BE" }
+      url: "https://dhakamail.com/national/340986" }
   ],
   NEWS_SEARCH_URL: "https://www.google.com/search?tbm=nws&tbs=qdr:m&q=%E0%A6%AC%E0%A6%BF%E0%A6%AE%E0%A6%BE%E0%A6%A8%E0%A6%AC%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%B0+%E0%A6%A6%E0%A6%BE%E0%A6%B2%E0%A6%BE%E0%A6%B2+%E0%A6%AA%E0%A7%8D%E0%A6%B0%E0%A6%A4%E0%A6%BE%E0%A6%B0%E0%A6%A3%E0%A6%BE",
 
