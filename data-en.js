@@ -487,5 +487,7 @@ window.APP_DATA_EN = {
   "লিবিয়ার পূর্বাঞ্চলে ইউরোপগামী ৩২ বাংলাদেশি আটকের খবর": "32 Europe-bound Bangladeshis reported detained in eastern Libya",
   "সৌদিতে বিদেশি কর্মী নিয়োগ বিধি ভাঙলে বড় জরিমানা, নতুন নিয়ম চালু": "Heavy fines for breaking foreign-worker hiring rules in Saudi Arabia as new rule takes effect",
   "বিদেশে পাঠানোর নামে সিলেটে কোটি কোটি টাকা হাতিয়ে নিচ্ছে দালাল চক্র": "Broker rings in Sylhet taking crores of taka with promises of sending people abroad",
-  "দৈনিক সংগ্রাম": "The Daily Sangram"
+  "দৈনিক সংগ্রাম": "The Daily Sangram",
+  "জনশক্তি রপ্তানি নিয়ে নতুন করে ভাবতে হবে": "Manpower exports need a rethink",
+  "শ্রমবাজার": "Labour market"
 };

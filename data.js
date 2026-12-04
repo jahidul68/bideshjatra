@@ -22,7 +22,7 @@
 window.APP_DATA = {
 
   META: {
-    lastUpdated: "2026-12-03",
+    lastUpdated: "2026-12-04",
     version: "0.2 (পরীক্ষামূলক)",
     // Put the public link here once hosted (used by the Share button)
     siteUrl: "https://dalalnaki.com",
@@ -683,6 +683,8 @@ window.APP_DATA = {
   // date = "YYYY-MM-DD". The app hides anything older than 30 days automatically.
   // Add a new item at the top each week or month: headline as printed, outlet, link. Do not paste article text.
   NEWS: [
+    { date: "2026-12-03", title: "জনশক্তি রপ্তানি নিয়ে নতুন করে ভাবতে হবে", outlet: "বাংলাদেশ প্রতিদিন", tag: "শ্রমবাজার",
+      url: "https://bd-pratidin.com/first-page/2026/12/03/1333940" },
     { date: "2026-12-01", title: "Sold, traded and tortured", outlet: "দ্য ডেইলি স্টার", tag: "কম্বোডিয়া",
       url: "https://www.thedailystar.net/news/bangladesh/news/sold-traded-and-tortured-4337221" },
     { date: "2026-12-01", title: "সৌদিতে বিদেশি কর্মী নিয়োগ বিধি ভাঙলে বড় জরিমানা, নতুন নিয়ম চালু", outlet: "চ্যানেল আই অনলাইন", tag: "সৌদি আরব",
