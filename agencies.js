@@ -1,5 +1,5 @@
-/* Snapshot of the official BMET agency list, taken 2026-12-03. Rows: [RL, name, status, expiry]. Rebuild with tools/update-agencies.ps1 */
-window.AGENCY_LIST = { date: "2026-12-03", rows: [
+/* Snapshot of the official BMET agency list, taken 2026-12-04. Rows: [RL, name, status, expiry]. Rebuild with tools/update-agencies.ps1 */
+window.AGENCY_LIST = { date: "2026-12-04", rows: [
 ["2058","Job Wheels","expired","2025-05-19"],
 ["1857","1 Plus Overseas Limited","active","2027-03-01"],
 ["2889","2PLUS OVERSEAS LTD","active","2029-02-07"],
@@ -77,7 +77,7 @@ window.AGENCY_LIST = { date: "2026-12-03", rows: [
 ["1912","AKHI INTERNATIONAL","active","2027-10-04"],
 ["0797","AKHWAN TRADE INTERNATIONAL LIMITED","active","2028-12-31"],
 ["1354","AKIJ RECRUITING SERVICE","active","2028-08-01"],
-["1834","AKLIMA OVERSEAS","active","2027-02-03"],
+["1834","AKLIMA OVERSEAS","active","2030-02-03"],
 ["1625","AKOTA INTERNATIONAL LTD.","active","2027-12-19"],
 ["1848","AKTER RECRUITING AGENCY","active","2027-02-25"],
 ["1845","AL ABED OVERSEAS LTD.","active","2027-02-21"],
@@ -587,7 +587,7 @@ window.AGENCY_LIST = { date: "2026-12-03", rows: [
 ["0945","DESHARI INTERNATIONAL PVT. LTD","active","2028-12-31"],
 ["2031","DHAKA INTERNATIONAL OVERSEAS","active","2028-03-02"],
 ["2882","DHAKA PACIFIC LIMITED","active","2029-02-22"],
-["2088","DHANSHIRI OVERSEAS LTD","active","2028-07-04"],
+["2088","DHANSHIRI OVERSEAS LTD","server locked","2028-07-04"],
 ["1174","DHRUBO TRADERS (PVT) LTD.","active","2026-12-31"],
 ["1260","DIAMOND OVERSEAS LIMITED","active","2028-12-31"],
 ["0767","DIAMOND STAR RESEARCH BUREAU","active","2028-12-31"],
@@ -719,7 +719,7 @@ window.AGENCY_LIST = { date: "2026-12-03", rows: [
 ["1887","FRESH MANPOWER EXPORT LIMITED","active","2027-08-17"],
 ["0635","FRIENDS OVERSEAS","active","2028-12-31"],
 ["3017","FRIENDS RECRUITMENT WORLD","active","2029-04-08"],
-["2715","FRK OVERSEAS","active","2026-12-03"],
+["2715","FRK OVERSEAS","expired","2026-12-03"],
 ["1293","FUJITA OVERSEAS","active","2027-12-16"],
 ["0217","FULESHWARY TRADE INTERNATIONAL LTD.","active","2028-12-31"],
 ["1196","FUTURE INTERNATIONAL","active","2028-12-31"],
@@ -1002,7 +1002,7 @@ window.AGENCY_LIST = { date: "2026-12-03", rows: [
 ["0573","Kiswa Enterprise Ltd","active","2028-12-31"],
 ["2657","Korotowa Asia Overseas","active","2028-12-08"],
 ["0236","Kota Bangladesh Company Ltd.","cancelled","2027-08-29"],
-["0233","Kushiara Trading International Ltd","suspended","2028-12-31"],
+["0233","Kushiara Trading International Ltd","active","2028-12-31"],
 ["0708","LABBAIK INTERNATIONAL","active","2028-12-31"],
 ["1992","LAMIA HUMAN RESOURCES DEVELOPMENT","active","2028-01-15"],
 ["0539","LANDMARK NETWORK","active","2028-12-31"],
