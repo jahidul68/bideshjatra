@@ -22,7 +22,7 @@
 window.APP_DATA = {
 
   META: {
-    lastUpdated: "2026-12-04",
+    lastUpdated: "2026-12-05",
     version: "0.2 (পরীক্ষামূলক)",
     // Put the public link here once hosted (used by the Share button)
     siteUrl: "https://dalalnaki.com",
@@ -683,6 +683,8 @@ window.APP_DATA = {
   // date = "YYYY-MM-DD". The app hides anything older than 30 days automatically.
   // Add a new item at the top each week or month: headline as printed, outlet, link. Do not paste article text.
   NEWS: [
+    { date: "2026-12-02", title: "ওয়েবসাইট ক্লোন করে চাকরির প্রলোভন দেখিয়ে ‘৪০ লাখ টাকা আত্মসাৎ’: গ্রেপ্তার ২", outlet: "বিডিনিউজ টোয়েন্টিফোর ডটকম", tag: "অনলাইন চাকরি প্রতারণা",
+      url: "https://bangla.bdnews24.com/bangladesh/sw10zwdsf8" },
     { date: "2026-12-03", title: "জনশক্তি রপ্তানি নিয়ে নতুন করে ভাবতে হবে", outlet: "বাংলাদেশ প্রতিদিন", tag: "শ্রমবাজার",
       url: "https://bd-pratidin.com/first-page/2026/12/03/1333940" },
     { date: "2026-12-01", title: "Sold, traded and tortured", outlet: "দ্য ডেইলি স্টার", tag: "কম্বোডিয়া",
@@ -733,9 +735,7 @@ window.APP_DATA = {
     { date: "2026-11-10", title: "প্রতারণার মাধ্যমে ২৫ লাখ টাকা আত্মসাৎ, গ্রেফতার আরও ২", outlet: "ঢাকা মেইল", tag: "অনলাইন চাকরি প্রতারণা",
       url: "https://dhakamail.com/national/342120" },
     { date: "2026-11-09", title: "ঋণ নিয়ে রাশিয়ায় যাওয়া তরুণদের পাঠানো হয় ইউক্রেন যুদ্ধের ফ্রন্টলাইনে", outlet: "আমার দেশ", tag: "রাশিয়া",
-      url: "https://dailyamardesh.com/national/amd0f4x4lhnx5" },
-    { date: "2026-11-04", title: "মন্ত্রণালয়ের অনুমোদন ছাড়া কর্মী পাঠানো যাবে না যে ১২ দেশে", outlet: "ঢাকা মেইল", tag: "নতুন নিয়ম",
-      url: "https://dhakamail.com/national/340986" }
+      url: "https://dailyamardesh.com/national/amd0f4x4lhnx5" }
   ],
   NEWS_SEARCH_URL: "https://www.google.com/search?tbm=nws&tbs=qdr:m&q=%E0%A6%AC%E0%A6%BF%E0%A6%AE%E0%A6%BE%E0%A6%A8%E0%A6%AC%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%B0+%E0%A6%A6%E0%A6%BE%E0%A6%B2%E0%A6%BE%E0%A6%B2+%E0%A6%AA%E0%A7%8D%E0%A6%B0%E0%A6%A4%E0%A6%BE%E0%A6%B0%E0%A6%A3%E0%A6%BE",
 

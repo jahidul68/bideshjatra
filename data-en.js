@@ -489,5 +489,6 @@ window.APP_DATA_EN = {
   "বিদেশে পাঠানোর নামে সিলেটে কোটি কোটি টাকা হাতিয়ে নিচ্ছে দালাল চক্র": "Broker rings in Sylhet taking crores of taka with promises of sending people abroad",
   "দৈনিক সংগ্রাম": "The Daily Sangram",
   "জনশক্তি রপ্তানি নিয়ে নতুন করে ভাবতে হবে": "Manpower exports need a rethink",
-  "শ্রমবাজার": "Labour market"
+  "শ্রমবাজার": "Labour market",
+  "ওয়েবসাইট ক্লোন করে চাকরির প্রলোভন দেখিয়ে ‘৪০ লাখ টাকা আত্মসাৎ’: গ্রেপ্তার ২": "Job lure via cloned website, 'Tk 40 lakh embezzled': 2 arrested"
 };
