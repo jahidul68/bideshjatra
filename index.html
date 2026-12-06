@@ -1318,8 +1318,12 @@ async function makeCard(it){
     <div class="src">${canFile ? T('শেয়ার চাপলে Facebook, WhatsApp বা অন্য অ্যাপ বেছে নিন।','Tap share, then pick Facebook, WhatsApp or another app.') : T('ছবিটি ডাউনলোড করে Facebook বা WhatsApp-এ পোস্ট করুন।','Download the image and post it on Facebook or WhatsApp.')}</div>
     <button class="btn ghost" type="button" id="pcclose">${T('বন্ধ করুন','Close')}</button></div>`;
   ov.hidden = false;
-  const close = () => { ov.hidden = true; ov.innerHTML = ''; URL.revokeObjectURL(url); };
+  const back = document.activeElement;
+  const onKey = e => { if(e.key === 'Escape') close(); };
+  const close = () => { ov.hidden = true; ov.innerHTML = ''; URL.revokeObjectURL(url); document.removeEventListener('keydown', onKey); if(back && back.focus) back.focus(); };
+  document.addEventListener('keydown', onKey);
   document.getElementById('pcclose').onclick = close;
+  (document.getElementById('pcshare') || document.getElementById('pcclose')).focus();
   ov.onclick = e => { if(e.target === ov) close(); };
   const sb = document.getElementById('pcshare');
   if(sb) sb.onclick = async () => { try{ await navigator.share({files:[file], title: it.title, text: it.title + '\n' + (it.kind === 'upd' ? it.url : siteBase())}); }catch(e){} };
