@@ -31,7 +31,7 @@ else if(!location.hash){if(gt==='study')location.replace('/porashona/');else if(
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@500;600;700;800&family=Noto+Sans+Bengali:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
 /* Layout: one narrow mobile column, like a checklist booklet a family can pass around; status shown as passport-style stamps. */
 :root{
@@ -848,6 +848,87 @@ html.gate-on .gate{display:flex}
 .trackb{height:42px;padding:0 12px;border-radius:6px;background:color-mix(in srgb,var(--pen) 12%,transparent);color:var(--pen);display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:15px;text-decoration:none;flex:none}
 .trackb svg{width:20px;height:20px}
 @media (max-width:420px){.trackb{flex-direction:column;justify-content:center;gap:0;padding:0 6px;font-size:11px;line-height:1.2}.trackb svg{width:18px;height:18px}}
+
+/* ===== v3 "Nakshi kantha": the quilt every Bangladeshi home has. Flag green, turmeric thread, running-stitch seams.
+   One signature (the stitch); everything else stays quiet so the money, licence and warning text keep the spotlight. ===== */
+:root{
+  --paper:#edf3ef; --card:#ffffff; --ink:#102119; --muted:#4f6159; --line:#d2ded7;
+  --brand:#006a4e; --brand-deep:#00452f; --brand-ink:#ffffff; --brand-soft:#dcefe6;
+  --stamp:#c22f28; --stamp-soft:#fbe5e2;
+  --thread:#e2a224; --thread-soft:#fbf0d6;
+  --display:'Anek Bangla','Noto Sans Bengali',system-ui,sans-serif;
+  --r:14px;
+  --sh:0 1px 1px rgba(0,69,47,.04),0 4px 14px -4px rgba(0,69,47,.12);
+  --sh2:0 2px 4px rgba(0,69,47,.06),0 14px 32px -8px rgba(0,69,47,.22);
+  --stitch:repeating-linear-gradient(90deg,var(--thread) 0 9px,transparent 9px 15px);
+  --motif:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44' fill='none' stroke='%23006a4e' stroke-width='1.6' stroke-linecap='round' stroke-dasharray='3 3' opacity='.10'%3E%3Cpath d='M22 8l7 14-7 14-7-14z'/%3E%3Cpath d='M0 22h7M37 22h7M22 0v4M22 40v4'/%3E%3C/svg%3E");
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#0c1612; --card:#14211b; --ink:#e7efea; --muted:#9cb0a6; --line:#26372f;
+  --brand:#4fc79b; --brand-deep:#0f3a2c; --brand-ink:#04201a; --brand-soft:#16372b;
+  --stamp:#ff8478; --stamp-soft:#3b1c19; --thread:#e8b54a; --thread-soft:#3a2d10;
+  --sh:0 1px 2px rgba(0,0,0,.35); --sh2:0 6px 22px rgba(0,0,0,.4);
+  --motif:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44' fill='none' stroke='%234fc79b' stroke-width='1.6' stroke-linecap='round' stroke-dasharray='3 3' opacity='.09'%3E%3Cpath d='M22 8l7 14-7 14-7-14z'/%3E%3Cpath d='M0 22h7M37 22h7M22 0v4M22 40v4'/%3E%3C/svg%3E")}}
+:root[data-theme="dark"]{
+  --paper:#0c1612; --card:#14211b; --ink:#e7efea; --muted:#9cb0a6; --line:#26372f;
+  --brand:#4fc79b; --brand-deep:#0f3a2c; --brand-ink:#04201a; --brand-soft:#16372b;
+  --stamp:#ff8478; --stamp-soft:#3b1c19; --thread:#e8b54a; --thread-soft:#3a2d10;
+  --sh:0 1px 2px rgba(0,0,0,.35); --sh2:0 6px 22px rgba(0,0,0,.4);
+  --motif:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44' fill='none' stroke='%234fc79b' stroke-width='1.6' stroke-linecap='round' stroke-dasharray='3 3' opacity='.09'%3E%3Cpath d='M22 8l7 14-7 14-7-14z'/%3E%3Cpath d='M0 22h7M37 22h7M22 0v4M22 40v4'/%3E%3C/svg%3E")}
+
+/* headlines: Anek Bangla, rounder and friendlier; Bangla digits inside headings follow the heading face */
+h1,h2,h3,.brand,.money,.big b,.path .lbl b{font-family:var(--display)}
+h1 span.d,h2 span.d,h3 span.d,.money span.d,.big b span.d{font-family:var(--display)!important}
+h1{letter-spacing:-.01em}
+.hero h1{font-weight:800;line-height:1.14}
+.sec h2,.news h2,.trip .th h2,.lghead h2{font-weight:700}
+
+/* masthead: white band, green seam, turmeric running stitch under it */
+.bar{border-bottom:3px solid var(--brand);position:sticky}
+.bar::after{content:"";position:absolute;left:0;right:0;bottom:-8px;height:2px;background:var(--stitch);pointer-events:none}
+.brand{border-radius:8px}
+
+/* a faint quilt pattern behind the top of each page, fading into plain paper so reading is never disturbed */
+main{position:relative;isolation:isolate}
+main::before{content:"";position:absolute;inset:0 0 auto;height:420px;z-index:-1;background:var(--motif);
+  -webkit-mask:linear-gradient(#000 0,#000 30%,transparent 100%);mask:linear-gradient(#000 0,#000 30%,transparent 100%)}
+
+/* cards: softer corners, green-tinted shadow */
+.sec,.trip,.news,.ckey:not(.jumpbar),.lgtop,.fold,.pace{border-color:var(--line)}
+.btn{border-radius:12px}
+.search,.rlwrap,.lgf input,.lgf select,.lgf textarea,.mdist{border-radius:12px}
+
+/* the main step: solid flag green with a stitched inner border, like a kantha patch */
+.big.main{background:var(--brand);border-color:var(--brand);position:relative}
+.big.main::after{content:"";position:absolute;inset:6px;border:1.5px dashed color-mix(in srgb,var(--thread) 85%,transparent);border-radius:calc(var(--r) - 5px);pointer-events:none}
+.big .num{font-family:var(--display)}
+
+/* stitched tops instead of solid colour bars */
+.trip,.news,.lgtop{border-top-width:1px;position:relative;overflow:hidden}
+.trip::before,.news::before,.lgtop::before{content:"";position:absolute;left:0;right:0;top:0;height:5px;background:var(--brand)}
+.news::before{background:var(--stamp)}
+.trip.invite::before{background:var(--thread)}
+.trip::after,.news::after,.lgtop::after{content:"";position:absolute;left:12px;right:12px;top:9px;height:2px;background:var(--stitch);opacity:.9}
+.trip,.news,.lgtop{padding-top:22px}
+
+/* list dividers read as thread, not hairline */
+.news li,.fee,.pays li{border-bottom-style:dashed;border-bottom-width:1.5px}
+
+/* live counter: number in the heading face, small stitched track for the plane */
+.pace .cnt{font-family:var(--display);font-weight:800}
+.pace .flight::before{border-top:2px dashed color-mix(in srgb,var(--thread) 70%,var(--line))}
+
+/* bottom tabs: stitch along the top edge */
+.tabs{position:fixed}
+.tabs::before{content:"";position:absolute;left:0;right:0;top:4px;height:2px;background:var(--stitch);opacity:.55}
+.tabs a[aria-current="page"] .ic{background:var(--brand);color:var(--brand-ink)}
+
+/* welcome gate: pattern behind, stitched seam above each label */
+.gate{background:var(--paper) var(--motif)}
+.path{border-radius:20px}
+.path .lbl{position:relative}
+.path .lbl::before{content:"";position:absolute;left:14px;right:14px;top:6px;height:2px;background:var(--stitch)}
+.path .lbl{padding-top:18px}
 </style>
 
 <script type="application/ld+json">
