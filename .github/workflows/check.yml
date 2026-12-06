@@ -1,0 +1,24 @@
+name: Check site
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Data files, links, flags and manifest
+        run: node tools/check-site.js
+      - name: Every Bangla text has an English translation
+        run: node tools/check-en.js
