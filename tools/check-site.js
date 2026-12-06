@@ -1,0 +1,64 @@
+// Quick health check for the whole site. Run from the repo folder:  node tools/check-site.js
+// Checks that every data file loads, the manifest is valid JSON, and every local file
+// that a page links to (src= / href=) really exists. Exits with 1 if anything is wrong.
+const fs = require('fs');
+const path = require('path');
+const ROOT = path.join(__dirname, '..');
+const problems = [];
+
+// 1. Data files must load without errors.
+global.window = {};
+for (const f of ['data.js', 'data-en.js', 'agencies.js', 'map-geo.js', 'porashona/data-study.js']) {
+  try { require(path.join(ROOT, f)); }
+  catch (e) { problems.push(`${f}: does not load — ${e.message}`); }
+}
+if (!window.APP_DATA) problems.push('data.js: window.APP_DATA is missing');
+
+// 2. Manifest must be valid JSON and its icons must exist.
+try {
+  const m = JSON.parse(fs.readFileSync(path.join(ROOT, 'manifest.webmanifest'), 'utf8'));
+  for (const icon of m.icons || [])
+    if (!fs.existsSync(path.join(ROOT, icon.src))) problems.push(`manifest: icon ${icon.src} not found`);
+} catch (e) { problems.push(`manifest.webmanifest: ${e.message}`); }
+
+// 3. Every local src/href in the HTML pages must point to a real file.
+const pages = ['index.html', '404.html', 'kaj/index.html', 'porashona/index.html'];
+for (const page of pages) {
+  const file = path.join(ROOT, page);
+  if (!fs.existsSync(file)) continue;
+  const html = fs.readFileSync(file, 'utf8');
+  for (const [, ref] of html.matchAll(/\b(?:src|href)="([^"]+)"/g)) {
+    if (/^(https?:|mailto:|tel:|#|data:|javascript:)/.test(ref) || ref.includes('${')) continue;
+    const clean = ref.split(/[?#]/)[0];
+    if (!clean) continue;
+    const target = clean.startsWith('/')
+      ? path.join(ROOT, clean)
+      : path.join(path.dirname(file), clean);
+    const ok = fs.existsSync(target) &&
+      (!fs.statSync(target).isDirectory() || fs.existsSync(path.join(target, 'index.html')));
+    if (!ok) problems.push(`${page}: link to "${ref}" — file not found`);
+  }
+}
+
+// 4. Every country must have a flag picture.
+const home = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+const flagMap = (home.match(/const FLAG_CODE = (\{[^;]*\});/) || [])[1];
+if (flagMap && window.APP_DATA) {
+  const FLAG_CODE = Function('return ' + flagMap)();
+  for (const c of window.APP_DATA.COUNTRIES || []) {
+    const code = FLAG_CODE[c.id];
+    if (!code) problems.push(`index.html: country "${c.id}" has no entry in FLAG_CODE`);
+    else if (!fs.existsSync(path.join(ROOT, 'flags', code + '.png'))) problems.push(`flags/${code}.png not found (for "${c.id}")`);
+  }
+}
+for (const c of window.STUDY_DATA?.COUNTRIES || []) {
+  if (c.flag && !fs.existsSync(path.join(ROOT, 'porashona', c.flag)))
+    problems.push(`porashona/data-study.js: flag ${c.flag} not found (for "${c.id}")`);
+}
+
+if (problems.length) {
+  console.log(`${problems.length} problem(s) found:\n`);
+  for (const p of problems) console.log('  ✗ ' + p);
+  process.exit(1);
+}
+console.log('Site check passed. 👍');
