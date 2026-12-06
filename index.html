@@ -1309,7 +1309,7 @@ async function makeCard(it){
   x.fillText(T('দালালের কথায় নয়, সরকারি তথ্য যাচাই করে সিদ্ধান্ত নিন',"Decide on official facts, not on a broker's word"), P, addr ? H-100 : H-75);
   if(addr){ x.font = `600 30px ${BODY}`; x.fillText(addr, P, H-50); }
   const blob = await new Promise(r => cv.toBlob(r, 'image/png'));
-  const file = new File([blob], 'bideshjatra-' + it.date + '.png', {type:'image/png'});
+  const file = new File([blob], 'dalalnaki-' + it.date + '.png', {type:'image/png'});
   const url = URL.createObjectURL(blob);
   const ov = document.getElementById('pcov');
   const canFile = navigator.canShare && navigator.canShare({files:[file]});
