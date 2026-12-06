@@ -490,5 +490,6 @@ window.APP_DATA_EN = {
   "দৈনিক সংগ্রাম": "The Daily Sangram",
   "জনশক্তি রপ্তানি নিয়ে নতুন করে ভাবতে হবে": "Manpower exports need a rethink",
   "শ্রমবাজার": "Labour market",
-  "ওয়েবসাইট ক্লোন করে চাকরির প্রলোভন দেখিয়ে ‘৪০ লাখ টাকা আত্মসাৎ’: গ্রেপ্তার ২": "Job lure via cloned website, 'Tk 40 lakh embezzled': 2 arrested"
+  "ওয়েবসাইট ক্লোন করে চাকরির প্রলোভন দেখিয়ে ‘৪০ লাখ টাকা আত্মসাৎ’: গ্রেপ্তার ২": "Job lure via cloned website, 'Tk 40 lakh embezzled': 2 arrested",
+  "‘অস্ট্রেলিয়ায় নেওয়া হবে ৩০ জনকে’, চটকদার বিজ্ঞাপনের ফাঁদে সর্বস্ব খোয়ালেন পোশাকশ্রমিক": "'30 people will be taken to Australia': garment worker loses everything to flashy ad trap"
 };

@@ -22,7 +22,7 @@
 window.APP_DATA = {
 
   META: {
-    lastUpdated: "2026-12-05",
+    lastUpdated: "2026-12-06",
     version: "0.2 (পরীক্ষামূলক)",
     // Put the public link here once hosted (used by the Share button)
     siteUrl: "https://dalalnaki.com",
@@ -683,10 +683,14 @@ window.APP_DATA = {
   // date = "YYYY-MM-DD". The app hides anything older than 30 days automatically.
   // Add a new item at the top each week or month: headline as printed, outlet, link. Do not paste article text.
   NEWS: [
-    { date: "2026-12-02", title: "ওয়েবসাইট ক্লোন করে চাকরির প্রলোভন দেখিয়ে ‘৪০ লাখ টাকা আত্মসাৎ’: গ্রেপ্তার ২", outlet: "বিডিনিউজ টোয়েন্টিফোর ডটকম", tag: "অনলাইন চাকরি প্রতারণা",
-      url: "https://bangla.bdnews24.com/bangladesh/sw10zwdsf8" },
+    { date: "2026-12-05", title: "‘অস্ট্রেলিয়ায় নেওয়া হবে ৩০ জনকে’, চটকদার বিজ্ঞাপনের ফাঁদে সর্বস্ব খোয়ালেন পোশাকশ্রমিক", outlet: "প্রথম আলো", tag: "অস্ট্রেলিয়া",
+      url: "https://www.prothomalo.com/bangladesh/crime/sx0mqb9bxu" },
+    { date: "2026-12-04", title: "‘Don’t know if we’ll return alive’: Bangladeshi workers in Mongolia cry out for help", outlet: "বিডিনিউজ টোয়েন্টিফোর ডটকম", tag: "মঙ্গোলিয়া",
+      url: "https://bdnews24.com/special/pnn4o4zj4i" },
     { date: "2026-12-03", title: "জনশক্তি রপ্তানি নিয়ে নতুন করে ভাবতে হবে", outlet: "বাংলাদেশ প্রতিদিন", tag: "শ্রমবাজার",
       url: "https://bd-pratidin.com/first-page/2026/12/03/1333940" },
+    { date: "2026-12-02", title: "ওয়েবসাইট ক্লোন করে চাকরির প্রলোভন দেখিয়ে ‘৪০ লাখ টাকা আত্মসাৎ’: গ্রেপ্তার ২", outlet: "বিডিনিউজ টোয়েন্টিফোর ডটকম", tag: "অনলাইন চাকরি প্রতারণা",
+      url: "https://bangla.bdnews24.com/bangladesh/sw10zwdsf8" },
     { date: "2026-12-01", title: "Sold, traded and tortured", outlet: "দ্য ডেইলি স্টার", tag: "কম্বোডিয়া",
       url: "https://www.thedailystar.net/news/bangladesh/news/sold-traded-and-tortured-4337221" },
     { date: "2026-12-01", title: "সৌদিতে বিদেশি কর্মী নিয়োগ বিধি ভাঙলে বড় জরিমানা, নতুন নিয়ম চালু", outlet: "চ্যানেল আই অনলাইন", tag: "সৌদি আরব",
