@@ -1,5 +1,5 @@
-/* Snapshot of the official BMET agency list, taken 2026-12-06. Rows: [RL, name, status, expiry]. Rebuild with tools/update-agencies.ps1 */
-window.AGENCY_LIST = { date: "2026-12-06", rows: [
+/* Snapshot of the official BMET agency list, taken 2026-12-07. Rows: [RL, name, status, expiry]. Rebuild with tools/update-agencies.ps1 */
+window.AGENCY_LIST = { date: "2026-12-07", rows: [
 ["2058","Job Wheels","expired","2025-05-19"],
 ["1857","1 Plus Overseas Limited","active","2027-03-01"],
 ["2889","2PLUS OVERSEAS LTD","active","2029-02-07"],
@@ -1934,7 +1934,7 @@ window.AGENCY_LIST = { date: "2026-12-06", rows: [
 ["1676","MISHNAN","active","2028-02-17"],
 ["1211","MITHILA AIR INTERNATIONAL","active","2028-12-31"],
 ["2778","MIZAN SOLUTION SERVICE","active","2027-03-19"],
-["2696","MJM OVERSEAS LTD.","active","2026-12-06"],
+["2696","MJM OVERSEAS LTD.","expired","2026-12-06"],
 ["2151","MKS OVERSEAS LIMITED","active","2028-09-11"],
 ["2138","MM MINA RECRUITING HOUSE","active","2028-08-29"],
 ["0732","MODEL AVIATION SERVICES","active","2028-12-31"],
@@ -2132,7 +2132,7 @@ window.AGENCY_LIST = { date: "2026-12-06", rows: [
 ["2247","NURA OVERSEAS","active","2029-01-16"],
 ["2469","NURE JANNAT OVERSEAS","expired","2026-06-06"],
 ["3019","NURTAJ INTERNATIONAL","active","2029-04-11"],
-["2739","NUSAIRA ASSOCIATE.","active","2027-02-11"],
+["2739","NUSAIRA ASSOCIATE.","active","2030-02-10"],
 ["1429","NUSRAT INTERNATIONAL","active","2029-10-11"],
 ["2571","NUTON SOMOY OVERSEAS LTD","active","2029-06-21"],
 ["2578","NWB OVERSEAS LTD","active","2029-08-23"],
@@ -2568,7 +2568,7 @@ window.AGENCY_LIST = { date: "2026-12-06", rows: [
 ["2955","SUSTAIN OVERSEAS LTD.","active","2029-02-24"],
 ["0885","SV International","active","2028-12-31"],
 ["2519","SWADHINATA OVERSEASE LIMITED","active","2029-06-11"],
-["2460","SWISSLINE OVERSEAS LTD.","expired","2026-05-24"],
+["2460","SWISSLINE OVERSEAS LTD.","active","2029-05-23"],
 ["2515","SYDNEY BANGLA OVERSEAS LTD","active","2029-06-11"],
 ["1406","SYLHET ENTERPRISE LIMITED","active","2028-12-31"],
 ["2741","Sabiqun Employment Services","active","2027-02-11"],
