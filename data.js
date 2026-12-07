@@ -22,7 +22,7 @@
 window.APP_DATA = {
 
   META: {
-    lastUpdated: "2026-12-06",
+    lastUpdated: "2026-12-07",
     version: "0.2 (পরীক্ষামূলক)",
     // Put the public link here once hosted (used by the Share button)
     siteUrl: "https://dalalnaki.com",
@@ -683,6 +683,8 @@ window.APP_DATA = {
   // date = "YYYY-MM-DD". The app hides anything older than 30 days automatically.
   // Add a new item at the top each week or month: headline as printed, outlet, link. Do not paste article text.
   NEWS: [
+    { date: "2026-12-05", title: "ভালো চাকরির প্রলোভন দেখিয়ে ভারতে পাচার, কিশোরীসহ ৬ বাংলাদেশি নারী উদ্ধার", outlet: "বাংলাদেশ প্রতিদিন", tag: "মানবপাচার",
+      url: "https://bd-pratidin.com/international-news/2026/12/05/1334950" },
     { date: "2026-12-05", title: "‘অস্ট্রেলিয়ায় নেওয়া হবে ৩০ জনকে’, চটকদার বিজ্ঞাপনের ফাঁদে সর্বস্ব খোয়ালেন পোশাকশ্রমিক", outlet: "প্রথম আলো", tag: "অস্ট্রেলিয়া",
       url: "https://www.prothomalo.com/bangladesh/crime/sx0mqb9bxu" },
     { date: "2026-12-04", title: "‘Don’t know if we’ll return alive’: Bangladeshi workers in Mongolia cry out for help", outlet: "বিডিনিউজ টোয়েন্টিফোর ডটকম", tag: "মঙ্গোলিয়া",
