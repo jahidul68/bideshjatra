@@ -493,5 +493,6 @@ window.APP_DATA_EN = {
   "ওয়েবসাইট ক্লোন করে চাকরির প্রলোভন দেখিয়ে ‘৪০ লাখ টাকা আত্মসাৎ’: গ্রেপ্তার ২": "Job lure via cloned website, 'Tk 40 lakh embezzled': 2 arrested",
   "‘অস্ট্রেলিয়ায় নেওয়া হবে ৩০ জনকে’, চটকদার বিজ্ঞাপনের ফাঁদে সর্বস্ব খোয়ালেন পোশাকশ্রমিক": "'30 people will be taken to Australia': garment worker loses everything to flashy ad trap",
   "ভালো চাকরির প্রলোভন দেখিয়ে ভারতে পাচার, কিশোরীসহ ৬ বাংলাদেশি নারী উদ্ধার": "Trafficked to India with lure of good jobs: 6 Bangladeshi women including a teenage girl rescued",
-  "মানবপাচার": "Human trafficking"
+  "মানবপাচার": "Human trafficking",
+  "দক্ষ কর্মী": "Skilled workers"
 };
