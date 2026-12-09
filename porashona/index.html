@@ -385,7 +385,7 @@ document.getElementById('foot').innerHTML = `<div>সর্বশেষ যা�
 (function(){
   const btn = document.getElementById('themeb'), root = document.documentElement, mq = matchMedia('(prefers-color-scheme: dark)');
   const isDark = () => root.dataset.theme ? root.dataset.theme === 'dark' : mq.matches;
-  function paint(){ const d = isDark(); root.classList.toggle('isdark', d); btn.setAttribute('aria-label', d ? 'লাইট মোড চালু করুন' : 'ডার্ক মোড চালু করুন'); document.querySelector('meta[name="theme-color"]').content = d ? '#18201c' : '#fbfcfa'; }
+  function paint(){ const d = isDark(); root.classList.toggle('isdark', d); btn.setAttribute('aria-label', d ? 'লাইট মোড চালু করুন' : 'ডার্ক মোড চালু করুন'); document.querySelector('meta[name="theme-color"]').content = getComputedStyle(root).getPropertyValue('--card').trim() || (d ? '#14211b' : '#ffffff'); }
   btn.addEventListener('click', () => { root.dataset.theme = isDark() ? 'light' : 'dark'; store.set('theme', root.dataset.theme); paint(); });
   mq.addEventListener?.('change', paint); paint();
 })();

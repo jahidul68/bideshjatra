@@ -2394,7 +2394,7 @@ if(EN){
     const d = isDark();
     root.classList.toggle('isdark', d);
     btn.setAttribute('aria-label', d ? T('লাইট মোড চালু করুন','Switch to light mode') : T('ডার্ক মোড চালু করুন','Switch to dark mode'));
-    document.querySelector('meta[name="theme-color"]').content = d ? '#18201c' : '#fbfcfa';
+    document.querySelector('meta[name="theme-color"]').content = getComputedStyle(root).getPropertyValue('--card').trim() || (d ? '#14211b' : '#ffffff');
   }
   btn.addEventListener('click', () => { root.dataset.theme = isDark() ? 'light' : 'dark'; store.set('theme', root.dataset.theme); paint(); });
   mq.addEventListener?.('change', paint);
