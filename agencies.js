@@ -1,5 +1,5 @@
-/* Snapshot of the official BMET agency list, taken 2026-12-08. Rows: [RL, name, status, expiry]. Rebuild with tools/update-agencies.ps1 */
-window.AGENCY_LIST = { date: "2026-12-08", rows: [
+/* Snapshot of the official BMET agency list, taken 2026-12-09. Rows: [RL, name, status, expiry]. Rebuild with tools/update-agencies.ps1 */
+window.AGENCY_LIST = { date: "2026-12-09", rows: [
 ["2058","Job Wheels","expired","2025-05-19"],
 ["1857","1 Plus Overseas Limited","active","2027-03-01"],
 ["2889","2PLUS OVERSEAS LTD","active","2029-02-07"],
@@ -484,7 +484,7 @@ window.AGENCY_LIST = { date: "2026-12-08", rows: [
 ["2910","BRS RECRUITEMENT SERVICES","active","2029-02-04"],
 ["2434","BTS OVERSEAS LIMITED","active","2029-05-02"],
 ["2802","BUSHRA & SONS LIMITED","active","2027-04-23"],
-["2377","BWADIP INTERNATIONAL LTD.","expired","2026-03-15"],
+["2377","BWADIP INTERNATIONAL LTD.","server locked","2026-03-15"],
 ["0792","Baladil Amin International","active","2028-12-31"],
 ["2099","Bangladesh Hermain Overseas","active","2028-07-20"],
 ["1557","Bangladesh Human Capital","active","2027-11-27"],
@@ -1169,7 +1169,7 @@ window.AGENCY_LIST = { date: "2026-12-08", rows: [
 ["1623","M/S Global Business Brand","active","2027-12-12"],
 ["0042","M/S Gold Hunt International","active","2028-12-31"],
 ["1487","M/S H A M International Ltd","active","2029-07-25"],
-["1388","M/S H P OVERSEAS LTD","active","2029-01-09"],
+["1388","M/S H P OVERSEAS LTD","server locked","2029-01-09"],
 ["0365","M/S H.M Enterprise","active","2028-12-31"],
 ["2894","M/S HAKIM OVERSEAS","active","2029-02-16"],
 ["2843","M/S HAMDAN OVERSEAS","active","2029-01-26"],
@@ -1555,7 +1555,7 @@ window.AGENCY_LIST = { date: "2026-12-08", rows: [
 ["1237","M/S. Joint Association of Advance Network(JAAN)","suspended","2016-12-16"],
 ["0941","M/S. Joint Overseas","suspended","2025-12-31"],
 ["0520","M/S. Joy Overseas Ltd.","suspended","2027-08-29"],
-["1119","M/S. K.B.S. INTERNATIONAL","active","2026-12-31"],
+["1119","M/S. K.B.S. INTERNATIONAL","server locked","2026-12-31"],
 ["0252","M/S. K.S. Enterprise","cancelled","2022-12-31"],
 ["2951","M/S. KABA OVERSEAS","active","2029-02-23"],
 ["0207","M/S. KAZI AIR INTERNATIONAL","active","2028-12-31"],
