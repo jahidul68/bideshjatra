@@ -85,6 +85,22 @@ try {
     if (!/^\d{4}-\d{2}-\d{2}$/.test(d) || isNaN(Date.parse(d))) problems.push(`sitemap.xml: bad lastmod "${d}"`);
 } catch (e) { problems.push(`sitemap.xml: ${e.message}`); }
 
+// 7. News items need a real date (not in the future), a title, an outlet and an https link,
+//    and no story should be listed twice.
+{
+  const seen = new Set(), tomorrow = Date.now() + 864e5;
+  (window.APP_DATA?.NEWS || []).forEach((n, i) => {
+    const at = `data.js: NEWS[${i}]`;
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(n.date || '') || isNaN(Date.parse(n.date))) problems.push(`${at} has a bad date "${n.date}"`);
+    else if (Date.parse(n.date) > tomorrow) problems.push(`${at} is dated in the future (${n.date})`);
+    if (!n.title) problems.push(`${at} has no title`);
+    if (!n.outlet) problems.push(`${at} has no outlet`);
+    if (!/^https:\/\//.test(n.url || '')) problems.push(`${at} needs an https:// link`);
+    else if (seen.has(n.url)) problems.push(`${at} repeats a story already listed (${n.url})`);
+    seen.add(n.url);
+  });
+}
+
 if (problems.length) {
   console.log(`${problems.length} problem(s) found:\n`);
   for (const p of problems) console.log('  ✗ ' + p);
