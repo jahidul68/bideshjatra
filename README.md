@@ -42,7 +42,7 @@ Plain HTML, CSS and JavaScript — no build step, no framework. Hosted on GitHub
 2. Run the checks:
 
    ```sh
-   node tools/check-site.js   # data files load, links and flags exist
+   node tools/check-site.js   # data files load, links, flags, sources and sitemap are OK
    node tools/check-en.js     # every Bangla text has English
    ```
 

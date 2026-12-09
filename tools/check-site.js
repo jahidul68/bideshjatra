@@ -56,6 +56,35 @@ for (const c of window.STUDY_DATA?.COUNTRIES || []) {
     problems.push(`porashona/data-study.js: flag ${c.flag} not found (for "${c.id}")`);
 }
 
+// 5. Every source id that data.js points to (source: / extra: [...]) must exist in SOURCES,
+//    so no fee or update shows a broken "source" link.
+if (window.APP_DATA?.SOURCES) {
+  const ids = new Set(Object.keys(window.APP_DATA.SOURCES));
+  const walk = (o, where) => {
+    if (Array.isArray(o)) return o.forEach((x, i) => walk(x, `${where}[${i}]`));
+    if (!o || typeof o !== 'object') return;
+    for (const [k, v] of Object.entries(o)) {
+      if (k === 'source' && typeof v === 'string' && !ids.has(v))
+        problems.push(`data.js: ${where}.source "${v}" is not in SOURCES`);
+      if (k === 'extra' && Array.isArray(v))
+        for (const s of v) if (!ids.has(s)) problems.push(`data.js: ${where}.extra "${s}" is not in SOURCES`);
+      if (k !== 'SOURCES') walk(v, where ? `${where}.${k}` : k);
+    }
+  };
+  walk(window.APP_DATA, '');
+}
+
+// 6. Every page in sitemap.xml must exist, and its lastmod must be a real date.
+try {
+  const sm = fs.readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf8');
+  for (const [, loc] of sm.matchAll(/<loc>https:\/\/dalalnaki\.com(\/[^<]*)<\/loc>/g)) {
+    const file = path.join(ROOT, loc, loc.endsWith('/') ? 'index.html' : '');
+    if (!fs.existsSync(file)) problems.push(`sitemap.xml: ${loc} has no page`);
+  }
+  for (const [, d] of sm.matchAll(/<lastmod>([^<]*)<\/lastmod>/g))
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(d) || isNaN(Date.parse(d))) problems.push(`sitemap.xml: bad lastmod "${d}"`);
+} catch (e) { problems.push(`sitemap.xml: ${e.message}`); }
+
 if (problems.length) {
   console.log(`${problems.length} problem(s) found:\n`);
   for (const p of problems) console.log('  ✗ ' + p);
