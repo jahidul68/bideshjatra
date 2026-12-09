@@ -174,34 +174,28 @@ footer a{color:var(--muted)}
 @media (max-width:859px){body:has(.verdict) .visitors{bottom:calc(84px + env(safe-area-inset-bottom,0px))}}
 @media print{.visitors{display:none}}
 
-/* ===== v3 "Nakshi kantha" (matches the work section): indigo-thread blue, turmeric running stitch, quilt pattern at the top ===== */
+/* ===== v3 "Nakshi kantha" (matches the work section): indigo-thread blue, turmeric running stitch ===== */
 :root{
   --paper:#edf1f6; --card:#ffffff; --ink:#111b2b; --muted:#4f5b6c; --line:#d3dbe6;
   --brand:#21408f; --brand-soft:#e2e8f6; --work:#006a4e; --stamp:#c22f28; --stamp-soft:#fbe5e2;
   --thread:#e2a224; --display:'Anek Bangla','Noto Sans Bengali',system-ui,sans-serif; --r:14px;
   --sh:0 1px 1px rgba(20,40,90,.04),0 4px 14px -4px rgba(20,40,90,.13);
   --sh2:0 2px 4px rgba(20,40,90,.06),0 14px 32px -8px rgba(20,40,90,.22);
-  --stitch:repeating-linear-gradient(90deg,var(--thread) 0 9px,transparent 9px 15px);
-  --motif:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44' fill='none' stroke='%2321408f' stroke-width='1.6' stroke-linecap='round' stroke-dasharray='3 3' opacity='.10'%3E%3Cpath d='M22 8l7 14-7 14-7-14z'/%3E%3Cpath d='M0 22h7M37 22h7M22 0v4M22 40v4'/%3E%3C/svg%3E")}
+  --stitch:repeating-linear-gradient(90deg,var(--thread) 0 9px,transparent 9px 15px);}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --paper:#0d121c; --card:#151d2b; --ink:#e6ebf3; --muted:#9daabb; --line:#283346; --thread:#e8b54a;
   --brand:#9db4ff; --brand-soft:#1c2747; --work:#4fc79b; --stamp:#ff8478; --stamp-soft:#3b1c19;
-  --sh:0 1px 2px rgba(0,0,0,.35); --sh2:0 6px 22px rgba(0,0,0,.4);
-  --motif:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44' fill='none' stroke='%239db4ff' stroke-width='1.6' stroke-linecap='round' stroke-dasharray='3 3' opacity='.08'%3E%3Cpath d='M22 8l7 14-7 14-7-14z'/%3E%3Cpath d='M0 22h7M37 22h7M22 0v4M22 40v4'/%3E%3C/svg%3E")}}
+  --sh:0 1px 2px rgba(0,0,0,.35); --sh2:0 6px 22px rgba(0,0,0,.4);}}
 :root[data-theme="dark"]{
   --paper:#0d121c; --card:#151d2b; --ink:#e6ebf3; --muted:#9daabb; --line:#283346; --thread:#e8b54a;
   --brand:#9db4ff; --brand-soft:#1c2747; --work:#4fc79b; --stamp:#ff8478; --stamp-soft:#3b1c19;
-  --sh:0 1px 2px rgba(0,0,0,.35); --sh2:0 6px 22px rgba(0,0,0,.4);
-  --motif:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44' fill='none' stroke='%239db4ff' stroke-width='1.6' stroke-linecap='round' stroke-dasharray='3 3' opacity='.08'%3E%3Cpath d='M22 8l7 14-7 14-7-14z'/%3E%3Cpath d='M0 22h7M37 22h7M22 0v4M22 40v4'/%3E%3C/svg%3E")}
+  --sh:0 1px 2px rgba(0,0,0,.35); --sh2:0 6px 22px rgba(0,0,0,.4);}
 h1,h2,h3,.brand{font-family:var(--display)}
 h1 span.d,h2 span.d,h3 span.d{font-family:var(--display)!important}
 .hero h1{font-weight:800;line-height:1.14;letter-spacing:-.01em}
 .card h2{font-weight:700}
 .bar::after{content:"";position:absolute;left:0;right:0;bottom:-8px;height:2px;background:var(--stitch);pointer-events:none}
 .brand{border-radius:8px}
-main{position:relative;isolation:isolate}
-main::before{content:"";position:absolute;inset:0 0 auto;height:420px;z-index:-1;background:var(--motif);
-  -webkit-mask:linear-gradient(#000 0,#000 30%,transparent 100%);mask:linear-gradient(#000 0,#000 30%,transparent 100%)}
 .btn{border-radius:12px}
 .cbtn{border-radius:12px}
 
