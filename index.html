@@ -929,6 +929,16 @@ main::before{content:"";position:absolute;inset:0 0 auto;height:420px;z-index:-1
 .path .lbl{position:relative}
 .path .lbl::before{content:"";position:absolute;left:14px;right:14px;top:6px;height:2px;background:var(--stitch)}
 .path .lbl{padding-top:18px}
+
+/* soft page gradient: flag-green glow at the top, turmeric warmth at the bottom.
+   Built from the theme colours, so light and dark mode both stay calm and readable; cards keep their solid background. */
+@media screen{
+body{min-height:100vh;background-color:var(--paper);background-image:
+  radial-gradient(120% 70% at 0% 0%,color-mix(in srgb,var(--brand) 13%,transparent),transparent 62%),
+  radial-gradient(110% 65% at 100% 100%,color-mix(in srgb,var(--thread) 15%,transparent),transparent 60%),
+  linear-gradient(165deg,var(--paper) 0%,color-mix(in srgb,var(--paper) 90%,var(--brand)) 100%);
+  background-attachment:fixed}
+}
 </style>
 
 <script type="application/ld+json">
