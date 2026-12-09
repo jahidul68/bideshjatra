@@ -923,13 +923,15 @@ h1{letter-spacing:-.01em}
 .path .lbl::before{content:"";position:absolute;left:14px;right:14px;top:6px;height:2px;background:var(--stitch)}
 .path .lbl{padding-top:18px}
 
-/* soft page gradient: flag-green glow at the top, turmeric warmth at the bottom.
-   Built from the theme colours, so light and dark mode both stay calm and readable; cards keep their solid background. */
+/* modern mesh gradient: soft colour pools (brand, teal, turmeric, rose) that blend into each other.
+   Mixed from the theme colours, so light and dark mode both stay readable; cards keep their solid background. */
 @media screen{
 body{min-height:100vh;background-color:var(--paper);background-image:
-  radial-gradient(120% 70% at 0% 0%,color-mix(in srgb,var(--brand) 13%,transparent),transparent 62%),
-  radial-gradient(110% 65% at 100% 100%,color-mix(in srgb,var(--thread) 15%,transparent),transparent 60%),
-  linear-gradient(165deg,var(--paper) 0%,color-mix(in srgb,var(--paper) 90%,var(--brand)) 100%);
+  radial-gradient(60% 45% at 8% 4%,color-mix(in srgb,var(--brand) 24%,transparent),transparent 70%),
+  radial-gradient(55% 40% at 95% 12%,color-mix(in srgb,#14b8a6 20%,transparent),transparent 70%),
+  radial-gradient(50% 45% at 85% 92%,color-mix(in srgb,var(--thread) 26%,transparent),transparent 70%),
+  radial-gradient(55% 40% at 5% 88%,color-mix(in srgb,#e8577a 14%,transparent),transparent 70%),
+  linear-gradient(160deg,var(--paper),color-mix(in srgb,var(--paper) 86%,var(--brand)));
   background-attachment:fixed}
 }
 </style>
