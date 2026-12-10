@@ -1,5 +1,5 @@
-/* Snapshot of the official BMET agency list, taken 2026-12-09. Rows: [RL, name, status, expiry]. Rebuild with tools/update-agencies.ps1 */
-window.AGENCY_LIST = { date: "2026-12-09", rows: [
+/* Snapshot of the official BMET agency list, taken 2026-12-10. Rows: [RL, name, status, expiry]. Rebuild with tools/update-agencies.ps1 */
+window.AGENCY_LIST = { date: "2026-12-10", rows: [
 ["2058","Job Wheels","expired","2025-05-19"],
 ["1857","1 Plus Overseas Limited","active","2027-03-01"],
 ["2889","2PLUS OVERSEAS LTD","active","2029-02-07"],
@@ -87,9 +87,9 @@ window.AGENCY_LIST = { date: "2026-12-09", rows: [
 ["1438","AL AJEER INTERNATIONAL LTD.","active","2029-02-15"],
 ["2338","AL AJIM INTERNATIONAL LTD","active","2029-02-27"],
 ["0996","AL AMANAT INTERNATIONAL","active","2029-12-31"],
-["2655","AL ANDALUS OVERSEAS LIMITED","expired","2026-10-28"],
+["2655","AL ANDALUS OVERSEAS LIMITED","active","2029-10-29"],
 ["2743","AL ARABIA OVERSEAS","active","2027-05-10"],
-["1062","AL ARABIAN PLACEMENT LTD.","active","2026-12-31"],
+["1062","AL ARABIAN PLACEMENT LTD.","active","2029-12-31"],
 ["0611","AL ARAFAH TRADE INTERNATIONAL","active","2028-12-31"],
 ["2260","AL AROUBA INTERNATIONAL","expired","2026-01-16"],
 ["2746","AL ASIM INTERNATIONAL LTD.","active","2030-02-10"],
@@ -1057,7 +1057,7 @@ window.AGENCY_LIST = { date: "2026-12-09", rows: [
 ["1881","M I OVERSEAS LTD","active","2027-08-17"],
 ["2372","M ISLAM INTERNATIONAL","active","2029-03-08"],
 ["2497","M J CORPORATION","active","2029-06-12"],
-["2642","M KSA OVERSEAS LTD","expired","2026-10-12"],
+["2642","M KSA OVERSEAS LTD","active","2029-10-12"],
 ["0068","M M TARDE INTERNATIONAL CO. LTD.","active","2028-12-31"],
 ["2816","M MATIN OVERSEAS","active","2029-01-19"],
 ["2431","M N Global Overseas","expired","2026-04-25"],
@@ -1472,7 +1472,7 @@ window.AGENCY_LIST = { date: "2026-12-09", rows: [
 ["1004","M/S. DIPON CONSULTANCY SERVICES","cancelled","2027-08-30"],
 ["2266","M/S. DM Dhaka Manpower","active","2029-01-25"],
 ["1607","M/S. DYNASTY EMPLOYMENT INTERNATIONAL","active","2027-12-12"],
-["0368","M/S. Daffodil International Ltd.","suspended","2013-12-31"],
+["0368","M/S. Daffodil International Ltd.","suspended","2019-12-31"],
 ["0352","M/S. Daimond Enterprise (pvt.) Ltd.","expired","2025-12-31"],
 ["0532","M/S. Dallas Overseas","expired","2025-12-31"],
 ["1559","M/S. Dhaka Air Service","active","2027-11-27"],
@@ -1741,7 +1741,7 @@ window.AGENCY_LIST = { date: "2026-12-09", rows: [
 ["1148","M/S. Sadiatec Ltd.","active","2026-12-31"],
 ["0553","M/S. Safa Trade Int.","cancelled","2027-08-30"],
 ["1193","M/S. Safeco Trade International","cancelled","2027-08-30"],
-["1127","M/S. Sajan Overseas.","expired","2025-12-31"],
+["1127","M/S. Sajan Overseas.","active","2028-12-31"],
 ["1045","M/S. Salina Overseas","suspended","2027-08-30"],
 ["0014","M/S. Samakal Banijya Sangstha Limited.","cancelled","2013-12-31"],
 ["0771","M/S. Sami Overseas","suspended","2027-08-30"],
