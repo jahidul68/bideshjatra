@@ -22,7 +22,7 @@
 window.APP_DATA = {
 
   META: {
-    lastUpdated: "2026-12-08",
+    lastUpdated: "2026-12-12",
     version: "0.2 (পরীক্ষামূলক)",
     // Put the public link here once hosted (used by the Share button)
     siteUrl: "https://dalalnaki.com",
@@ -683,6 +683,12 @@ window.APP_DATA = {
   // date = "YYYY-MM-DD". The app hides anything older than 30 days automatically.
   // Add a new item at the top each week or month: headline as printed, outlet, link. Do not paste article text.
   NEWS: [
+    { date: "2026-12-11", title: "বিদেশে পাঠানোর নামে প্রতারণা, হাবিব ট্রাভেলসসহ দুই প্রতিষ্ঠান সিলগালা", outlet: "কালবেলা", tag: "রিক্রুটিং এজেন্সি",
+      url: "https://www.kalbela.com/capital/359989" },
+    { date: "2026-12-11", title: "কর্মী নিয়োগে স্বচ্ছতা ও সুরক্ষায় একমত বাংলাদেশ-মালয়েশিয়া", outlet: "যুগান্তর", tag: "মালয়েশিয়া",
+      url: "https://www.jugantor.com/national/1197319" },
+    { date: "2026-12-10", title: "171 undocumented Bangladeshis return from Libya", outlet: "ঢাকা ট্রিবিউন", tag: "লিবিয়া",
+      url: "https://dhakatribune.com/bangladesh/427177/171-undocumented-bangladeshis-return-from-libya" },
     { date: "2026-12-07", title: "Skilled workers can remit twice as much as unskilled migrants: Minister Zahid", outlet: "দ্য বিজনেস স্ট্যান্ডার্ড", tag: "দক্ষ কর্মী",
       url: "https://www.tbsnews.net/bangladesh/skilled-workers-can-earn-double-remittance-unskilled-migrants-minister-zahid-1626026" },
     { date: "2026-12-05", title: "ভালো চাকরির প্রলোভন দেখিয়ে ভারতে পাচার, কিশোরীসহ ৬ বাংলাদেশি নারী উদ্ধার", outlet: "বাংলাদেশ প্রতিদিন", tag: "মানবপাচার",
@@ -739,11 +745,7 @@ window.APP_DATA = {
     { date: "2026-11-15", title: "গ্রিসের ডিটেনশন ক্যাম্পে বন্দি বাংলাদেশিদের মানবেতর জীবন", outlet: "চ্যানেল আই অনলাইন", tag: "গ্রিস",
       url: "https://www.channelionline.com/subhuman-living-conditions-bangladeshis-held-greek-detention-camps/" },
     { date: "2026-11-12", title: "মালয়েশিয়া যেতে অভিবাসন ব্যয় কত, জানালেন প্রবাসীকল্যাণ মন্ত্রী", outlet: "বাংলা ট্রিবিউন", tag: "মালয়েশিয়া",
-      url: "https://www.banglatribune.com/national/980472/%E0%A6%AE%E0%A6%BE%E0%A6%B2%E0%A7%9F%E0%A7%87%E0%A6%B6%E0%A6%BF%E0%A7%9F%E0%A6%BE-%E0%A6%AF%E0%A7%87%E0%A6%A4%E0%A7%87-%E0%A6%85%E0%A6%AD%E0%A6%BF%E0%A6%AC%E0%A6%BE%E0%A6%B8%E0%A6%A8-%E0%A6%AC%E0%A7%8D%E0%A6%AF%E0%A7%9F-%E0%A6%95%E0%A6%A4-%E0%A6%9C%E0%A6%BE%E0%A6%A8%E0%A6%BE%E0%A6%B2%E0%A7%87%E0%A6%A8" },
-    { date: "2026-11-10", title: "প্রতারণার মাধ্যমে ২৫ লাখ টাকা আত্মসাৎ, গ্রেফতার আরও ২", outlet: "ঢাকা মেইল", tag: "অনলাইন চাকরি প্রতারণা",
-      url: "https://dhakamail.com/national/342120" },
-    { date: "2026-11-09", title: "ঋণ নিয়ে রাশিয়ায় যাওয়া তরুণদের পাঠানো হয় ইউক্রেন যুদ্ধের ফ্রন্টলাইনে", outlet: "আমার দেশ", tag: "রাশিয়া",
-      url: "https://dailyamardesh.com/national/amd0f4x4lhnx5" }
+      url: "https://www.banglatribune.com/national/980472/%E0%A6%AE%E0%A6%BE%E0%A6%B2%E0%A7%9F%E0%A7%87%E0%A6%B6%E0%A6%BF%E0%A7%9F%E0%A6%BE-%E0%A6%AF%E0%A7%87%E0%A6%A4%E0%A7%87-%E0%A6%85%E0%A6%AD%E0%A6%BF%E0%A6%AC%E0%A6%BE%E0%A6%B8%E0%A6%A8-%E0%A6%AC%E0%A7%8D%E0%A6%AF%E0%A7%9F-%E0%A6%95%E0%A6%A4-%E0%A6%9C%E0%A6%BE%E0%A6%A8%E0%A6%BE%E0%A6%B2%E0%A7%87%E0%A6%A8" }
   ],
   NEWS_SEARCH_URL: "https://www.google.com/search?tbm=nws&tbs=qdr:m&q=%E0%A6%AC%E0%A6%BF%E0%A6%AE%E0%A6%BE%E0%A6%A8%E0%A6%AC%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%B0+%E0%A6%A6%E0%A6%BE%E0%A6%B2%E0%A6%BE%E0%A6%B2+%E0%A6%AA%E0%A7%8D%E0%A6%B0%E0%A6%A4%E0%A6%BE%E0%A6%B0%E0%A6%A3%E0%A6%BE",
 

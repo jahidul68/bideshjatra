@@ -494,5 +494,10 @@ window.APP_DATA_EN = {
   "‘অস্ট্রেলিয়ায় নেওয়া হবে ৩০ জনকে’, চটকদার বিজ্ঞাপনের ফাঁদে সর্বস্ব খোয়ালেন পোশাকশ্রমিক": "'30 people will be taken to Australia': garment worker loses everything to flashy ad trap",
   "ভালো চাকরির প্রলোভন দেখিয়ে ভারতে পাচার, কিশোরীসহ ৬ বাংলাদেশি নারী উদ্ধার": "Trafficked to India with lure of good jobs: 6 Bangladeshi women including a teenage girl rescued",
   "মানবপাচার": "Human trafficking",
-  "দক্ষ কর্মী": "Skilled workers"
+  "দক্ষ কর্মী": "Skilled workers",
+  "বিদেশে পাঠানোর নামে প্রতারণা, হাবিব ট্রাভেলসসহ দুই প্রতিষ্ঠান সিলগালা": "Fraud in the name of sending people abroad: Habib Travels and another firm sealed",
+  "কালবেলা": "Kalbela",
+  "কর্মী নিয়োগে স্বচ্ছতা ও সুরক্ষায় একমত বাংলাদেশ-মালয়েশিয়া": "Bangladesh and Malaysia agree on transparency and protection in worker recruitment",
+  "যুগান্তর": "Jugantor",
+  "ঢাকা ট্রিবিউন": "Dhaka Tribune"
 };
