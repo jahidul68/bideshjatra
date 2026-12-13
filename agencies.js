@@ -1,5 +1,5 @@
-/* Snapshot of the official BMET agency list, taken 2026-12-11. Rows: [RL, name, status, expiry]. Rebuild with tools/update-agencies.ps1 */
-window.AGENCY_LIST = { date: "2026-12-11", rows: [
+/* Snapshot of the official BMET agency list, taken 2026-12-13. Rows: [RL, name, status, expiry]. Rebuild with tools/update-agencies.ps1 */
+window.AGENCY_LIST = { date: "2026-12-13", rows: [
 ["2058","Job Wheels","expired","2025-05-19"],
 ["1857","1 Plus Overseas Limited","active","2027-03-01"],
 ["2889","2PLUS OVERSEAS LTD","active","2029-02-07"],
@@ -2603,7 +2603,7 @@ window.AGENCY_LIST = { date: "2026-12-11", rows: [
 ["1139","Smart Care Corporation","active","2028-12-31"],
 ["2108","Somohar Overseas Limited","active","2028-08-23"],
 ["0089","Sonar Bangla Krishi Khamar","active","2028-12-31"],
-["2573","Sonic Overseas","expired","2026-11-23"],
+["2573","Sonic Overseas","active","2029-11-23"],
 ["1651","Sound Lines","active","2028-01-07"],
 ["1255","South Breeze Corporation Ltd.","active","2028-12-31"],
 ["2077","South Index Overseas","active","2028-06-13"],
