@@ -499,5 +499,6 @@ window.APP_DATA_EN = {
   "কালবেলা": "Kalbela",
   "কর্মী নিয়োগে স্বচ্ছতা ও সুরক্ষায় একমত বাংলাদেশ-মালয়েশিয়া": "Bangladesh and Malaysia agree on transparency and protection in worker recruitment",
   "যুগান্তর": "Jugantor",
-  "ঢাকা ট্রিবিউন": "Dhaka Tribune"
+  "ঢাকা ট্রিবিউন": "Dhaka Tribune",
+  "স্বপ্ন দেখিয়ে-ফতুর করে দালালরাই গেলেন যুক্তরাজ্যে": "Brokers who promised dreams and left people broke went to the UK themselves"
 };
