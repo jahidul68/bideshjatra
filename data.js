@@ -22,7 +22,7 @@
 window.APP_DATA = {
 
   META: {
-    lastUpdated: "2026-12-13",
+    lastUpdated: "2026-12-14",
     version: "0.2 (পরীক্ষামূলক)",
     // Put the public link here once hosted (used by the Share button)
     siteUrl: "https://dalalnaki.com",
@@ -683,6 +683,10 @@ window.APP_DATA = {
   // date = "YYYY-MM-DD". The app hides anything older than 30 days automatically.
   // Add a new item at the top each week or month: headline as printed, outlet, link. Do not paste article text.
   NEWS: [
+    { date: "2026-12-13", title: "‘বৈধ চাহিদা’ থাকলে তিন দিনের মধ্যে মিলবে বিএমইটি ছাড়পত্র: প্রবাসী কল্যাণ প্রতিমন্ত্রী", outlet: "বিডিনিউজ টোয়েন্টিফোর ডটকম", tag: "নতুন নিয়ম",
+      url: "https://bangla.bdnews24.com/bangladesh/ba7j14ime6" },
+    { date: "2026-12-13", title: "টেকনাফে পৃথক অভিযানে মানব পাচারের শিকার ৬৭ জন উদ্ধার, আটক ৫", outlet: "আজকের পত্রিকা", tag: "মানবপাচার",
+      url: "https://www.ajkerpatrika.com/bangladesh/coxs-bazar/ajpoh8zu9wmrs" },
     { date: "2026-12-12", title: "স্বপ্ন দেখিয়ে-ফতুর করে দালালরাই গেলেন যুক্তরাজ্যে", outlet: "বাংলা ট্রিবিউন", tag: "যুক্তরাজ্য",
       url: "https://www.banglatribune.com/law-and-crime/986897/%E0%A6%B8%E0%A7%8D%E0%A6%AC%E0%A6%AA%E0%A7%8D%E0%A6%A8-%E0%A6%A6%E0%A7%87%E0%A6%96%E0%A6%BF%E0%A7%9F%E0%A7%87-%E0%A6%AB%E0%A6%A4%E0%A7%81%E0%A6%B0-%E0%A6%95%E0%A6%B0%E0%A7%87-%E0%A6%A6%E0%A6%BE%E0%A6%B2%E0%A6%BE%E0%A6%B2%E0%A6%B0%E0%A6%BE%E0%A6%87-%E0%A6%97%E0%A7%87%E0%A6%B2%E0%A7%87%E0%A6%A8-%E0%A6%AF%E0%A7%81%E0%A6%95%E0%A7%8D%E0%A6%A4%E0%A6%B0%E0%A6%BE%E0%A6%9C%E0%A7%8D%E0%A6%AF%E0%A7%87" },
     { date: "2026-12-12", title: "First four of 59 stranded Bangladeshi workers due home from Mongolia", outlet: "বিডিনিউজ টোয়েন্টিফোর ডটকম", tag: "মঙ্গোলিয়া",

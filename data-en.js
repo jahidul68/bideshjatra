@@ -500,5 +500,7 @@ window.APP_DATA_EN = {
   "কর্মী নিয়োগে স্বচ্ছতা ও সুরক্ষায় একমত বাংলাদেশ-মালয়েশিয়া": "Bangladesh and Malaysia agree on transparency and protection in worker recruitment",
   "যুগান্তর": "Jugantor",
   "ঢাকা ট্রিবিউন": "Dhaka Tribune",
-  "স্বপ্ন দেখিয়ে-ফতুর করে দালালরাই গেলেন যুক্তরাজ্যে": "Brokers who promised dreams and left people broke went to the UK themselves"
+  "স্বপ্ন দেখিয়ে-ফতুর করে দালালরাই গেলেন যুক্তরাজ্যে": "Brokers who promised dreams and left people broke went to the UK themselves",
+  "‘বৈধ চাহিদা’ থাকলে তিন দিনের মধ্যে মিলবে বিএমইটি ছাড়পত্র: প্রবাসী কল্যাণ প্রতিমন্ত্রী": "With 'valid demand', BMET clearance within three days: Expatriates' Welfare State Minister",
+  "টেকনাফে পৃথক অভিযানে মানব পাচারের শিকার ৬৭ জন উদ্ধার, আটক ৫": "67 trafficking victims rescued in separate raids in Teknaf, 5 detained"
 };
