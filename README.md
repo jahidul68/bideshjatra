@@ -33,6 +33,9 @@ Plain HTML, CSS and JavaScript — no build step, no framework. Hosted on GitHub
 | `map-geo.js` | District outlines for the map |
 | `porashona/` | The study-abroad section and its data file `data-study.js` |
 | `kaj/` | Short link `dalalnaki.com/kaj` → work section |
+| `desh/`, `agency/`, `porashona/<country>/`, `dalal-chenar-upay/`, `about/`, `privacy/` | Plain pages for Google and for sharing — **built by `tools/build-pages.js`, don't edit by hand** |
+| `og/` | Link-preview pictures (1200×630) — drawn by `tools/build-og.js` |
+| `assets/` | Style and script shared by the built pages (incl. the "how much extra is the broker asking?" calculator) |
 | `supabase/` | Optional database for visitor answers on the map — see its README |
 | `tools/` | Maintenance scripts (below) |
 
@@ -47,6 +50,9 @@ Plain HTML, CSS and JavaScript — no build step, no framework. Hosted on GitHub
    ```
 
 3. Commit and push to `main`. GitHub Pages publishes within a minute or two.
+4. The `Build pages` workflow then rebuilds the country, agency and study pages, `sitemap.xml` and the
+   preview pictures from your change. To do it yourself first: `node tools/build-pages.js`
+   (and `node tools/build-og.js`, which needs Playwright).
 
 The same checks run automatically on every push (`.github/workflows/check.yml`).
 
@@ -54,7 +60,8 @@ The same checks run automatically on every push (`.github/workflows/check.yml`).
 
 `.github/workflows/update-agencies.yml` runs every day at 03:00 UTC. It downloads the official
 list from <https://oep.gov.bd/agencies> with `tools/update-agencies.ps1` and commits
-`agencies.js` only when the data really changed.
+`agencies.js` only when the data really changed. `.github/workflows/build-pages.yml` runs at 03:30 UTC
+and rebuilds one page per agency (`/agency/<RL number>/`) from it.
 
 ## Run it locally
 

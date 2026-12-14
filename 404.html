@@ -28,10 +28,13 @@
   a.work{background:var(--green);border-color:var(--green);color:#fff}
   a.study{color:var(--blue)}
   small{display:block;margin-top:18px;color:var(--muted)}
-  body{background-image:radial-gradient(60% 45% at 8% 4%,color-mix(in srgb,var(--green) 24%,transparent),transparent 70%),
-       radial-gradient(55% 40% at 95% 12%,color-mix(in srgb,#14b8a6 20%,transparent),transparent 70%),
-       radial-gradient(50% 45% at 85% 92%,color-mix(in srgb,#e2a224 26%,transparent),transparent 70%),
-       radial-gradient(55% 40% at 5% 88%,color-mix(in srgb,#e8577a 14%,transparent),transparent 70%);background-attachment:fixed}
+  :root{--paper:#f5f6f0;--card:#fff;--green:#006a4e;--blue:#3a4fd8}
+  @media (prefers-color-scheme:dark){:root{--paper:#0a110e;--card:#131d18;--green:#3fd39b;--blue:#9aa8ff}}
+  main{border-radius:26px;border:0;box-shadow:0 18px 36px -14px rgba(0,64,47,.32)}
+  .code{color:var(--green);font-size:72px;font-weight:900}
+  a{border-radius:16px;font-weight:800;min-height:52px;display:flex;align-items:center;justify-content:center}
+  a.study{background:var(--blue);border-color:var(--blue);color:#fff}
+  .agl{display:block;margin-top:10px}
 </style>
 </head>
 <body>
@@ -42,6 +45,7 @@
   <div class="links">
     <a class="work" href="/?for=work">বিদেশে কাজ — খরচ ও এজেন্সি যাচাই</a>
     <a class="study" href="/porashona/">বিদেশে পড়াশোনা — ভিসা ও কনসালটেন্সি যাচাই</a>
+    <a href="/agency/">এজেন্সির লাইসেন্স যাচাই</a>
   </div>
   <small>Page not found. <a href="/?lang=en" style="display:inline;padding:0;border:0">Go to the home page</a></small>
 </main>

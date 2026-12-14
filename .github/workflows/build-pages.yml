@@ -1,0 +1,55 @@
+name: Build pages
+
+# Rebuilds the Google-readable pages (/desh/, /agency/, /porashona/<country>/ …), sitemap.xml
+# and the link-preview pictures in /og from data.js, agencies.js and porashona/data-study.js.
+on:
+  push:
+    branches: [main]
+    paths:
+      - data.js
+      - agencies.js
+      - porashona/data-study.js
+      - tools/build-pages.js
+      - tools/build-og.js
+  schedule:
+    - cron: '30 3 * * *'   # every day after the 03:00 agency update (its own push doesn't start this workflow)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Build pages and sitemap
+        run: node tools/build-pages.js
+      - name: Draw link-preview pictures
+        run: |
+          npm i --no-save --no-package-lock playwright@1
+          npx playwright install --with-deps chromium
+          node tools/build-og.js
+      - name: Site check
+        run: node tools/check-site.js
+      - name: Commit if changed
+        run: |
+          rm -rf node_modules
+          git add -A desh agency porashona dalal-chenar-upay about privacy og sitemap.xml
+          if git diff --cached --quiet; then
+            echo "No change"
+          else
+            git config user.name "github-actions"
+            git config user.email "actions@users.noreply.github.com"
+            git commit -m "Rebuild pages from the latest data"
+            git pull --rebase origin main
+            git push
+          fi

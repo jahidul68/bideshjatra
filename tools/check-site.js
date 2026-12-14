@@ -22,7 +22,10 @@ try {
 } catch (e) { problems.push(`manifest.webmanifest: ${e.message}`); }
 
 // 3. Every local src/href in the HTML pages must point to a real file.
-const pages = ['index.html', '404.html', 'kaj/index.html', 'porashona/index.html'];
+// (plus a sample of the pages that tools/build-pages.js makes)
+const pages = ['index.html', '404.html', 'kaj/index.html', 'porashona/index.html',
+  'desh/index.html', 'desh/saudi/index.html', 'agency/index.html', 'agency/a/index.html', 'porashona/uk/index.html',
+  'dalal-chenar-upay/index.html', 'about/index.html', 'privacy/index.html'];
 for (const page of pages) {
   const file = path.join(ROOT, page);
   if (!fs.existsSync(file)) continue;
@@ -38,6 +41,9 @@ for (const page of pages) {
       (!fs.statSync(target).isDirectory() || fs.existsSync(path.join(target, 'index.html')));
     if (!ok) problems.push(`${page}: link to "${ref}" — file not found`);
   }
+  // the link-preview picture must exist too (tools/build-og.js draws them)
+  for (const [, img] of html.matchAll(/property="og:image" content="https:\/\/dalalnaki\.com(\/[^"]+)"/g))
+    if (!fs.existsSync(path.join(ROOT, img))) problems.push(`${page}: preview picture ${img} not found (run node tools/build-og.js)`);
 }
 
 // 4. Every country must have a flag picture.

@@ -13,10 +13,10 @@
 <meta property="og:url" content="https://dalalnaki.com/porashona/">
 <meta property="og:title" content="বিদেশে পড়াশোনা — দালাল নাকি?">
 <meta property="og:description" content="বিদেশে পড়তে যাওয়ার আগে ভিসার টাকা, কাগজপত্র আর কনসালটেন্সির ফাঁদ যাচাই করুন।">
-<meta property="og:image" content="https://dalalnaki.com/icons/icon-512.png">
-<meta property="og:image:width" content="512">
-<meta property="og:image:height" content="512">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://dalalnaki.com/og/study.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <script>try{var t=JSON.parse(localStorage.getItem("theme"));if(t==="dark"||t==="light")document.documentElement.dataset.theme=t;localStorage.setItem("track",JSON.stringify("study"))}catch(e){}</script>
 <link rel="icon" href="../icons/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../icons/favicon-32.png" sizes="32x32" type="image/png">
@@ -24,7 +24,7 @@
 <link rel="manifest" href="../manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@500;600;700;800&family=Noto+Sans+Bengali:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
 /* Same paper-and-stamp look as the worker section (../index.html); the accent is ballpoint blue instead of green. */
 :root{
@@ -174,42 +174,80 @@ footer a{color:var(--muted)}
 @media (max-width:859px){body:has(.verdict) .visitors{bottom:calc(84px + env(safe-area-inset-bottom,0px))}}
 @media print{.visitors{display:none}}
 
-/* ===== v3 "Nakshi kantha" (matches the work section): indigo-thread blue, turmeric running stitch ===== */
+/* ===== v4 "Bold and bright" (matches the work section): indigo for study, turmeric yellow, big type, glass header ===== */
 :root{
-  --paper:#edf1f6; --card:#ffffff; --ink:#111b2b; --muted:#4f5b6c; --line:#d3dbe6;
-  --brand:#21408f; --brand-soft:#e2e8f6; --work:#006a4e; --stamp:#c22f28; --stamp-soft:#fbe5e2;
-  --thread:#e2a224; --display:'Anek Bangla','Noto Sans Bengali',system-ui,sans-serif; --r:14px;
-  --sh:0 1px 1px rgba(20,40,90,.04),0 4px 14px -4px rgba(20,40,90,.13);
-  --sh2:0 2px 4px rgba(20,40,90,.06),0 14px 32px -8px rgba(20,40,90,.22);
-  --stitch:repeating-linear-gradient(90deg,var(--thread) 0 9px,transparent 9px 15px);}
+  --paper:#f4f5fb; --card:#ffffff; --ink:#10162b; --muted:#525c72; --line:#e1e5f0;
+  --brand:#3a4fd8; --brand-2:#6a3fd8; --brand-ink:#ffffff; --brand-soft:#e8ebff; --work:#006a4e;
+  --stamp:#d7263d; --stamp-soft:#fde5e8; --amber:#a35f00; --amber-soft:#fff1d2; --sun:#ffc21a; --on-sun:#2a1d00;
+  --font:'Noto Sans Bengali',system-ui,sans-serif; --r:22px;
+  --sh:0 1px 2px rgba(16,22,43,.04),0 8px 24px -12px rgba(40,50,140,.25);
+  --sh2:0 2px 4px rgba(16,22,43,.05),0 18px 36px -14px rgba(40,50,140,.35);}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --paper:#0d121c; --card:#151d2b; --ink:#e6ebf3; --muted:#9daabb; --line:#283346; --thread:#e8b54a;
-  --brand:#9db4ff; --brand-soft:#1c2747; --work:#4fc79b; --stamp:#ff8478; --stamp-soft:#3b1c19;
-  --sh:0 1px 2px rgba(0,0,0,.35); --sh2:0 6px 22px rgba(0,0,0,.4);}}
+  --paper:#0b0e1a; --card:#141a2c; --ink:#eaedf7; --muted:#a3abc2; --line:#262e47;
+  --brand:#9aa8ff; --brand-2:#b39aff; --brand-ink:#0b1030; --brand-soft:#1c2350; --work:#3fd39b;
+  --stamp:#ff6b7a; --stamp-soft:#3d1a1f; --amber:#ffbf5c; --amber-soft:#3a2a10; --sun:#ffd04a;
+  --sh:0 1px 2px rgba(0,0,0,.4); --sh2:0 10px 30px -12px rgba(0,0,0,.7);}}
 :root[data-theme="dark"]{
-  --paper:#0d121c; --card:#151d2b; --ink:#e6ebf3; --muted:#9daabb; --line:#283346; --thread:#e8b54a;
-  --brand:#9db4ff; --brand-soft:#1c2747; --work:#4fc79b; --stamp:#ff8478; --stamp-soft:#3b1c19;
-  --sh:0 1px 2px rgba(0,0,0,.35); --sh2:0 6px 22px rgba(0,0,0,.4);}
-h1,h2,h3,.brand{font-family:var(--display)}
-h1 span.d,h2 span.d,h3 span.d{font-family:var(--display)!important}
-.hero h1{font-weight:800;line-height:1.14;letter-spacing:-.01em}
-.card h2{font-weight:700}
-.bar::after{content:"";position:absolute;left:0;right:0;bottom:-8px;height:2px;background:var(--stitch);pointer-events:none}
-.brand{border-radius:8px}
-.btn{border-radius:12px}
-.cbtn{border-radius:12px}
-
-/* modern mesh gradient: soft colour pools (brand, teal, turmeric, rose) that blend into each other.
-   Mixed from the theme colours, so light and dark mode both stay readable; cards keep their solid background. */
-@media screen{
-body{min-height:100vh;background-color:var(--paper);background-image:
-  radial-gradient(60% 45% at 8% 4%,color-mix(in srgb,var(--brand) 24%,transparent),transparent 70%),
-  radial-gradient(55% 40% at 95% 12%,color-mix(in srgb,#14b8a6 20%,transparent),transparent 70%),
-  radial-gradient(50% 45% at 85% 92%,color-mix(in srgb,var(--thread) 26%,transparent),transparent 70%),
-  radial-gradient(55% 40% at 5% 88%,color-mix(in srgb,#e8577a 14%,transparent),transparent 70%),
-  linear-gradient(160deg,var(--paper),color-mix(in srgb,var(--paper) 86%,var(--brand)));
-  background-attachment:fixed}
-}
+  --paper:#0b0e1a; --card:#141a2c; --ink:#eaedf7; --muted:#a3abc2; --line:#262e47;
+  --brand:#9aa8ff; --brand-2:#b39aff; --brand-ink:#0b1030; --brand-soft:#1c2350; --work:#3fd39b;
+  --stamp:#ff6b7a; --stamp-soft:#3d1a1f; --amber:#ffbf5c; --amber-soft:#3a2a10; --sun:#ffd04a;
+  --sh:0 1px 2px rgba(0,0,0,.4); --sh2:0 10px 30px -12px rgba(0,0,0,.7);}
+body{background:var(--paper)}
+h1,h2,h3{letter-spacing:-.01em}
+body::before{background:color-mix(in srgb,var(--card) 82%,transparent)}
+.bar{background:color-mix(in srgb,var(--card) 82%,transparent);-webkit-backdrop-filter:saturate(1.6) blur(14px);backdrop-filter:saturate(1.6) blur(14px);border-bottom:1px solid var(--line)}
+.brand{transform:none;border:0;padding:0;color:var(--ink);font-size:23px;font-weight:900;letter-spacing:-.02em;display:inline-flex;align-items:center;white-space:nowrap}
+.brand .q{display:inline-grid;place-items:center;width:1.25em;height:1.25em;margin-left:3px;border-radius:50%;background:var(--sun);color:var(--on-sun);font-size:.8em;line-height:1}
+.brand small,.trackb{display:none}
+.back,.themeb{border-radius:14px}
+.sw{display:flex;max-width:620px;margin:12px auto 0;padding:4px;gap:4px;border-radius:999px;background:var(--card);border:1px solid var(--line);box-shadow:var(--sh)}
+body.wide .sw{max-width:1080px}
+.swrap{padding:0 max(16px,env(safe-area-inset-left,0px))}
+.sw a{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;border-radius:999px;text-decoration:none;font-weight:800;font-size:16.5px;color:var(--muted)}
+.sw a svg{width:22px;height:22px;flex:none}
+.sw a.on.study{background:var(--brand);color:var(--brand-ink)}
+.sw a:not(.on):hover{background:var(--paper);color:var(--ink)}
+/* hero: indigo-violet poster with a yellow sun */
+.hero{position:relative;overflow:hidden;isolation:isolate;background:linear-gradient(135deg,#3a4fd8,#6a3fd8);color:#fff;border-radius:28px;padding:24px 20px 22px;box-shadow:var(--sh2)}
+.hero::before{content:"";position:absolute;width:190px;height:190px;right:-60px;top:-70px;border-radius:50%;background:var(--sun);z-index:-1}
+.hero::after{content:"";position:absolute;width:130px;height:130px;left:-50px;bottom:-70px;border-radius:50%;background:#ff5d8f;opacity:.85;z-index:-1}
+.hero h1{color:#fff;font-weight:900;font-size:clamp(28px,7.6vw,42px)}
+.hero p{color:rgba(255,255,255,.92)}
+.hero svg{filter:drop-shadow(0 6px 12px rgba(0,0,0,.25))}
+.hero .hstats{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+.hero .hstats span{background:rgba(255,255,255,.16);border-radius:999px;padding:6px 12px;font-weight:800;font-size:14.5px}
+.card,.cta,.cbtn,.money,.flag,.verdict{border-radius:var(--r)}
+.card,.cbtn{border:1px solid var(--line)}
+.cta{border:0;border-left:0;background:var(--sun);color:var(--on-sun);box-shadow:0 14px 30px -14px color-mix(in srgb,var(--sun) 80%,#000)}
+.cta b{color:var(--on-sun)}
+.cta span span{color:color-mix(in srgb,var(--on-sun) 78%,transparent)}
+.cta .ic{background:var(--on-sun);color:var(--sun);border-radius:16px}
+.cta .arr{color:var(--on-sun)}
+.cta.blue{background:var(--card);border:1px solid var(--line);box-shadow:var(--sh)}
+.cta.blue b{color:var(--ink)} .cta.blue span span{color:var(--muted)} .cta.blue .arr{color:var(--muted)}
+.cta.blue .ic{background:var(--brand-soft);color:var(--brand)}
+.cbtn{border-radius:18px}
+.cbtn img{width:36px;border-radius:6px}
+.money{border:0;background:linear-gradient(135deg,#3a4fd8,#6a3fd8);color:#fff;box-shadow:var(--sh2)}
+.money .lab,.money .unit,.money p{color:rgba(255,255,255,.92)}
+.money .big{color:var(--sun)}
+.btn{border-radius:16px;font-weight:800}
+.news{border-radius:18px;border-left:6px solid var(--amber)}
+/* money table on home: every country side by side */
+.mtab{width:100%;border-collapse:collapse;font-size:15.5px}
+.mtab th{text-align:left;font-size:13.5px;color:var(--muted);font-weight:700;padding:0 6px 6px}
+.mtab td{padding:10px 6px;border-top:1px solid var(--line);vertical-align:middle}
+.mtab td:first-child{display:flex;align-items:center;gap:8px;font-weight:800}
+.mtab td:first-child img{width:28px;border-radius:4px}
+.mtab td.m{font-weight:900;color:var(--brand);white-space:nowrap;text-align:right}
+.mtab a{color:inherit;text-decoration:none}
+.pchips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 2px 6px}
+.pchips::-webkit-scrollbar{display:none}
+.pchips a{flex:none;display:flex;align-items:center;gap:8px;padding:8px 14px 8px 8px;border-radius:999px;background:var(--card);border:1px solid var(--line);box-shadow:var(--sh);text-decoration:none;color:var(--ink);font-weight:800;font-size:15.5px}
+.pchips a img{width:30px;height:30px;border-radius:50%;object-fit:cover}
+.share2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.share2 a{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:14px;font-weight:800;text-decoration:none}
+.share2 .wa{background:#25d366;color:#05301a}.share2 .fb{background:#1877f2;color:#fff}
 </style>
 <script type="application/ld+json">
 {
@@ -234,7 +272,7 @@ body{min-height:100vh;background-color:var(--paper);background-image:
 <header class="bar">
   <div class="bar-in">
     <button class="back" id="back" aria-label="পেছনে যান" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
-    <a class="brand" href="./" aria-label="দালাল নাকি? বিদেশে পড়াশোনা, এই অংশের শুরু">দালাল নাকি?<small>বিদেশে পড়াশোনা</small></a>
+    <a class="brand" href="./" aria-label="দালাল নাকি? বিদেশে পড়াশোনা, এই অংশের শুরু">দালাল নাকি<span class="q" aria-hidden="true">?</span><small>বিদেশে পড়াশোনা</small></a>
     <a class="trackb" href="../kaj/" aria-label="শ্রমিকদের অংশ: বিদেশে কাজ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 012-2h4a2 2 0 012 2v2M3 13h18"/></svg><span>কাজ</span></a>
     <button class="themeb" id="themeb" type="button" aria-label="ডার্ক মোড চালু করুন" title="ডার্ক / লাইট">
       <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 019.5 4a8 8 0 1010.5 10.5z"/></svg>
@@ -242,6 +280,7 @@ body{min-height:100vh;background-color:var(--paper);background-image:
     </button>
   </div>
 </header>
+<div class="swrap"><nav class="sw" aria-label="অংশ বদলান"><a class="work" href="/?for=work"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 012-2h4a2 2 0 012 2v2M3 13h18"/></svg><span>বিদেশে কাজ</span></a><a class="study on" href="/porashona/" aria-current="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5"/><path d="M22 9v6"/></svg><span>বিদেশে পড়াশোনা</span></a></nav></div>
 <main>
   <div class="page" id="view" aria-live="polite"></div>
   <footer id="foot"></footer>
@@ -271,21 +310,32 @@ const DRAFT = '<span class="tagd">যাচাই চলছে</span>';
 
 const hat = `<svg viewBox="0 0 120 100" aria-hidden="true"><rect x="8" y="58" width="74" height="34" rx="4" fill="var(--card)" stroke="var(--brand)" stroke-width="3"/><path d="M8 70h74" stroke="var(--brand)" stroke-width="3"/><circle cx="45" cy="80" r="5" fill="var(--brand)"/><path d="M50 30l40-16 26 12-40 16z" fill="var(--brand)"/><path d="M62 37v14c8 6 22 6 30 0V35" fill="none" stroke="var(--brand)" stroke-width="4"/><path d="M110 28v18" stroke="var(--stamp)" stroke-width="3"/><circle cx="110" cy="48" r="3" fill="var(--stamp)"/><g transform="rotate(-12 34 40)"><rect x="10" y="22" width="48" height="28" rx="3" fill="none" stroke="var(--stamp)" stroke-width="3"/><text x="34" y="41" text-anchor="middle" font-size="12" font-weight="800" fill="var(--stamp)" font-family="system-ui">VISA</text></g></svg>`;
 
+const POP = ['uk','ca','au','de','us','jp','my','fi','se','it'];
+const shareRow = (url, text) => `<div class="share2"><a class="wa" href="https://wa.me/?text=${encodeURIComponent(text + '\n' + url)}" target="_blank" rel="noopener">WhatsApp-এ পাঠান</a><a class="fb" href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}" target="_blank" rel="noopener">Facebook-এ দিন</a></div>`;
 function home(){
   const c = D.COUNTRIES;
+  const pop = POP.map(id => c.find(x => x.id === id)).filter(Boolean);
   return `<section class="hero">
     <h1>বিদেশে পড়তে যাবেন? কনসালটেন্সিকে টাকা দেওয়ার আগে যাচাই করুন।</h1>${hat}
     <p>কোন দেশে ভিসার জন্য কত টাকা দেখাতে হয়, কী কাগজ লাগে, সরকারি ফি কত: এক জায়গায়, সরকারি লিংকসহ।</p>
+    <div class="hstats"><span>${bn(c.length)}টি দেশ</span><span>সরকারি সূত্রসহ</span><span>সম্পূর্ণ বিনামূল্যে</span></div>
   </section>
+  <div class="pchips" aria-label="জনপ্রিয় দেশ">${pop.map(x => `<a href="#c-${x.id}"><img src="${esc(x.flag)}" alt="" width="30" height="30">${esc(x.name)}</a>`).join('')}</div>
   <div class="homegrid"><div>
     <a class="cta" href="#flags"><span class="ic">${ic('alert')}</span><span><b>কনসালটেন্সি নাকি দালাল? ${bn(D.FLAGS.length)}টি লক্ষণ মিলিয়ে নিন</b><span>"১০০% ভিসা", "স্টেটমেন্ট ম্যানেজ করে দেব": যা শুনেছেন টিক দিন।</span></span>${arr}</a>
-    <section class="card" aria-labelledby="ch"><h2 id="ch">${ic('globe')}দেশ বেছে নিন</h2>
-      <div class="cgrid">${c.map(x => `<a class="cbtn" href="#c-${x.id}"><img src="${esc(x.flag)}" alt="" width="36" height="24"><b>${esc(x.name)}</b><small class="${x.light ? 'lt' : ''}">${esc(x.short)}</small></a>`).join('')}</div>
-      <p class="muted" style="margin:0;font-size:14.5px">সংখ্যাগুলো ভিসার জন্য দেখানোর সর্বনিম্ন থাকা-খাওয়ার টাকা; টিউশন আলাদা। ডেনমার্কে টিউশন না দিলে মাসে DKK ৭,৪২৬।</p>
+    <section class="card" aria-labelledby="mt"><h2 id="mt">${ic('globe')}কোন দেশে কত টাকা দেখাতে হয়</h2>
+      <table class="mtab"><thead><tr><th>দেশ</th><th style="text-align:right">ভিসার জন্য দেখাতে হয়</th></tr></thead><tbody>
+      ${c.map(x => `<tr><td><a href="#c-${x.id}"><img src="${esc(x.flag)}" alt="" width="28" height="19"></a><a href="#c-${x.id}">${esc(x.name)}</a></td><td class="m"><a href="#c-${x.id}">${esc(x.short)}</a></td></tr>`).join('')}
+      </tbody></table>
+      <p class="muted" style="margin:0;font-size:14.5px">সংখ্যাগুলো ভিসার জন্য দেখানোর সর্বনিম্ন থাকা-খাওয়ার টাকা; টিউশন আলাদা। দেশে চাপ দিয়ে পুরো তথ্য দেখুন।</p>
     </section>
   </div><div>
     <a class="cta blue" href="#steps"><span class="ic">${ic('list')}</span><span><b>ভর্তি থেকে ভিসা: ৭টি ধাপ</b><span>কোন কাজটা নিজে করবেন, কোথায় টাকা দেবেন।</span></span>${arr}</a>
-    <div class="draftnote">${ic('info')}<span>এই অংশটি প্রথম খসড়া। সব তথ্য সরকারি সাইটের সাথে মিলিয়ে নেওয়া হচ্ছে; "যাচাই চলছে" লেখা তথ্য এখনো সরকারি পাতায় দেখা হয়নি।</span></div>
+    <section class="card" aria-labelledby="ch"><h2 id="ch">${ic('globe')}দেশ বেছে নিন</h2>
+      <div class="cgrid">${c.map(x => `<a class="cbtn" href="#c-${x.id}"><img src="${esc(x.flag)}" alt="" width="36" height="24"><b>${esc(x.name)}</b><small class="${x.light ? 'lt' : ''}">${esc(x.short)}</small></a>`).join('')}</div>
+    </section>
+    <section class="card"><h2>বিদেশে পড়তে চায় এমন বন্ধুকে পাঠান</h2><p class="muted" style="margin:0">কনসালটেন্সির ফাঁদে পড়ার আগে একবার দেখে নিক।</p>${shareRow('https://dalalnaki.com/porashona/', 'বিদেশে পড়তে যাওয়ার আগে কনসালটেন্সির কথা যাচাই করুন, কোন দেশে কত টাকা লাগে দেখুন:')}</section>
+    <div class="draftnote">${ic('info')}<span>সব তথ্য সরকারি সাইটের সাথে মিলিয়ে নেওয়া হচ্ছে; "যাচাই চলছে" লেখা তথ্য এখনো সরকারি পাতায় দেখা হয়নি।</span></div>
   </div></div>`;
 }
 
@@ -310,7 +360,8 @@ function country(id){
   <section class="card"><h2>${ic('link')}তথ্য কোথা থেকে</h2>
     <ul class="srcs">${c.src.map(s => `<li><a href="${esc(s[1])}" target="_blank" rel="noopener">${esc(s[0])}</a><span class="badge ${s[2] === 'official' ? 'b-of' : 'b-nw'}">${s[2] === 'official' ? 'সরকারি' : 'অন্য সূত্র'}</span></li>`).join('')}</ul>
     <p class="muted" style="margin:0;font-size:14px">সর্বশেষ যাচাই: ${esc(D.META.checked)}</p>
-  </section>`;
+  </section>
+  <section class="card"><h2>${esc(c.name)}-এ পড়তে চায় এমন কাউকে পাঠান</h2>${shareRow('https://dalalnaki.com/porashona/' + c.id + '/', c.name + '-এ পড়তে যেতে আসলে কত টাকা লাগে, কনসালটেন্সির কথায় নয়, সরকারি তথ্যে দেখুন:')}</section>`;
 }
 
 function flags(){
@@ -378,7 +429,7 @@ addEventListener('hashchange', route);
 
 document.getElementById('foot').innerHTML = `<div>সর্বশেষ যাচাই: ${esc(D.META.checked)} · ${esc(D.META.version)}</div>
   <div>এটি সরকারি সাইট নয়। নিয়ম ও ফি প্রায়ই বদলায়; আবেদনের আগে প্রতিটি দেশের সরকারি লিংকে মিলিয়ে নিন।</div>
-  <div><a href="../?choose">শুরুর পাতা</a> · <a href="../kaj/">বিদেশে কাজ</a></div>
+  <div><a href="../?choose">শুরুর পাতা</a> · <a href="../kaj/">বিদেশে কাজ</a> · <a href="/desh/">সব দেশের খরচ</a> · <a href="/privacy/">গোপনীয়তা</a></div>
   <div>Built by Jahid using Claude</div>`;
 
 /* dark / light: same switch and stored value as the worker section */
