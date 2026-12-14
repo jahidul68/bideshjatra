@@ -987,6 +987,13 @@ main{padding-bottom:calc(110px + env(safe-area-inset-bottom,0px))}
 :root[data-theme="dark"] .path .lbl span{color:rgba(0,0,0,.75)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .path .lbl{color:#04150f}:root:not([data-theme="light"]) .path .lbl span{color:rgba(0,0,0,.75)}}
 
+/* hero text: small kicker + short headline, so it fits in 2–3 lines and uses the full width */
+.hero{grid-template-columns:minmax(0,1fr) 76px;gap:4px 12px;padding:20px 20px 20px}
+.hero .art{width:76px}
+@media (min-width:520px){.hero{grid-template-columns:minmax(0,1fr) 104px}.hero .art{width:104px}}
+.hero .kick{display:inline-block;font-weight:800;font-size:15px;background:rgba(255,255,255,.18);padding:3px 12px;border-radius:999px;margin-bottom:6px}
+.hero h1{font-size:clamp(25px,6.4vw,34px);line-height:1.22;text-wrap:pretty}
+.hero p{font-size:16px;margin-top:2px}
 /* visitor counter */
 .visitors{border-radius:999px}
 .seolinks{max-width:760px;margin:10px auto 0;display:flex;flex-wrap:wrap;justify-content:center;gap:4px 14px;font-size:14px}
@@ -1340,7 +1347,7 @@ document.addEventListener('submit', e => {
 function home(){
   return `<div class="split"><div class="col-main">
   <section class="hero">
-    <h1>${T('বিদেশে কাজে যাচ্ছেন? টাকা দেওয়ার আগে এই ৩টি জিনিস যাচাই করুন।','Going abroad for work? Check these 3 things before you pay anyone.')}</h1>
+    <div class="htxt"><span class="kick">${T('বিদেশে কাজে যাচ্ছেন?','Going abroad for work?')}</span><h1>${T('টাকা দেওয়ার আগে ৩টি জিনিস যাচাই করুন','Check 3 things before you pay anyone')}</h1></div>
     ${heroArt()}
     <p>${T('ধার করে লাখ লাখ টাকা দেওয়ার আগে ৫ মিনিট সময় নিন।','Before you borrow lakhs of taka and hand it over, take 5 minutes.')}</p>
     ${heroCalc()}

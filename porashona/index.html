@@ -287,6 +287,12 @@ body.wide .sw{max-width:1080px}
 .steps.tl li{position:relative;grid-template-columns:44px 1fr}
 .steps.tl li::before{content:counter(s,bengali);width:40px;height:40px;border-radius:50%;background:var(--brand);color:var(--brand-ink);display:grid;place-items:center;font-size:20px;position:relative;z-index:1}
 .steps.tl li:not(:last-child)::after{content:"";position:absolute;left:19px;top:40px;bottom:-12px;width:2px;background:var(--line)}
+/* hero text: kicker + short headline */
+.hero{grid-template-columns:minmax(0,1fr) 90px;gap:4px 12px;padding:20px}
+.hero svg{width:90px}
+.hero .kick{display:inline-block;font-weight:800;font-size:15px;background:rgba(255,255,255,.18);padding:3px 12px;border-radius:999px;margin-bottom:6px}
+.hero h1{font-size:clamp(25px,6.4vw,34px);line-height:1.22;text-wrap:pretty}
+.hero p{font-size:16px}
 </style>
 <script type="application/ld+json">
 {
@@ -355,7 +361,7 @@ function home(){
   const c = D.COUNTRIES;
   const pop = POP.map(id => c.find(x => x.id === id)).filter(Boolean);
   return `<section class="hero">
-    <h1>বিদেশে পড়তে যাবেন? কনসালটেন্সিকে টাকা দেওয়ার আগে যাচাই করুন।</h1>${hat}
+    <div class="htxt"><span class="kick">বিদেশে পড়তে যাবেন?</span><h1>কনসালটেন্সিকে টাকা দেওয়ার আগে যাচাই করুন</h1></div>${hat}
     <p>কোন দেশে ভিসার জন্য কত টাকা দেখাতে হয়, কী কাগজ লাগে, সরকারি ফি কত: এক জায়গায়, সরকারি লিংকসহ।</p>
     <div class="hstats"><span>${bn(c.length)}টি দেশ</span><span>সরকারি সূত্রসহ</span><span>সম্পূর্ণ বিনামূল্যে</span></div>
   </section>
