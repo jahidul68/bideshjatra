@@ -248,6 +248,45 @@ body.wide .sw{max-width:1080px}
 .share2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .share2 a{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:14px;font-weight:800;text-decoration:none}
 .share2 .wa{background:#25d366;color:#05301a}.share2 .fb{background:#1877f2;color:#fff}
+
+/* study country page: one hero with flag + money, fact tiles, compare chips */
+.chero{background:linear-gradient(135deg,#3a4fd8,#6a3fd8);color:#fff;border-radius:28px;padding:20px;box-shadow:var(--sh2);display:grid;gap:12px;position:relative;overflow:hidden;isolation:isolate}
+.chero::before{content:"";position:absolute;width:170px;height:170px;right:-60px;top:-60px;border-radius:50%;background:var(--sun);z-index:-1;opacity:.95}
+.chead{display:flex;align-items:center;gap:14px}
+.chead img{width:64px;height:auto;border-radius:10px;box-shadow:0 6px 16px rgba(0,0,0,.3)}
+.chead h1{font-size:clamp(30px,8vw,42px);font-weight:900;line-height:1.1}
+.chead .sub{font-size:14.5px;opacity:.9}
+.cmoney{background:rgba(255,255,255,.14);border-radius:20px;padding:14px 16px;display:grid;gap:2px}
+.cmoney .lab{font-size:14px;font-weight:700;opacity:.9}
+.cmoney .big{font-size:clamp(40px,12vw,56px);font-weight:900;line-height:1.05;color:var(--sun)}
+.cmoney .unit{font-weight:800}
+.cnote{margin:0;font-size:15.5px;opacity:.95}
+.cacts{display:flex;gap:6px;flex-wrap:wrap}
+.cacts a{color:#fff;text-decoration:none;font-weight:800;font-size:14.5px;padding:7px 12px;border-radius:999px;background:rgba(255,255,255,.18)}
+.sh{font-size:21px;font-weight:900;margin:6px 0 -4px}
+.ftiles{display:grid;gap:10px}
+@media (min-width:560px){.ftiles{grid-template-columns:1fr 1fr}}
+.ft{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px 16px;box-shadow:var(--sh)}
+.ft .fl{display:inline-block;font-size:14px;font-weight:900;padding:3px 12px;border-radius:999px;background:var(--brand-soft);color:var(--brand)}
+.ft.t1 .fl{background:var(--amber-soft);color:var(--amber)}
+.ft.t2 .fl{background:color-mix(in srgb,#0ea5a4 16%,transparent);color:#0b8584}
+.ft.t3 .fl{background:var(--stamp-soft);color:var(--stamp)}
+.ft p{margin:8px 0 0;font-size:16px}
+.pchips a small{color:var(--brand);font-size:12.5px;font-weight:800;margin-left:2px}
+#docs{scroll-margin-top:80px}
+/* page heroes for warning signs and steps */
+.phero{background:linear-gradient(135deg,#3a4fd8,#6a3fd8);color:#fff;border-radius:28px;padding:22px 20px;box-shadow:var(--sh2)}
+.phero.red{background:linear-gradient(135deg,#b3122c,#e0344d)}
+.phero .pk{display:inline-block;background:var(--sun);color:var(--on-sun);font-weight:900;font-size:14px;padding:3px 12px;border-radius:999px}
+.phero h1{font-size:clamp(28px,7.6vw,40px);font-weight:900;margin-top:8px}
+.phero p{margin:6px 0 0;opacity:.95}
+.flag{position:relative;padding-left:62px;border-left:0}
+.flag .fn{position:absolute;left:14px;top:14px;width:36px;height:36px;border-radius:12px;display:grid;place-items:center;font-weight:900;background:var(--amber-soft);color:var(--amber)}
+.flag.hi .fn{background:var(--stamp);color:#fff}
+.mine{border-radius:12px}
+.steps.tl li{position:relative;grid-template-columns:44px 1fr}
+.steps.tl li::before{content:counter(s,bengali);width:40px;height:40px;border-radius:50%;background:var(--brand);color:var(--brand-ink);display:grid;place-items:center;font-size:20px;position:relative;z-index:1}
+.steps.tl li:not(:last-child)::after{content:"";position:absolute;left:19px;top:40px;bottom:-12px;width:2px;background:var(--line)}
 </style>
 <script type="application/ld+json">
 {
@@ -311,7 +350,7 @@ const DRAFT = '<span class="tagd">যাচাই চলছে</span>';
 const hat = `<svg viewBox="0 0 120 100" aria-hidden="true"><rect x="8" y="58" width="74" height="34" rx="4" fill="var(--card)" stroke="var(--brand)" stroke-width="3"/><path d="M8 70h74" stroke="var(--brand)" stroke-width="3"/><circle cx="45" cy="80" r="5" fill="var(--brand)"/><path d="M50 30l40-16 26 12-40 16z" fill="var(--brand)"/><path d="M62 37v14c8 6 22 6 30 0V35" fill="none" stroke="var(--brand)" stroke-width="4"/><path d="M110 28v18" stroke="var(--stamp)" stroke-width="3"/><circle cx="110" cy="48" r="3" fill="var(--stamp)"/><g transform="rotate(-12 34 40)"><rect x="10" y="22" width="48" height="28" rx="3" fill="none" stroke="var(--stamp)" stroke-width="3"/><text x="34" y="41" text-anchor="middle" font-size="12" font-weight="800" fill="var(--stamp)" font-family="system-ui">VISA</text></g></svg>`;
 
 const POP = ['uk','ca','au','de','us','jp','my','fi','se','it'];
-const shareRow = (url, text) => `<div class="share2"><a class="wa" href="https://wa.me/?text=${encodeURIComponent(text + '\n' + url)}" target="_blank" rel="noopener">WhatsApp-এ পাঠান</a><a class="fb" href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}" target="_blank" rel="noopener">Facebook-এ দিন</a></div>`;
+const shareRow = (url, text) => `<div class="share2"><a class="wa" href="https://wa.me/?text=${encodeURIComponent(text + '\n' + url)}" target="_blank" rel="noopener">WhatsApp</a><a class="fb" href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}" target="_blank" rel="noopener">Facebook</a></div>`;
 function home(){
   const c = D.COUNTRIES;
   const pop = POP.map(id => c.find(x => x.id === id)).filter(Boolean);
@@ -343,13 +382,16 @@ function country(id){
   const c = D.COUNTRIES.find(x => x.id === id);
   if(!c) return home();
   const done = store.get('sdocs-' + id) || [];
-  return `<div class="ch"><img src="${esc(c.flag)}" alt="" width="48" height="32"><h1>${esc(c.name)}</h1><div class="sub">${esc(c.visa)} · ${esc(c.who)}</div></div>
-  ${c.light ? '<div class="draftnote">' + ic('info') + '<span>যুক্তরাষ্ট্রের অংশ সংক্ষেপে। প্রতিটি বিশ্ববিদ্যালয়ের নিয়ম ও খরচ আলাদা, তাই I-20 আর বিশ্ববিদ্যালয়ের সাইট দেখুন।</span></div>' : ''}
-  <div class="money"><span class="lab">ভিসার জন্য যে টাকা দেখাতে হয়</span><span class="big">${esc(c.money.big)}</span><span class="unit">${esc(c.money.unit)}</span><p>${esc(c.money.note)}</p></div>
-  ${c.news.length ? `<div class="news"><b>${ic('bell')}নতুন নিয়ম</b><ul>${c.news.map(n => `<li>${esc(n)}</li>`).join('')}</ul></div>` : ''}
-  <section class="card"><h2>${ic('info')}মূল তথ্য</h2>
-    <dl class="facts">${c.rows.map(r => `<div><dt>${esc(r[0])}</dt><dd>${esc(r[1])}${r[2] === 'draft' ? DRAFT : ''}</dd></div>`).join('')}</dl>
+  const others = D.COUNTRIES.filter(x => x.id !== c.id && POP.includes(x.id)).slice(0, 8);
+  return `<section class="chero"><div class="chead"><img src="${esc(c.flag)}" alt="" width="64" height="43"><div><h1>${esc(c.name)}</h1><div class="sub">${esc(c.visa)} · ${esc(c.who)}</div></div></div>
+    <div class="cmoney"><span class="lab">ভিসার জন্য অ্যাকাউন্টে দেখাতে হয়</span><span class="big">${esc(c.money.big)}</span><span class="unit">${esc(c.money.unit)}</span></div>
+    <p class="cnote">${esc(c.money.note)}</p>
+    <div class="cacts"><a href="#docs">কাগজের তালিকা</a><a href="#flags">দালালের লক্ষণ</a><a href="${esc(c.official)}" target="_blank" rel="noopener">সরকারি সাইট ↗</a></div>
   </section>
+  ${c.light ? '<div class="draftnote">' + ic('info') + '<span>যুক্তরাষ্ট্রের অংশ সংক্ষেপে। প্রতিটি বিশ্ববিদ্যালয়ের নিয়ম ও খরচ আলাদা, তাই I-20 আর বিশ্ববিদ্যালয়ের সাইট দেখুন।</span></div>' : ''}
+  ${c.news.length ? `<div class="news"><b>${ic('bell')}নতুন নিয়ম</b><ul>${c.news.map(n => `<li>${esc(n)}</li>`).join('')}</ul></div>` : ''}
+  <h2 class="sh">মূল তথ্য এক নজরে</h2>
+  <div class="ftiles">${c.rows.map((r, i) => `<div class="ft t${i % 4}"><span class="fl">${esc(r[0])}${r[2] === 'draft' ? DRAFT : ''}</span><p>${esc(r[1])}</p></div>`).join('')}</div>
   <section class="card" id="docs"><h2>${ic('doc')}কাগজপত্রের তালিকা</h2>
     <div class="prog" id="prog"></div>
     <ul class="check">${c.docs.map((d, i) => `<li class="${done.includes(i) ? 'done' : ''}"><input type="checkbox" id="d${i}" data-i="${i}" ${done.includes(i) ? 'checked' : ''}><label for="d${i}"><b>${esc(d[0])}</b>${d[1] ? `<span>${esc(d[1])}</span>` : ''}</label></li>`).join('')}</ul>
@@ -361,20 +403,22 @@ function country(id){
     <ul class="srcs">${c.src.map(s => `<li><a href="${esc(s[1])}" target="_blank" rel="noopener">${esc(s[0])}</a><span class="badge ${s[2] === 'official' ? 'b-of' : 'b-nw'}">${s[2] === 'official' ? 'সরকারি' : 'অন্য সূত্র'}</span></li>`).join('')}</ul>
     <p class="muted" style="margin:0;font-size:14px">সর্বশেষ যাচাই: ${esc(D.META.checked)}</p>
   </section>
+  <h2 class="sh">অন্য দেশের সাথে তুলনা করুন</h2>
+  <div class="pchips">${others.map(x => `<a href="#c-${x.id}"><img src="${esc(x.flag)}" alt="" width="30" height="30">${esc(x.name)}<small>${esc(x.short)}</small></a>`).join('')}</div>
   <section class="card"><h2>${esc(c.name)}-এ পড়তে চায় এমন কাউকে পাঠান</h2>${shareRow('https://dalalnaki.com/porashona/' + c.id + '/', c.name + '-এ পড়তে যেতে আসলে কত টাকা লাগে, কনসালটেন্সির কথায় নয়, সরকারি তথ্যে দেখুন:')}</section>`;
 }
 
 function flags(){
   const mine = store.get('sflags') || [];
-  return `<h1 style="font-size:clamp(26px,7vw,36px);font-weight:900">কনসালটেন্সি নাকি দালাল?</h1>
-  <p class="muted" style="margin:-6px 0 0">ভালো কনসালটেন্সিও আছে। কিন্তু নিচের কথাগুলো শুনলে সাবধান হন। যা আপনাকে বলা হয়েছে, টিক দিন।</p>
-  <ul class="flags">${D.FLAGS.map((f, i) => `<li class="flag ${f.hi ? 'hi' : ''} ${mine.includes(i) ? 'hit' : ''}"><h3>${esc(f.t)}</h3><p>${esc(f.d)}</p><label class="mine"><input type="checkbox" data-f="${i}" ${mine.includes(i) ? 'checked' : ''}>আমাকে এটা বলা হয়েছে</label></li>`).join('')}</ul>
+  return `<section class="phero red"><span class="pk">${bn(D.FLAGS.length)}টি লক্ষণ</span><h1>কনসালটেন্সি নাকি দালাল?</h1>
+  <p>ভালো কনসালটেন্সিও আছে। কিন্তু নিচের কথাগুলো শুনলে সাবধান হন। যা আপনাকে বলা হয়েছে, টিক দিন।</p></section>
+  <ul class="flags">${D.FLAGS.map((f, i) => `<li class="flag ${f.hi ? 'hi' : ''} ${mine.includes(i) ? 'hit' : ''}"><span class="fn">${bn(i + 1)}</span><h3>${esc(f.t)}</h3><p>${esc(f.d)}</p><label class="mine"><input type="checkbox" data-f="${i}" ${mine.includes(i) ? 'checked' : ''}>আমাকে এটা বলা হয়েছে</label></li>`).join('')}</ul>
   <div class="verdict" id="verdict" aria-live="polite"></div>`;
 }
 
 function steps(){
-  return `<h1 style="font-size:clamp(26px,7vw,36px);font-weight:900">ভর্তি থেকে ভিসা: ৭টি ধাপ</h1>
-  <section class="card"><ol class="steps">${D.STEPS.map(s => `<li><div><b>${esc(s[0])}</b><span>${esc(s[1])}</span></div></li>`).join('')}</ol></section>
+  return `<section class="phero"><span class="pk">${bn(D.STEPS.length)}টি ধাপ</span><h1>ভর্তি থেকে ভিসা</h1><p>কোন কাজটা নিজে করবেন, কোথায় টাকা দেবেন। পাসওয়ার্ড আর টাকার রসিদ সবসময় নিজের কাছে রাখুন।</p></section>
+  <section class="card"><ol class="steps tl">${D.STEPS.map(s => `<li><div><b>${esc(s[0])}</b><span>${esc(s[1])}</span></div></li>`).join('')}</ol></section>
   <a class="cta" href="#flags"><span class="ic">${ic('alert')}</span><span><b>দালালের ${bn(D.FLAGS.length)}টি লক্ষণ</b><span>যা শুনেছেন তা মিলিয়ে নিন</span></span>${arr}</a>
   <a class="btn ghost" href="./">${ic('globe')}দেশ বেছে নিন</a>`;
 }
