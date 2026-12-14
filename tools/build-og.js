@@ -33,8 +33,8 @@ function html({ bg = '#006a4e', bg2 = '#00a37a', kicker, title, boxLabel, boxBig
 body{width:1200px;height:630px;overflow:hidden;font-family:'Noto Sans Bengali',sans-serif;background:linear-gradient(135deg,${bg},${bg2});color:#fff;position:relative;padding:54px 64px}
 .sun{position:absolute;right:-110px;top:-130px;width:420px;height:420px;border-radius:50%;background:#ffc21a}
 .dot{position:absolute;left:-70px;bottom:-110px;width:240px;height:240px;border-radius:50%;background:#d7263d;opacity:.9}
-.brand{position:relative;font-size:40px;font-weight:900;display:flex;align-items:center;gap:6px}
-.brand i{font-style:normal;display:inline-grid;place-items:center;width:50px;height:50px;border-radius:50%;background:#ffc21a;color:#2a1d00;font-size:34px}
+.brand{position:relative;font-size:40px;font-weight:900;display:flex;align-items:center;gap:1px}
+.brand i{font-style:normal;color:#ffc21a}
 .k{position:relative;margin-top:30px;font-size:32px;font-weight:800;color:#ffe9a8}
 h1{position:relative;font-size:64px;line-height:1.18;font-weight:900;max-width:${flag ? 820 : 1000}px;margin-top:4px}
 .box{position:absolute;left:64px;bottom:56px;background:#ffc21a;color:#2a1d00;border-radius:28px;padding:18px 30px;display:flex;align-items:baseline;gap:18px}

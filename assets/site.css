@@ -35,7 +35,7 @@ h1,h2,h3{line-height:1.25;margin:0;text-wrap:balance}
 .top{background:color-mix(in srgb,var(--card) 84%,transparent);-webkit-backdrop-filter:saturate(1.6) blur(14px);backdrop-filter:saturate(1.6) blur(14px);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
 .top .wrap{display:flex;align-items:center;gap:8px;min-height:60px}
 .logo{font-weight:900;font-size:23px;color:var(--ink);text-decoration:none;flex:1;white-space:nowrap;letter-spacing:-.02em;display:flex;align-items:center}
-.logo .q{display:inline-grid;place-items:center;width:1.25em;height:1.25em;margin-left:3px;border-radius:50%;background:var(--sun);color:var(--on-sun);font-size:.8em;line-height:1}
+.logo .q{display:inline;width:auto;height:auto;margin-left:1px;border-radius:0;background:none;color:var(--red);font-size:1em;line-height:inherit}
 .top a.tl{color:var(--green);text-decoration:none;font-weight:800;font-size:15px;padding:9px 12px;border-radius:14px;background:var(--green-soft)}
 .themeb{border:0;background:var(--green-soft);color:var(--green);width:42px;height:42px;border-radius:14px;font-size:18px;cursor:pointer}
 /* work / study switch */
