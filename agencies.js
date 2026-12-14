@@ -1,5 +1,5 @@
-/* Snapshot of the official BMET agency list, taken 2026-12-13. Rows: [RL, name, status, expiry]. Rebuild with tools/update-agencies.ps1 */
-window.AGENCY_LIST = { date: "2026-12-13", rows: [
+/* Snapshot of the official BMET agency list, taken 2026-12-14. Rows: [RL, name, status, expiry]. Rebuild with tools/update-agencies.ps1 */
+window.AGENCY_LIST = { date: "2026-12-14", rows: [
 ["2058","Job Wheels","expired","2025-05-19"],
 ["1857","1 Plus Overseas Limited","active","2027-03-01"],
 ["2889","2PLUS OVERSEAS LTD","active","2029-02-07"],
@@ -499,7 +499,7 @@ window.AGENCY_LIST = { date: "2026-12-13", rows: [
 ["2481","Bay Oceania C and T","expired","2026-05-30"],
 ["0426","Beat Int","cancelled","2027-08-29"],
 ["0137","Bengal Gulf International","active","2028-12-31"],
-["0954","Bengal HeliService Ltd.","active","2026-12-31"],
+["0954","Bengal HeliService Ltd.","active","2029-12-31"],
 ["1479","Bengal Human Resource Development","active","2029-07-19"],
 ["0718","Beta Overseas","active","2028-12-31"],
 ["2069","Bhaluka Overseas","active","2028-06-20"],
@@ -1038,7 +1038,7 @@ window.AGENCY_LIST = { date: "2026-12-13", rows: [
 ["1011","Life Line International","expired","2025-12-31"],
 ["0273","Liton Traders Int","cancelled","2027-08-29"],
 ["1870","Lixon Overseas","active","2027-03-13"],
-["2720","Logic Trade International","active","2026-12-13"],
+["2720","Logic Trade International","expired","2026-12-13"],
 ["0548","Lotus trading","active","2028-12-31"],
 ["0044","Lucky International","active","2028-12-31"],
 ["2170","Lulu Global Venture","active","2028-10-22"],
@@ -2087,7 +2087,7 @@ window.AGENCY_LIST = { date: "2026-12-13", rows: [
 ["1315","NATASHA OVERSEAS","cancelled","2027-09-28"],
 ["2362","NATCO OVERSEAS LTD.","active","2029-03-08"],
 ["0599","NATION WIDE","active","2028-12-31"],
-["1191","NATURAL EASTERN OVERSEAS LTD.","active","2026-12-31"],
+["1191","NATURAL EASTERN OVERSEAS LTD.","active","2029-12-31"],
 ["0712","NAVIRA LIMITED","active","2028-12-31"],
 ["1622","NAWAB SAMRI ASSOCIATE","active","2027-12-17"],
 ["2972","NAWABGANJ INTERNATIONAL","active","2029-03-08"],
