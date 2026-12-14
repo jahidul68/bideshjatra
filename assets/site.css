@@ -173,3 +173,21 @@ footer.foot .links{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:8px}
 .answer.study::after{background:var(--sun)}
 .answer.study .big{color:#fff}
 .calc h2 .n{background:var(--on-sun);color:var(--sun)}
+
+/* QA fixes: no clipped Bangla, no mid-word breaks */
+h1,h2,h3{line-height:1.3}
+.logo{line-height:1.5;overflow:visible}
+.grid a span,.hero h1,.card h2,.alist a,.sw a{overflow-wrap:normal;word-break:keep-all}
+.grid a{align-items:flex-start}
+.grid a img{margin-top:4px}
+.grid a span{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.35}
+
+/* decorative circles stay in the corners, never behind text */
+.answer::after{width:110px;height:110px;right:-45px;top:auto;bottom:-45px}
+.answer.study::after{opacity:.9}
+@media (max-width:520px){dl.kv.stack{grid-template-columns:1fr;gap:2px}dl.kv.stack dd{margin-bottom:10px}}
+.themeb{display:grid;place-items:center}
+.themeb svg{width:21px;height:21px}
+.answer.study,:root[data-theme="dark"] .answer.study{color:#fff}
+.answer.study .big,:root[data-theme="dark"] .answer.study .big{color:var(--sun)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .answer.study{color:#fff}:root:not([data-theme="light"]) .answer.study .big{color:var(--sun)}}

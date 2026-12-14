@@ -88,14 +88,14 @@ ${noindex ? '<meta name="robots" content="noindex">\n' : ''}<link rel="canonical
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=1">
+<link rel="stylesheet" href="/assets/site.css?v=2">
 ${lds}
 </head>
 <body>
 <header class="top"><div class="wrap">
   <a class="logo" href="/">দালাল নাকি<span class="q" aria-hidden="true">?</span></a>
   <a class="tl" href="${study ? '/porashona/' : '/agency/'}">${study ? 'সব দেশ' : 'এজেন্সি যাচাই'}</a>
-  <button class="themeb" id="themeb" type="button" aria-label="ডার্ক মোড">☾</button>
+  <button class="themeb" id="themeb" type="button" aria-label="ডার্ক মোড"></button>
 </div></header>
 <div class="wrap"><nav class="sw" aria-label="অংশ বদলান"><a class="work${study ? '' : ' on'}" href="/?for=work">${SW_WORK}<span>বিদেশে কাজ</span></a><a class="study${study ? ' on' : ''}" href="/porashona/">${SW_STUDY}<span>বিদেশে পড়াশোনা</span></a></nav></div>
 <main class="wrap">
@@ -107,7 +107,7 @@ ${h}
   <b>দালাল নাকি?</b> বিদেশে কাজ বা পড়াশোনায় যাওয়ার আগে সরকারি তথ্য যাচাই করার বিনামূল্যের সাইট। এটি সরকারি সাইট নয়; তথ্য সরকারি ওয়েবসাইট ও সংবাদপত্র থেকে নেওয়া।
   <div class="links"><a href="/?for=work">বিদেশে কাজ</a><a href="/porashona/">বিদেশে পড়াশোনা</a><a href="/desh/">সব দেশের খরচ</a><a href="/agency/">এজেন্সি যাচাই</a><a href="/dalal-chenar-upay/">দালাল চেনার উপায়</a><a href="/about/">আমাদের কথা</a><a href="/privacy/">গোপনীয়তা</a></div>
 </div></footer>
-<script src="/assets/page.js?v=1" defer></script>
+<script src="/assets/page.js?v=2" defer></script>
 </body>
 </html>
 `;
@@ -304,7 +304,7 @@ function studyPage(c){
   const fl = c.flag ? '/' + c.flag.replace(/^(\.\.\/)+/, '') : '';
   let h = `<section class="hero"><h1>${fl ? `<img class="flag" src="${fl}" alt="" width="56">` : ''}${esc(c.name)}-এ পড়তে যেতে কত টাকা লাগে?</h1><p>${esc(c.en)} · ${esc(c.visa)} · যাচাই ${esc(S.META.checked)}</p></section>`;
   if(c.money) h += `<section class="answer study"><div class="k">ভিসার জন্য অ্যাকাউন্টে দেখাতে হয়</div><div class="big">${esc(c.money.big)}</div><div class="s">${esc(c.money.unit)}</div>${c.money.note ? `<div class="times">${esc(c.money.note)}</div>` : ''}</section>`;
-  if(c.rows) h += `<section class="card"><h2>মূল নিয়ম</h2><dl class="kv">${c.rows.map(([k, v]) => `<dt>${esc(k)}</dt><dd style="font-weight:600">${esc(v)}</dd>`).join('')}</dl></section>`;
+  if(c.rows) h += `<section class="card"><h2>মূল নিয়ম</h2><dl class="kv stack">${c.rows.map(([k, v]) => `<dt>${esc(k)}</dt><dd style="font-weight:600">${esc(v)}</dd>`).join('')}</dl></section>`;
   if(c.news && c.news.length) h += `<div class="warn"><b>নতুন পরিবর্তন:</b><ul style="margin:4px 0 0;padding-left:20px">${c.news.map(n => `<li>${esc(n)}</li>`).join('')}</ul></div>`;
   if(c.docs) h += `<section class="card"><h2>যেসব কাগজ লাগবে</h2><ol class="steps">${c.docs.map(([k, v]) => `<li><b>${esc(k)}</b><span>${esc(v)}</span></li>`).join('')}</ol></section>`;
   const flags = (S.FLAGS || []).filter(f => f.hi).slice(0, 4);
