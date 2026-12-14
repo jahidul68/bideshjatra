@@ -88,7 +88,7 @@ ${noindex ? '<meta name="robots" content="noindex">\n' : ''}<link rel="canonical
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=2">
+<link rel="stylesheet" href="/assets/site.css?v=3">
 ${lds}
 </head>
 <body>
@@ -336,7 +336,7 @@ function aboutPage(){
   <p>প্রতি বছর লাখো বাংলাদেশি কাজ বা পড়াশোনার জন্য বিদেশে যান। অনেক পরিবার জমি বিক্রি করে বা ধার করে দালালকে সরকারি খরচের কয়েক গুণ টাকা দেন, কেউ কেউ সব হারান।</p>
   <p><b>দালাল নাকি?</b> একটি বিনামূল্যের ওয়েবসাইট, যেখানে টাকা দেওয়ার আগে সরকারি খরচ, এজেন্সির লাইসেন্স আর দালালের চেনা কৌশল সহজ বাংলায় মিলিয়ে নেওয়া যায়।</p>
   <p>এটি সরকারি সাইট নয়, কোনো এজেন্সি বা কনসালটেন্সির সঙ্গেও যুক্ত নয়। তথ্য সরকারি প্রজ্ঞাপন, BMET-এর এজেন্সি তালিকা ও সংবাদপত্র থেকে নেওয়া, প্রতিটি তথ্যের পাশে সূত্র দেওয়া থাকে। এজেন্সির তালিকা প্রতিদিন নিজে থেকে হালনাগাদ হয়।</p>
-  <p>কোনো তথ্য ভুল মনে হলে বা নতুন তথ্য দিতে চাইলে <a href="https://github.com/jahidul68/bideshjatra/issues" rel="noopener">এখানে জানান</a>।</p></section>`;
+  <p>কোনো তথ্য ভুল মনে হলে বা নতুন তথ্য দিতে চাইলে <a class="fblink" href="https://www.facebook.com/oye.jahidul.islam/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#1877f2"/><path fill="#fff" d="M13.4 19.5v-6h2l.3-2.4h-2.3V9.6c0-.7.2-1.2 1.2-1.2h1.2V6.3c-.2 0-1-.1-1.8-.1-1.8 0-3.1 1.1-3.1 3.2v1.8H9v2.4h2v6z"/></svg>Facebook-এ এখানে জানান</a>।</p></section>`;
   return page({url: '/about/', title: 'আমাদের কথা | দালাল নাকি?', desc: 'দালাল নাকি? বিদেশে কাজ ও পড়াশোনায় যাওয়ার আগে সরকারি তথ্য যাচাই করার বিনামূল্যের বাংলা ওয়েবসাইট।', h, crumbs: [['আমাদের কথা', '/about/']]});
 }
 function privacyPage(){
