@@ -1,5 +1,5 @@
-/* Snapshot of the official BMET agency list, taken 2026-12-14. Rows: [RL, name, status, expiry]. Rebuild with tools/update-agencies.ps1 */
-window.AGENCY_LIST = { date: "2026-12-14", rows: [
+/* Snapshot of the official BMET agency list, taken 2026-12-15. Rows: [RL, name, status, expiry]. Rebuild with tools/update-agencies.ps1 */
+window.AGENCY_LIST = { date: "2026-12-15", rows: [
 ["2058","Job Wheels","expired","2025-05-19"],
 ["1857","1 Plus Overseas Limited","active","2027-03-01"],
 ["2889","2PLUS OVERSEAS LTD","active","2029-02-07"],
@@ -112,7 +112,7 @@ window.AGENCY_LIST = { date: "2026-12-14", rows: [
 ["2342","AL HAFSA OVERSEAS","active","2029-02-22"],
 ["2877","AL HAMIM OVERSEAS LTD","active","2029-02-09"],
 ["2420","AL HANAKA OVERSEAS LTD","active","2029-04-10"],
-["1116","AL HARAMINE OVERSEAS","active","2026-12-31"],
+["1116","AL HARAMINE OVERSEAS","active","2029-12-31"],
 ["1639","AL HASHEM AIR INTERNATIONAL","active","2027-12-31"],
 ["1568","AL HERA OVERSEAS","suspended","2024-11-28"],
 ["2261","AL IKRAM OVERSEAS","expired","2026-08-12"],
@@ -312,7 +312,7 @@ window.AGENCY_LIST = { date: "2026-12-14", rows: [
 ["2625","ASBL OVERSEAS","expired","2026-10-02"],
 ["2986","ASHA GLOBAL SERVICES","active","2029-03-08"],
 ["2845","ASHIK AMIRA INTERNATIONAL","active","2029-02-01"],
-["1548","ASHOORA RECRUITING AGENCY","active","2027-12-04"],
+["1548","ASHOORA RECRUITING AGENCY","server locked","2027-12-04"],
 ["2904","ASHRAFUL INTERNATIONAL","active","2029-02-04"],
 ["2070","ASHUGANJ OVERSEAS LIMITED","active","2028-06-13"],
 ["2408","ASIAN ALSHARK RECRUITING AGENCY","active","2029-05-02"],
@@ -1001,7 +1001,7 @@ window.AGENCY_LIST = { date: "2026-12-14", rows: [
 ["2327","Kalihati Overseas","active","2029-02-15"],
 ["1317","Kashipur Overseas","active","2028-03-26"],
 ["0573","Kiswa Enterprise Ltd","active","2028-12-31"],
-["2657","Korotowa Asia Overseas","active","2028-12-08"],
+["2657","Korotowa Asia Overseas","active","2029-11-06"],
 ["0236","Kota Bangladesh Company Ltd.","cancelled","2027-08-29"],
 ["0233","Kushiara Trading International Ltd","active","2028-12-31"],
 ["0708","LABBAIK INTERNATIONAL","active","2028-12-31"],
