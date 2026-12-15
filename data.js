@@ -22,7 +22,7 @@
 window.APP_DATA = {
 
   META: {
-    lastUpdated: "2026-12-14",
+    lastUpdated: "2026-12-15",
     version: "0.2 (পরীক্ষামূলক)",
     // Put the public link here once hosted (used by the Share button)
     siteUrl: "https://dalalnaki.com",
@@ -683,6 +683,8 @@ window.APP_DATA = {
   // date = "YYYY-MM-DD". The app hides anything older than 30 days automatically.
   // Add a new item at the top each week or month: headline as printed, outlet, link. Do not paste article text.
   NEWS: [
+    { date: "2026-12-14", title: "Two arrested, seven others stranded in Russia after promised jobs ‘fail’", outlet: "বিডিনিউজ টোয়েন্টিফোর ডটকম", tag: "রাশিয়া",
+      url: "https://bdnews24.com/bangladesh/5u5czfr18j" },
     { date: "2026-12-13", title: "‘বৈধ চাহিদা’ থাকলে তিন দিনের মধ্যে মিলবে বিএমইটি ছাড়পত্র: প্রবাসী কল্যাণ প্রতিমন্ত্রী", outlet: "বিডিনিউজ টোয়েন্টিফোর ডটকম", tag: "নতুন নিয়ম",
       url: "https://bangla.bdnews24.com/bangladesh/ba7j14ime6" },
     { date: "2026-12-13", title: "টেকনাফে পৃথক অভিযানে মানব পাচারের শিকার ৬৭ জন উদ্ধার, আটক ৫", outlet: "আজকের পত্রিকা", tag: "মানবপাচার",
