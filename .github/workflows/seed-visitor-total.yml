@@ -1,0 +1,39 @@
+name: Seed all-time visitor total
+
+# One-off: adds up every daily visitor count since the counter started (6 Dec 2026)
+# and creates the all-time "total" counter with that number, so the site's
+# "total visitors" badge starts from the real history instead of zero.
+# If the total counter already exists, it is left alone.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/seed-visitor-total.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  seed:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Add up daily counts and create the total
+        run: |
+          set -u
+          API=https://abacus.jasoncameron.dev
+          NS=bideshjatra-jahid
+          today=$(TZ=Asia/Dhaka date +%F)
+          d=2026-12-01; sum=0
+          while [[ "$d" < "$today" || "$d" == "$today" ]]; do
+            v=$(curl -s "$API/get/$NS/d-$d" | jq -r '.value // 0' 2>/dev/null || echo 0)
+            [[ "$v" =~ ^[0-9]+$ ]] || v=0
+            echo "$d: $v"; sum=$((sum+v))
+            d=$(date -d "$d + 1 day" +%F); sleep 0.5
+          done
+          echo "Sum of daily counts: $sum"
+          echo "Total now: $(curl -s "$API/get/$NS/total")"
+          res=$(curl -s "$API/create/$NS/total?initializer=$sum")
+          echo "Create result: $(echo "$res" | jq -c 'del(.admin_key)' 2>/dev/null || echo "$res")"
+          echo "### Visitor total seeded with $sum" >> "$GITHUB_STEP_SUMMARY"
