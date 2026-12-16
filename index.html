@@ -1420,14 +1420,14 @@ function shareItem(kind, key){
       outlet: s ? s.title.split(' — ').pop() : '', url: siteBase() + '#' + key };
   }
   const n = (D.NEWS||[]).find(x => newsKey(x) === key); if(!n) return null;
-  return { kind, level: 'news', date: n.date, title: n.title, body: '', todo: T('বিদেশে কাজে যাওয়ার আগে এজেন্সি ও খরচ যাচাই করুন।','Before going abroad for work, check the agency and the cost.'),
+  return { kind, level: 'news', date: n.date, title: n.title, body: n.gist || '', todo: T('বিদেশে কাজে যাওয়ার আগে এজেন্সি ও খরচ যাচাই করুন।','Before going abroad for work, check the agency and the cost.'),
     outlet: n.outlet, url: n.url, site: siteBase() };
 }
 function doShare(how, it){
   const site = it.site || siteBase();
   if(how === 'fb'){ window.open('https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(it.url), '_blank', 'noopener'); return; }
   if(how === 'wa'){
-    const txt = it.kind === 'upd' ? `⚠️ ${it.title}\n\n${it.todo}\n\n${T('বিস্তারিত','Details')}: ${it.url}` : `📰 ${it.title} (${it.outlet})\n${it.url}\n\n${T('বিদেশে যাওয়ার আগে যাচাই করুন','Check before you go abroad')}: ${site}`;
+    const txt = it.kind === 'upd' ? `⚠️ ${it.title}\n\n${it.todo}\n\n${T('বিস্তারিত','Details')}: ${it.url}` : `📰 ${it.title} (${it.outlet})${it.body ? '\n\n' + it.body : ''}\n${it.url}\n\n${T('বিদেশে যাওয়ার আগে যাচাই করুন','Check before you go abroad')}: ${site}`;
     window.open('https://wa.me/?text=' + encodeURIComponent(txt), '_blank', 'noopener'); return;
   }
   makeCard(it);
@@ -1478,19 +1478,35 @@ async function makeCard(it){
   x.fillStyle = C.ink; x.font = `800 60px ${DISP}`;
   for(const l of wrapLines(x, it.title, tw, 4)){ x.fillText(l, P+10, y); y += 76; }
   y += 26;
+  // the todo box sits under the body; work out its height first so the body can use the rest
+  x.font = `600 33px ${BODY}`;
+  const tl = it.todo ? wrapLines(x, it.todo, tw - 50, 5) : [], bh = tl.length ? 70 + tl.length*48 : 0;
+  const bottom = H - 190 - 100;   // keep clear of the source line
   if(it.body){
-    x.fillStyle = C.ink; x.font = `500 34px ${BODY}`;
-    const room = Math.max(2, Math.floor((H - 190 - 330 - y) / 50));
-    for(const l of wrapLines(x, it.body, tw, Math.min(room, 9))){ x.fillText(l, P+10, y); y += 50; }
-    y += 16;
+    x.fillStyle = C.ink; x.font = `500 35px ${BODY}`;
+    const room = Math.max(2, Math.floor((bottom - (bh ? bh + 28 : 0) - y) / 52));
+    const max = Math.min(room, 9);
+    // when the summary is too long, drop whole sentences rather than cut one mid-way
+    let sents = String(it.body).split(/(?<=[।.!?])\s+/), text = it.body;
+    while(sents.length > 1 && wrapLines(x, text, tw, 99).length > max){ sents.pop(); text = sents.join(' '); }
+    for(const l of wrapLines(x, text, tw, max)){ x.fillText(l, P+10, y); y += 52; }
+    y += 22;
   }
   if(it.todo){
-    x.font = `600 33px ${BODY}`;
-    const tl = wrapLines(x, it.todo, tw - 50, 5), bh = 70 + tl.length*48;
     x.fillStyle = C.soft; x.beginPath(); x.roundRect(P+10, y, tw, bh, 20); x.fill();
     x.fillStyle = C.brand; x.font = `800 34px ${DISP}`; x.fillText(T('✅ আপনার করণীয়','✅ What to do'), P+34, y+20);
     x.fillStyle = C.ink; x.font = `600 33px ${BODY}`; let ty = y + 70;
     for(const l of tl){ x.fillText(l, P+34, ty); ty += 48; }
+    y += bh + 36;
+  }
+  // fill leftover space on a news card with quick checks instead of leaving it blank
+  if(it.kind === 'news' && bottom - y >= 58 + 2*48){
+    x.fillStyle = C.brand; x.font = `800 33px ${DISP}`; x.fillText(T('🔎 যাওয়ার আগে মিলিয়ে নিন','🔎 Check before you go'), P+10, y); y += 58;
+    x.fillStyle = C.ink; x.font = `500 31px ${BODY}`;
+    for(const t of EN ? ["Is the agency licensed (RL number)?", "Are the visa and job letter real?", 'Get a written contract before you pay', 'Never pay more than the official cost'] : ['এজেন্সির লাইসেন্স (আরএল নম্বর) আছে কি?', 'ভিসা ও নিয়োগপত্র আসল কি না?', 'টাকা দেওয়ার আগে লিখিত চুক্তি নিন', 'সরকার নির্ধারিত খরচের বেশি দেবেন না']){
+      if(y + 48 > bottom) break;
+      x.fillText('•  ' + t, P+20, y); y += 48;
+    }
   }
   // source line inside card bottom
   if(it.outlet){ x.fillStyle = C.muted; x.font = `500 28px ${BODY}`; x.fillText(T('খবর: ','News: ') + it.outlet, P+10, H-190-60); }
