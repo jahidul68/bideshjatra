@@ -9,6 +9,7 @@ on:
       - data.js
       - agencies.js
       - porashona/data-study.js
+      - porashona/data-study-en.js
       - tools/build-pages.js
       - tools/build-og.js
   schedule:

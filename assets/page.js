@@ -2,6 +2,7 @@
    "how much extra is the broker asking?" calculator, which can turn its answer into a picture to share. */
 (function(){
 var root = document.documentElement;
+var EN = root.lang === 'en';
 var BN = '০১২৩৪৫৬৭৮৯';
 var bnDigits = function(s){ return String(s).replace(/\d/g, function(d){ return BN[d]; }); };
 var bnNum = function(n){
@@ -26,10 +27,16 @@ if(tb){
   var isDark = function(){ return root.dataset.theme ? root.dataset.theme === 'dark' : mq.matches; };
   var MOON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 019.5 4a8 8 0 1010.5 10.5z"/></svg>';
   var SUN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
-  var paint = function(){ tb.innerHTML = isDark() ? SUN : MOON; tb.setAttribute('aria-label', isDark() ? 'লাইট মোড' : 'ডার্ক মোড'); };
+  var paint = function(){ tb.innerHTML = isDark() ? SUN : MOON; tb.setAttribute('aria-label', isDark() ? (EN ? 'Light mode' : 'লাইট মোড') : (EN ? 'Dark mode' : 'ডার্ক মোড')); };
   tb.onclick = function(){ root.dataset.theme = isDark() ? 'light' : 'dark'; try{ localStorage.setItem('theme', JSON.stringify(root.dataset.theme)); }catch(e){} paint(); };
   paint();
 }
+
+/* language link (study pages): remember the choice, like the EN button on the main site */
+document.addEventListener('click', function(e){
+  var a = e.target.closest && e.target.closest('.langb[data-lang]'); if(!a) return;
+  try{ localStorage.setItem('lang', JSON.stringify(a.dataset.lang)); }catch(err){}
+});
 
 /* share buttons: data-share="wa|fb|copy|more" */
 var pageUrl = (document.querySelector('link[rel=canonical]') || location).href;
@@ -39,7 +46,7 @@ function share(how, text, url){
   if(how === 'wa') location.href = 'https://wa.me/?text=' + encodeURIComponent(text + '\n' + url);
   else if(how === 'fb') window.open('https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(url), '_blank', 'noopener');
   else if(how === 'more' && navigator.share) navigator.share({title: document.title, text: text, url: url}).catch(function(){});
-  else { try{ navigator.clipboard.writeText(text + '\n' + url); flash('লিংক কপি হয়েছে'); }catch(e){ prompt('লিংক', url); } }
+  else { try{ navigator.clipboard.writeText(text + '\n' + url); flash(EN ? 'Link copied' : 'লিংক কপি হয়েছে'); }catch(e){ prompt(EN ? 'Link' : 'লিংক', url); } }
 }
 function flash(msg){
   var t = document.getElementById('flash');
@@ -52,7 +59,7 @@ document.addEventListener('click', function(e){
   var b = e.target.closest && e.target.closest('[data-share]'); if(!b) return;
   e.preventDefault(); share(b.dataset.share);
 });
-if(!navigator.share) document.querySelectorAll('[data-share=more]').forEach(function(b){ b.dataset.share = 'copy'; b.textContent = 'লিংক কপি'; });
+if(!navigator.share) document.querySelectorAll('[data-share=more]').forEach(function(b){ b.dataset.share = 'copy'; b.textContent = EN ? 'Copy link' : 'লিংক কপি'; });
 
 /* calculator */
 var calc = document.getElementById('calc'); if(!calc) return;

@@ -18,6 +18,9 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <script>try{var t=JSON.parse(localStorage.getItem("theme"));if(t==="dark"||t==="light")document.documentElement.dataset.theme=t;localStorage.setItem("track",JSON.stringify("study"))}catch(e){}</script>
+<script>try{var q=(location.search.match(/[?&]lang=(en|bn)\b/)||[])[1];if(q)localStorage.setItem("lang",JSON.stringify(q));if((q||JSON.parse(localStorage.getItem("lang")))==="en"){document.documentElement.lang="en";document.title="Study abroad — Dalal Naki?"}}catch(e){}</script>
+<link rel="alternate" hreflang="bn" href="https://dalalnaki.com/porashona/">
+<link rel="alternate" hreflang="en" href="https://dalalnaki.com/porashona/?lang=en">
 <link rel="icon" href="../icons/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../icons/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
@@ -294,6 +297,13 @@ body.wide .sw{max-width:1080px}
 .hero h1{font-size:clamp(25px,6.4vw,34px);line-height:1.22;text-wrap:pretty}
 .hero p{font-size:16px}
 
+/* language button (same as the work section) */
+.langb{height:42px;min-width:42px;padding:0 10px;border:0;border-radius:14px;background:var(--brand-soft);color:var(--brand);font-weight:800;font-size:15px;cursor:pointer;flex:none;letter-spacing:.02em}
+.langb:lang(bn){font-size:14.5px}
+html[lang="en"] .steps li::before{content:counter(s)}
+html[lang="en"] body{line-height:1.6}
+html[lang="en"] .mtab td.m{white-space:normal;min-width:7.5em}
+@media (max-width:345px){.sw a{font-size:15px;gap:6px;white-space:nowrap}}
 /* ===== QA fixes (Dec 2026): no clipped Bangla, no mid-word breaks, custom select arrow ===== */
 h1,h2,h3{line-height:1.3}
 .brand{overflow:visible;line-height:1.5;padding-block:2px}
@@ -342,6 +352,7 @@ select{-webkit-appearance:none;appearance:none;background-image:var(--chev)!impo
     <button class="back" id="back" aria-label="পেছনে যান" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
     <a class="brand" href="./" aria-label="দালাল নাকি? বিদেশে পড়াশোনা, এই অংশের শুরু">দালাল নাকি<span class="q" aria-hidden="true">?</span><small>বিদেশে পড়াশোনা</small></a>
     <a class="trackb" href="../kaj/" aria-label="শ্রমিকদের অংশ: বিদেশে কাজ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 012-2h4a2 2 0 012 2v2M3 13h18"/></svg><span>কাজ</span></a>
+    <button class="langb" id="langb" type="button" lang="en" aria-label="Read in English">EN</button>
     <button class="themeb" id="themeb" type="button" aria-label="ডার্ক মোড চালু করুন" title="ডার্ক / লাইট">
       <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 019.5 4a8 8 0 1010.5 10.5z"/></svg>
       <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
@@ -356,11 +367,30 @@ select{-webkit-appearance:none;appearance:none;background-image:var(--chev)!impo
 <div class="visitors" id="visitors" hidden>মোট <b id="vcount">০</b> জন ভিজিট করেছেন</div>
 
 <script src="data-study.js"></script>
+<script>if(document.documentElement.lang==="en")document.write('<script src="data-study-en.js"><\/script>')</script>
 <script>
 (function(){
-const D = window.STUDY_DATA, view = document.getElementById('view'), backBtn = document.getElementById('back');
+/* language: Bangla by default, English when chosen (EN button or ?lang=en), same stored choice as the work section.
+   Interface text: T('বাংলা', 'English') where it is used. Data text: data-study-en.js maps each Bangla text of
+   data-study.js to English; anything missing stays in Bangla (node tools/check-en.js lists it). */
+const EN = document.documentElement.lang === 'en';
+const T = (b, e) => EN ? e : b;
+function enOverlay(src, dict){
+  const miss = new Set();
+  const tr = v => {
+    if(typeof v !== 'string' || !/[\u0980-\u09FF]/.test(v)) return v;
+    if(Object.prototype.hasOwnProperty.call(dict, v)) return dict[v];
+    miss.add(v); return v;
+  };
+  const walk = v => Array.isArray(v) ? v.map(walk) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, walk(x)])) : tr(v);
+  const out = walk(src);
+  if(miss.size) console.info('English missing for', miss.size, 'text(s) in data-study.js:', [...miss]);
+  return out;
+}
+const D = EN && window.STUDY_DATA_EN ? enOverlay(window.STUDY_DATA, window.STUDY_DATA_EN) : window.STUDY_DATA;
+const view = document.getElementById('view'), backBtn = document.getElementById('back');
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const bn = n => String(n).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]);
+const bn = n => EN ? String(n) : String(n).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]);
 const store = { get(k){ try{ return JSON.parse(localStorage.getItem(k)) }catch(e){ return null } }, set(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)) }catch(e){} } };
 const I = {
   chev:'<path d="M9 6l6 6-6 6"/>',
@@ -374,36 +404,37 @@ const I = {
 };
 const ic = k => `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[k]}</svg>`;
 const arr = `<span class="arr">${ic('chev')}</span>`;
-const DRAFT = '<span class="tagd">যাচাই চলছে</span>';
+const DRAFT = `<span class="tagd">${T('যাচাই চলছে', 'Being checked')}</span>`;
 
 const hat = `<svg viewBox="0 0 120 100" aria-hidden="true"><rect x="8" y="58" width="74" height="34" rx="4" fill="var(--card)" stroke="var(--brand)" stroke-width="3"/><path d="M8 70h74" stroke="var(--brand)" stroke-width="3"/><circle cx="45" cy="80" r="5" fill="var(--brand)"/><path d="M50 30l40-16 26 12-40 16z" fill="var(--brand)"/><path d="M62 37v14c8 6 22 6 30 0V35" fill="none" stroke="var(--brand)" stroke-width="4"/><path d="M110 28v18" stroke="var(--stamp)" stroke-width="3"/><circle cx="110" cy="48" r="3" fill="var(--stamp)"/><g transform="rotate(-12 34 40)"><rect x="10" y="22" width="48" height="28" rx="3" fill="none" stroke="var(--stamp)" stroke-width="3"/><text x="34" y="41" text-anchor="middle" font-size="12" font-weight="800" fill="var(--stamp)" font-family="system-ui">VISA</text></g></svg>`;
 
 const POP = ['uk','ca','au','de','us','jp','my','fi','se','it'];
+const pageUrl = id => 'https://dalalnaki.com/porashona/' + (id ? id + '/' + (EN ? 'en/' : '') : EN ? '?lang=en' : '');
 const shareRow = (url, text) => `<div class="share2"><a class="wa" href="https://wa.me/?text=${encodeURIComponent(text + '\n' + url)}" target="_blank" rel="noopener">WhatsApp</a><a class="fb" href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}" target="_blank" rel="noopener">Facebook</a></div>`;
 function home(){
   const c = D.COUNTRIES;
   const pop = POP.map(id => c.find(x => x.id === id)).filter(Boolean);
   return `<section class="hero">
-    <div class="htxt"><span class="kick">বিদেশে পড়তে যাবেন?</span><h1>কনসালটেন্সিকে টাকা দেওয়ার আগে যাচাই করুন</h1></div>${hat}
-    <p>কোন দেশে ভিসার জন্য কত টাকা দেখাতে হয়, কী কাগজ লাগে, সরকারি ফি কত: এক জায়গায়, সরকারি লিংকসহ।</p>
-    <div class="hstats"><span>${bn(c.length)}টি দেশ</span><span>সরকারি সূত্রসহ</span><span>সম্পূর্ণ বিনামূল্যে</span></div>
+    <div class="htxt"><span class="kick">${T('বিদেশে পড়তে যাবেন?', 'Going abroad to study?')}</span><h1>${T('কনসালটেন্সিকে টাকা দেওয়ার আগে যাচাই করুন', 'Check before you pay a consultancy')}</h1></div>${hat}
+    <p>${T('কোন দেশে ভিসার জন্য কত টাকা দেখাতে হয়, কী কাগজ লাগে, সরকারি ফি কত: এক জায়গায়, সরকারি লিংকসহ।', 'How much money each country wants you to show for the visa, which papers you need and the official fees: all in one place, with government links.')}</p>
+    <div class="hstats"><span>${T(bn(c.length) + 'টি দেশ', c.length + ' countries')}</span><span>${T('সরকারি সূত্রসহ', 'Official sources')}</span><span>${T('সম্পূর্ণ বিনামূল্যে', 'Completely free')}</span></div>
   </section>
-  <div class="pchips" aria-label="জনপ্রিয় দেশ">${pop.map(x => `<a href="#c-${x.id}"><img src="${esc(x.flag)}" alt="" width="36" height="24"><span>${esc(x.name)}</span></a>`).join('')}</div>
+  <div class="pchips" aria-label="${T('জনপ্রিয় দেশ', 'Popular countries')}">${pop.map(x => `<a href="#c-${x.id}"><img src="${esc(x.flag)}" alt="" width="36" height="24"><span>${esc(x.name)}</span></a>`).join('')}</div>
   <div class="homegrid"><div>
-    <a class="cta" href="#flags"><span class="ic">${ic('alert')}</span><span><b>কনসালটেন্সি নাকি দালাল? ${bn(D.FLAGS.length)}টি লক্ষণ মিলিয়ে নিন</b><span>"১০০% ভিসা", "স্টেটমেন্ট ম্যানেজ করে দেব": যা শুনেছেন টিক দিন।</span></span>${arr}</a>
-    <section class="card" aria-labelledby="mt"><h2 id="mt">${ic('globe')}কোন দেশে কত টাকা দেখাতে হয়</h2>
-      <table class="mtab"><thead><tr><th>দেশ</th><th style="text-align:right">ভিসার জন্য দেখাতে হয়</th></tr></thead><tbody>
+    <a class="cta" href="#flags"><span class="ic">${ic('alert')}</span><span><b>${T(`কনসালটেন্সি নাকি দালাল? ${bn(D.FLAGS.length)}টি লক্ষণ মিলিয়ে নিন`, `Consultancy or broker? Check the ${D.FLAGS.length} warning signs`)}</b><span>${T('"১০০% ভিসা", "স্টেটমেন্ট ম্যানেজ করে দেব": যা শুনেছেন টিক দিন।', '"100% visa", "we\'ll manage the statement": tick what you have heard.')}</span></span>${arr}</a>
+    <section class="card" aria-labelledby="mt"><h2 id="mt">${ic('globe')}${T('কোন দেশে কত টাকা দেখাতে হয়', 'How much money each country wants to see')}</h2>
+      <table class="mtab"><thead><tr><th>${T('দেশ', 'Country')}</th><th style="text-align:right">${T('ভিসার জন্য দেখাতে হয়', 'To show for the visa')}</th></tr></thead><tbody>
       ${c.map(x => `<tr><td><a href="#c-${x.id}"><img src="${esc(x.flag)}" alt="" width="28" height="19"></a><a href="#c-${x.id}">${esc(x.name)}</a></td><td class="m"><a href="#c-${x.id}">${esc(x.short)}</a></td></tr>`).join('')}
       </tbody></table>
-      <p class="muted" style="margin:0;font-size:14.5px">সংখ্যাগুলো ভিসার জন্য দেখানোর সর্বনিম্ন থাকা-খাওয়ার টাকা; টিউশন আলাদা। দেশে চাপ দিয়ে পুরো তথ্য দেখুন।</p>
+      <p class="muted" style="margin:0;font-size:14.5px">${T('সংখ্যাগুলো ভিসার জন্য দেখানোর সর্বনিম্ন থাকা-খাওয়ার টাকা; টিউশন আলাদা। দেশে চাপ দিয়ে পুরো তথ্য দেখুন।', 'These are the minimum living-cost amounts to show for the visa; tuition is extra. Tap a country for the full details.')}</p>
     </section>
   </div><div>
-    <a class="cta blue" href="#steps"><span class="ic">${ic('list')}</span><span><b>ভর্তি থেকে ভিসা: ৭টি ধাপ</b><span>কোন কাজটা নিজে করবেন, কোথায় টাকা দেবেন।</span></span>${arr}</a>
-    <section class="card" aria-labelledby="ch"><h2 id="ch">${ic('globe')}দেশ বেছে নিন</h2>
+    <a class="cta blue" href="#steps"><span class="ic">${ic('list')}</span><span><b>${T(`ভর্তি থেকে ভিসা: ${bn(D.STEPS.length)}টি ধাপ`, `From admission to visa: ${D.STEPS.length} steps`)}</b><span>${T('কোন কাজটা নিজে করবেন, কোথায় টাকা দেবেন।', 'What to do yourself, and where to pay.')}</span></span>${arr}</a>
+    <section class="card" aria-labelledby="ch"><h2 id="ch">${ic('globe')}${T('দেশ বেছে নিন', 'Choose a country')}</h2>
       <div class="cgrid">${c.map(x => `<a class="cbtn" href="#c-${x.id}"><img src="${esc(x.flag)}" alt="" width="36" height="24"><b>${esc(x.name)}</b><small class="${x.light ? 'lt' : ''}">${esc(x.short)}</small></a>`).join('')}</div>
     </section>
-    <section class="card"><h2>বিদেশে পড়তে চায় এমন বন্ধুকে পাঠান</h2><p class="muted" style="margin:0">কনসালটেন্সির ফাঁদে পড়ার আগে একবার দেখে নিক।</p>${shareRow('https://dalalnaki.com/porashona/', 'বিদেশে পড়তে যাওয়ার আগে কনসালটেন্সির কথা যাচাই করুন, কোন দেশে কত টাকা লাগে দেখুন:')}</section>
-    <div class="draftnote">${ic('info')}<span>সব তথ্য সরকারি সাইটের সাথে মিলিয়ে নেওয়া হচ্ছে; "যাচাই চলছে" লেখা তথ্য এখনো সরকারি পাতায় দেখা হয়নি।</span></div>
+    <section class="card"><h2>${T('বিদেশে পড়তে চায় এমন বন্ধুকে পাঠান', 'Send this to a friend who wants to study abroad')}</h2><p class="muted" style="margin:0">${T('কনসালটেন্সির ফাঁদে পড়ার আগে একবার দেখে নিক।', 'Let them take a look before falling into a consultancy trap.')}</p>${shareRow(pageUrl(), T('বিদেশে পড়তে যাওয়ার আগে কনসালটেন্সির কথা যাচাই করুন, কোন দেশে কত টাকা লাগে দেখুন:', 'Before going abroad to study, check what the consultancy tells you and see how much each country really needs:'))}</section>
+    <div class="draftnote">${ic('info')}<span>${T('সব তথ্য সরকারি সাইটের সাথে মিলিয়ে নেওয়া হচ্ছে; "যাচাই চলছে" লেখা তথ্য এখনো সরকারি পাতায় দেখা হয়নি।', 'All information is being checked against government sites; anything marked "Being checked" has not yet been seen on an official page.')}</span></div>
   </div></div>`;
 }
 
@@ -413,43 +444,43 @@ function country(id){
   const done = store.get('sdocs-' + id) || [];
   const others = D.COUNTRIES.filter(x => x.id !== c.id && POP.includes(x.id)).slice(0, 8);
   return `<section class="chero"><div class="chead"><img src="${esc(c.flag)}" alt="" width="64" height="43"><div><h1>${esc(c.name)}</h1><div class="sub">${esc(c.visa)} · ${esc(c.who)}</div></div></div>
-    <div class="cmoney"><span class="lab">ভিসার জন্য অ্যাকাউন্টে দেখাতে হয়</span><span class="big">${esc(c.money.big)}</span><span class="unit">${esc(c.money.unit)}</span></div>
+    <div class="cmoney"><span class="lab">${T('ভিসার জন্য অ্যাকাউন্টে দেখাতে হয়', 'Money to show in your account for the visa')}</span><span class="big">${esc(c.money.big)}</span><span class="unit">${esc(c.money.unit)}</span></div>
     <p class="cnote">${esc(c.money.note)}</p>
-    <div class="cacts"><a href="#docs">কাগজের তালিকা</a><a href="#flags">দালালের লক্ষণ</a><a href="${esc(c.official)}" target="_blank" rel="noopener">সরকারি সাইট ↗</a></div>
+    <div class="cacts"><a href="#docs">${T('কাগজের তালিকা', 'Document list')}</a><a href="#flags">${T('দালালের লক্ষণ', 'Broker warning signs')}</a><a href="${esc(c.official)}" target="_blank" rel="noopener">${T('সরকারি সাইট', 'Official site')} ↗</a></div>
   </section>
-  ${c.light ? '<div class="draftnote">' + ic('info') + '<span>যুক্তরাষ্ট্রের অংশ সংক্ষেপে। প্রতিটি বিশ্ববিদ্যালয়ের নিয়ম ও খরচ আলাদা, তাই I-20 আর বিশ্ববিদ্যালয়ের সাইট দেখুন।</span></div>' : ''}
-  ${c.news.length ? `<div class="news"><b>${ic('bell')}নতুন নিয়ম</b><ul>${c.news.map(n => `<li>${esc(n)}</li>`).join('')}</ul></div>` : ''}
-  <h2 class="sh">মূল তথ্য এক নজরে</h2>
+  ${c.light ? '<div class="draftnote">' + ic('info') + '<span>' + T('যুক্তরাষ্ট্রের অংশ সংক্ষেপে। প্রতিটি বিশ্ববিদ্যালয়ের নিয়ম ও খরচ আলাদা, তাই I-20 আর বিশ্ববিদ্যালয়ের সাইট দেখুন।', 'The United States section is short. Every university has its own rules and costs, so check your I-20 and the university\'s site.') + '</span></div>' : ''}
+  ${c.news.length ? `<div class="news"><b>${ic('bell')}${T('নতুন নিয়ম', 'New rules')}</b><ul>${c.news.map(n => `<li>${esc(n)}</li>`).join('')}</ul></div>` : ''}
+  <h2 class="sh">${T('মূল তথ্য এক নজরে', 'Key facts at a glance')}</h2>
   <div class="ftiles">${c.rows.map((r, i) => `<div class="ft t${i % 4}"><span class="fl">${esc(r[0])}${r[2] === 'draft' ? DRAFT : ''}</span><p>${esc(r[1])}</p></div>`).join('')}</div>
-  <section class="card" id="docs"><h2>${ic('doc')}কাগজপত্রের তালিকা</h2>
+  <section class="card" id="docs"><h2>${ic('doc')}${T('কাগজপত্রের তালিকা', 'Document checklist')}</h2>
     <div class="prog" id="prog"></div>
     <ul class="check">${c.docs.map((d, i) => `<li class="${done.includes(i) ? 'done' : ''}"><input type="checkbox" id="d${i}" data-i="${i}" ${done.includes(i) ? 'checked' : ''}><label for="d${i}"><b>${esc(d[0])}</b>${d[1] ? `<span>${esc(d[1])}</span>` : ''}</label></li>`).join('')}</ul>
-    <p class="muted" style="margin:0;font-size:14.5px">টিক এই ফোনেই থাকে, কোথাও পাঠানো হয় না। পুরো তালিকা সরকারি সাইটে দেখুন।</p>
+    <p class="muted" style="margin:0;font-size:14.5px">${T('টিক এই ফোনেই থাকে, কোথাও পাঠানো হয় না। পুরো তালিকা সরকারি সাইটে দেখুন।', 'Your ticks stay on this phone and are not sent anywhere. See the full list on the official site.')}</p>
   </section>
-  <a class="btn wide" href="${esc(c.official)}" target="_blank" rel="noopener">${ic('link')}সরকারি সাইটে নিয়ম দেখুন</a>
-  <a class="cta" href="#flags"><span class="ic">${ic('alert')}</span><span><b>কনসালটেন্সি কী বলছে মিলিয়ে নিন</b><span>দালালের ${bn(D.FLAGS.length)}টি লক্ষণ</span></span>${arr}</a>
-  <section class="card"><h2>${ic('link')}তথ্য কোথা থেকে</h2>
-    <ul class="srcs">${c.src.map(s => `<li><a href="${esc(s[1])}" target="_blank" rel="noopener">${esc(s[0])}</a><span class="badge ${s[2] === 'official' ? 'b-of' : 'b-nw'}">${s[2] === 'official' ? 'সরকারি' : 'অন্য সূত্র'}</span></li>`).join('')}</ul>
-    <p class="muted" style="margin:0;font-size:14px">সর্বশেষ যাচাই: ${esc(D.META.checked)}</p>
+  <a class="btn wide" href="${esc(c.official)}" target="_blank" rel="noopener">${ic('link')}${T('সরকারি সাইটে নিয়ম দেখুন', 'See the rules on the official site')}</a>
+  <a class="cta" href="#flags"><span class="ic">${ic('alert')}</span><span><b>${T('কনসালটেন্সি কী বলছে মিলিয়ে নিন', 'Check what the consultancy is telling you')}</b><span>${T(`দালালের ${bn(D.FLAGS.length)}টি লক্ষণ`, `${D.FLAGS.length} signs of a broker`)}</span></span>${arr}</a>
+  <section class="card"><h2>${ic('link')}${T('তথ্য কোথা থেকে', 'Where this comes from')}</h2>
+    <ul class="srcs">${c.src.map(s => `<li><a href="${esc(s[1])}" target="_blank" rel="noopener">${esc(s[0])}</a><span class="badge ${s[2] === 'official' ? 'b-of' : 'b-nw'}">${s[2] === 'official' ? T('সরকারি', 'Official') : T('অন্য সূত্র', 'Other source')}</span></li>`).join('')}</ul>
+    <p class="muted" style="margin:0;font-size:14px">${T('সর্বশেষ যাচাই', 'Last checked')}: ${esc(D.META.checked)}</p>
   </section>
-  <h2 class="sh">অন্য দেশের সাথে তুলনা করুন</h2>
+  <h2 class="sh">${T('অন্য দেশের সাথে তুলনা করুন', 'Compare with other countries')}</h2>
   <div class="pchips">${others.map(x => `<a href="#c-${x.id}"><img src="${esc(x.flag)}" alt="" width="36" height="24"><span>${esc(x.name)}<small>${esc(x.short)}</small></span></a>`).join('')}</div>
-  <section class="card"><h2>${esc(c.name)}-এ পড়তে চায় এমন কাউকে পাঠান</h2>${shareRow('https://dalalnaki.com/porashona/' + c.id + '/', c.name + '-এ পড়তে যেতে আসলে কত টাকা লাগে, কনসালটেন্সির কথায় নয়, সরকারি তথ্যে দেখুন:')}</section>`;
+  <section class="card"><h2>${T(esc(c.name) + '-এ পড়তে চায় এমন কাউকে পাঠান', 'Send this to someone who wants to study in ' + esc(c.en))}</h2>${shareRow(pageUrl(c.id), T(c.name + '-এ পড়তে যেতে আসলে কত টাকা লাগে, কনসালটেন্সির কথায় নয়, সরকারি তথ্যে দেখুন:', 'What it really costs to study in ' + c.en + ', from official information, not a consultancy\'s word:'))}</section>`;
 }
 
 function flags(){
   const mine = store.get('sflags') || [];
-  return `<section class="phero red"><span class="pk">${bn(D.FLAGS.length)}টি লক্ষণ</span><h1>কনসালটেন্সি নাকি দালাল?</h1>
-  <p>ভালো কনসালটেন্সিও আছে। কিন্তু নিচের কথাগুলো শুনলে সাবধান হন। যা আপনাকে বলা হয়েছে, টিক দিন।</p></section>
-  <ul class="flags">${D.FLAGS.map((f, i) => `<li class="flag ${f.hi ? 'hi' : ''} ${mine.includes(i) ? 'hit' : ''}"><span class="fn">${bn(i + 1)}</span><h3>${esc(f.t)}</h3><p>${esc(f.d)}</p><label class="mine"><input type="checkbox" data-f="${i}" ${mine.includes(i) ? 'checked' : ''}>আমাকে এটা বলা হয়েছে</label></li>`).join('')}</ul>
+  return `<section class="phero red"><span class="pk">${T(bn(D.FLAGS.length) + 'টি লক্ষণ', D.FLAGS.length + ' warning signs')}</span><h1>${T('কনসালটেন্সি নাকি দালাল?', 'Consultancy or broker?')}</h1>
+  <p>${T('ভালো কনসালটেন্সিও আছে। কিন্তু নিচের কথাগুলো শুনলে সাবধান হন। যা আপনাকে বলা হয়েছে, টিক দিন।', 'There are good consultancies too. But be careful if you hear any of the things below. Tick what you have been told.')}</p></section>
+  <ul class="flags">${D.FLAGS.map((f, i) => `<li class="flag ${f.hi ? 'hi' : ''} ${mine.includes(i) ? 'hit' : ''}"><span class="fn">${bn(i + 1)}</span><h3>${esc(f.t)}</h3><p>${esc(f.d)}</p><label class="mine"><input type="checkbox" data-f="${i}" ${mine.includes(i) ? 'checked' : ''}>${T('আমাকে এটা বলা হয়েছে', 'I was told this')}</label></li>`).join('')}</ul>
   <div class="verdict" id="verdict" aria-live="polite"></div>`;
 }
 
 function steps(){
-  return `<section class="phero"><span class="pk">${bn(D.STEPS.length)}টি ধাপ</span><h1>ভর্তি থেকে ভিসা</h1><p>কোন কাজটা নিজে করবেন, কোথায় টাকা দেবেন। পাসওয়ার্ড আর টাকার রসিদ সবসময় নিজের কাছে রাখুন।</p></section>
+  return `<section class="phero"><span class="pk">${T(bn(D.STEPS.length) + 'টি ধাপ', D.STEPS.length + ' steps')}</span><h1>${T('ভর্তি থেকে ভিসা', 'From admission to visa')}</h1><p>${T('কোন কাজটা নিজে করবেন, কোথায় টাকা দেবেন। পাসওয়ার্ড আর টাকার রসিদ সবসময় নিজের কাছে রাখুন।', 'What to do yourself, and where to pay. Always keep your passwords and payment receipts with you.')}</p></section>
   <section class="card"><ol class="steps tl">${D.STEPS.map(s => `<li><div><b>${esc(s[0])}</b><span>${esc(s[1])}</span></div></li>`).join('')}</ol></section>
-  <a class="cta" href="#flags"><span class="ic">${ic('alert')}</span><span><b>দালালের ${bn(D.FLAGS.length)}টি লক্ষণ</b><span>যা শুনেছেন তা মিলিয়ে নিন</span></span>${arr}</a>
-  <a class="btn ghost" href="./">${ic('globe')}দেশ বেছে নিন</a>`;
+  <a class="cta" href="#flags"><span class="ic">${ic('alert')}</span><span><b>${T(`দালালের ${bn(D.FLAGS.length)}টি লক্ষণ`, `${D.FLAGS.length} signs of a broker`)}</b><span>${T('যা শুনেছেন তা মিলিয়ে নিন', 'Check what you have heard')}</span></span>${arr}</a>
+  <a class="btn ghost" href="./">${ic('globe')}${T('দেশ বেছে নিন', 'Choose a country')}</a>`;
 }
 
 function verdict(){
@@ -457,9 +488,9 @@ function verdict(){
   const mine = store.get('sflags') || [], hi = mine.filter(i => D.FLAGS[i] && D.FLAGS[i].hi).length;
   v.hidden = !mine.length;
   v.className = 'verdict' + (hi || mine.length >= 2 ? ' bad' : mine.length ? ' mid' : '');
-  v.textContent = !mine.length ? 'কোনোটা মেলেনি? ভালো। তবু টাকা দেওয়ার আগে বিশ্ববিদ্যালয়ে নিজে যাচাই করুন।'
-    : hi || mine.length >= 2 ? `${bn(mine.length)}টি লক্ষণ মিলেছে। এই কনসালটেন্সিকে আর টাকা দেবেন না; বিশ্ববিদ্যালয় ও সরকারি সাইটে নিজে যাচাই করুন।`
-    : '১টি লক্ষণ মিলেছে। সাবধান থাকুন, পরের ধাপের আগে নিজে যাচাই করুন।';
+  v.textContent = !mine.length ? T('কোনোটা মেলেনি? ভালো। তবু টাকা দেওয়ার আগে বিশ্ববিদ্যালয়ে নিজে যাচাই করুন।', 'None match? Good. Still, check with the university yourself before you pay.')
+    : hi || mine.length >= 2 ? T(`${bn(mine.length)}টি লক্ষণ মিলেছে। এই কনসালটেন্সিকে আর টাকা দেবেন না; বিশ্ববিদ্যালয় ও সরকারি সাইটে নিজে যাচাই করুন।`, `${mine.length} signs match. Don't pay this consultancy any more; check with the university and the official site yourself.`)
+    : T('১টি লক্ষণ মিলেছে। সাবধান থাকুন, পরের ধাপের আগে নিজে যাচাই করুন।', '1 sign matches. Be careful, and check for yourself before the next step.');
 }
 
 function route(){
@@ -473,12 +504,12 @@ function route(){
   document.body.classList.toggle('wide', isHome);
   backBtn.hidden = isHome;
   const t = h.startsWith('c-') && D.COUNTRIES.find(x => x.id === h.slice(2));
-  document.title = (t ? t.name + ' — ' : h === 'flags' ? 'কনসালটেন্সি নাকি দালাল? — ' : '') + 'বিদেশে পড়াশোনা — দালাল নাকি?';
+  document.title = (t ? t.name + ' — ' : h === 'flags' ? T('কনসালটেন্সি নাকি দালাল? — ', 'Consultancy or broker? — ') : '') + T('বিদেশে পড়াশোনা — দালাল নাকি?', 'Study abroad — Dalal Naki?');
   window.scrollTo(0, 0);
   if(t){
     const id = t.id, upd = () => {
       const b = [...view.querySelectorAll('.check input')], n = b.filter(x => x.checked).length;
-      document.getElementById('prog').textContent = `${bn(b.length)}টির মধ্যে ${bn(n)}টি তৈরি`;
+      document.getElementById('prog').textContent = T(`${bn(b.length)}টির মধ্যে ${bn(n)}টি তৈরি`, `${n} of ${b.length} ready`);
     };
     view.querySelectorAll('.check input').forEach(b => b.addEventListener('change', () => {
       b.closest('li').classList.toggle('done', b.checked);
@@ -500,16 +531,38 @@ backBtn.addEventListener('click', () => { history.pushState(null, '', location.p
 addEventListener('popstate', () => { if(!location.hash) route(); });
 addEventListener('hashchange', route);
 
-document.getElementById('foot').innerHTML = `<div>সর্বশেষ যাচাই: ${esc(D.META.checked)} · ${esc(D.META.version)}</div>
-  <div>এটি সরকারি সাইট নয়। নিয়ম ও ফি প্রায়ই বদলায়; আবেদনের আগে প্রতিটি দেশের সরকারি লিংকে মিলিয়ে নিন।</div>
-  <div><a href="../?choose">শুরুর পাতা</a> · <a href="../kaj/">বিদেশে কাজ</a> · <a href="/desh/">সব দেশের খরচ</a> · <a href="/privacy/">গোপনীয়তা</a></div>
+document.getElementById('foot').innerHTML = `<div>${T('সর্বশেষ যাচাই', 'Last checked')}: ${esc(D.META.checked)} · ${esc(D.META.version)}</div>
+  <div>${T('এটি সরকারি সাইট নয়। নিয়ম ও ফি প্রায়ই বদলায়; আবেদনের আগে প্রতিটি দেশের সরকারি লিংকে মিলিয়ে নিন।', 'This is not a government site. Rules and fees change often; check each country\'s official link before you apply.')}</div>
+  <div><a href="../?choose">${T('শুরুর পাতা', 'Start page')}</a> · <a href="../kaj/">${T('বিদেশে কাজ', 'Work abroad')}</a> · <a href="/desh/">${T('সব দেশের খরচ', 'Costs for every country')}</a> · <a href="/privacy/">${T('গোপনীয়তা', 'Privacy')}</a></div>
   <div>Built by Jahid using Claude</div>`;
 
+/* static text in the page frame */
+if(EN){
+  const q = (sel, f) => { const e = document.querySelector(sel); if(e) f(e); };
+  q('#back', e => e.setAttribute('aria-label', 'Go back'));
+  q('.brand', e => e.setAttribute('aria-label', 'Dalal Naki? Study abroad, start of this section'));
+  q('.sw', e => e.setAttribute('aria-label', 'Switch section'));
+  q('.sw .work span', e => e.textContent = 'Work abroad');
+  q('.sw .study span', e => e.textContent = 'Study abroad');
+  q('#visitors', e => e.innerHTML = '<b id="vcount">0</b> visits in total');
+  q('meta[name="description"]', e => e.content = 'Before going abroad to study, check the visa money, the documents and the consultancy traps. UK, Canada, Australia, Germany, Ireland, Italy, Japan, Korea, Malaysia, China and more: 19 countries.');
+}
+/* language switch: saves the choice and reloads, so the English text file is loaded once */
+(function(){
+  const b = document.getElementById('langb');
+  if(EN){ b.textContent = 'বাংলা'; b.lang = 'bn'; b.setAttribute('aria-label', 'বাংলায় পড়ুন'); }
+  b.addEventListener('click', () => {
+    store.set('lang', EN ? 'bn' : 'en');
+    const q = location.search.replace(/([?&])lang=(en|bn)\b&?/, '$1').replace(/[?&]$/, '');
+    history.replaceState(null, '', location.pathname + q + location.hash);
+    location.reload();
+  });
+})();
 /* dark / light: same switch and stored value as the worker section */
 (function(){
   const btn = document.getElementById('themeb'), root = document.documentElement, mq = matchMedia('(prefers-color-scheme: dark)');
   const isDark = () => root.dataset.theme ? root.dataset.theme === 'dark' : mq.matches;
-  function paint(){ const d = isDark(); root.classList.toggle('isdark', d); btn.setAttribute('aria-label', d ? 'লাইট মোড চালু করুন' : 'ডার্ক মোড চালু করুন'); document.querySelector('meta[name="theme-color"]').content = getComputedStyle(root).getPropertyValue('--card').trim() || (d ? '#14211b' : '#ffffff'); }
+  function paint(){ const d = isDark(); root.classList.toggle('isdark', d); btn.setAttribute('aria-label', d ? T('লাইট মোড চালু করুন', 'Turn on light mode') : T('ডার্ক মোড চালু করুন', 'Turn on dark mode')); document.querySelector('meta[name="theme-color"]').content = getComputedStyle(root).getPropertyValue('--card').trim() || (d ? '#14211b' : '#ffffff'); }
   btn.addEventListener('click', () => { root.dataset.theme = isDark() ? 'light' : 'dark'; store.set('theme', root.dataset.theme); paint(); });
   mq.addEventListener?.('change', paint); paint();
 })();

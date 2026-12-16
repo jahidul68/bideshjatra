@@ -8,7 +8,7 @@ const problems = [];
 
 // 1. Data files must load without errors.
 global.window = {};
-for (const f of ['data.js', 'data-en.js', 'agencies.js', 'map-geo.js', 'porashona/data-study.js']) {
+for (const f of ['data.js', 'data-en.js', 'agencies.js', 'map-geo.js', 'porashona/data-study.js', 'porashona/data-study-en.js']) {
   try { require(path.join(ROOT, f)); }
   catch (e) { problems.push(`${f}: does not load — ${e.message}`); }
 }

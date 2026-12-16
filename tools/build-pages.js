@@ -2,7 +2,7 @@
 //   /desh/                one page listing every work country
 //   /desh/<id>/           one page per work country (cost, rules, calculator)
 //   /agency/              agency search + A–Z, /agency/<letter>/ lists, /agency/<RL>/ one page per agency
-//   /porashona/<id>/      one page per study country
+//   /porashona/<id>/      one page per study country, and /porashona/<id>/en/ in English (text from porashona/data-study-en.js)
 //   /dalal-chenar-upay/   broker warning signs and myths
 //   /about/, /privacy/    about and privacy pages
 //   sitemap.xml
@@ -16,7 +16,13 @@ global.window = {};
 require(path.join(ROOT, 'data.js'));
 require(path.join(ROOT, 'agencies.js'));
 require(path.join(ROOT, 'porashona/data-study.js'));
+require(path.join(ROOT, 'porashona/data-study-en.js'));
 const D = window.APP_DATA, A = window.AGENCY_LIST, S = window.STUDY_DATA;
+// English study data: every Bangla text swapped for its English from data-study-en.js (missing ones stay Bangla)
+const SEN = window.STUDY_DATA_EN || {};
+const enS = v => Array.isArray(v) ? v.map(enS) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, enS(x)]))
+  : typeof v === 'string' && /[\u0980-\u09FF]/.test(v) && Object.prototype.hasOwnProperty.call(SEN, v) ? SEN[v] : v;
+const S_EN = enS(S);
 const SITE = 'https://dalalnaki.com';
 const OUT = [];   // files written, for the sitemap
 
@@ -55,25 +61,31 @@ function write(rel, html, sitemap = true){
 /* ---------- page frame ---------- */
 const SW_WORK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 012-2h4a2 2 0 012 2v2M3 13h18"/></svg>';
 const SW_STUDY = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5"/><path d="M22 9v6"/></svg>';
-function page({url, title, desc, h, share, image, crumbs = [], ld = [], noindex, study}){
+function page({url, title, desc, h, share, image, crumbs = [], ld = [], noindex, study, lang = 'bn', alt}){
   const canon = SITE + url;
+  const en = lang === 'en', L = (b, e) => en ? e : b;
+  // alt: the same page in the other language. A visitor who picked that language before is sent there at once.
+  const altTags = alt ? `<link rel="alternate" hreflang="${en ? 'en' : 'bn'}" href="${canon}">
+<link rel="alternate" hreflang="${en ? 'bn' : 'en'}" href="${SITE + alt}">
+<script>try{if(JSON.parse(localStorage.getItem("lang"))==="${en ? 'bn' : 'en'}")location.replace("${alt}"+location.hash)}catch(e){}</script>
+` : '';
   const img = image || SITE + '/og/site.jpg';
-  const bc = crumbs.length ? {'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:[['দালাল নাকি?','/'], ...crumbs].map(([n, u], i) => ({'@type':'ListItem',position:i + 1,name:n,item:SITE + u}))} : null;
+  const bc = crumbs.length ? {'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:[[L('দালাল নাকি?', 'Dalal Naki?'),'/'], ...crumbs].map(([n, u], i) => ({'@type':'ListItem',position:i + 1,name:n,item:SITE + u}))} : null;
   const lds = [bc, ...ld].filter(Boolean).map(o => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, '\\u003c')}</script>`).join('\n');
   return `<!doctype html>
-<html lang="bn">
+<html lang="${lang}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
 ${noindex ? '<meta name="robots" content="noindex">\n' : ''}<link rel="canonical" href="${canon}">
-<meta name="theme-color" content="#006a4e">
+${altTags}<meta name="theme-color" content="#006a4e">
 <meta property="og:type" content="article">
-<meta property="og:site_name" content="দালাল নাকি?">
-<meta property="og:locale" content="bn_BD">
+<meta property="og:site_name" content="${L('দালাল নাকি?', 'Dalal Naki?')}">
+<meta property="og:locale" content="${L('bn_BD', 'en_US')}">
 <meta property="og:url" content="${canon}">
-<meta property="og:title" content="${esc(title.replace(/ \| দালাল নাকি\?$/, ''))}">
+<meta property="og:title" content="${esc(title.replace(/ \| (দালাল নাকি|Dalal Naki)\?$/, ''))}">
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:image" content="${img}">
 <meta property="og:image:width" content="1200">
@@ -88,32 +100,35 @@ ${noindex ? '<meta name="robots" content="noindex">\n' : ''}<link rel="canonical
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=3">
+<link rel="stylesheet" href="/assets/site.css?v=4">
 ${lds}
 </head>
 <body>
 <header class="top"><div class="wrap">
   <a class="logo" href="/">দালাল নাকি<span class="q" aria-hidden="true">?</span></a>
-  <a class="tl" href="${study ? '/porashona/' : '/agency/'}">${study ? 'সব দেশ' : 'এজেন্সি যাচাই'}</a>
-  <button class="themeb" id="themeb" type="button" aria-label="ডার্ক মোড"></button>
+  <a class="tl" href="${study ? '/porashona/' + L('', '?lang=en') : '/agency/'}">${study ? L('সব দেশ', 'Countries') : 'এজেন্সি যাচাই'}</a>
+${alt ? `  <a class="langb" href="${alt}" data-lang="${L('en', 'bn')}" lang="${L('en', 'bn')}" aria-label="${L('Read in English', 'বাংলায় পড়ুন')}">${L('EN', 'বাংলা')}</a>
+` : ''}  <button class="themeb" id="themeb" type="button" aria-label="${L('ডার্ক মোড', 'Dark mode')}"></button>
 </div></header>
-<div class="wrap"><nav class="sw" aria-label="অংশ বদলান"><a class="work${study ? '' : ' on'}" href="/?for=work">${SW_WORK}<span>বিদেশে কাজ</span></a><a class="study${study ? ' on' : ''}" href="/porashona/">${SW_STUDY}<span>বিদেশে পড়াশোনা</span></a></nav></div>
+<div class="wrap"><nav class="sw" aria-label="${L('অংশ বদলান', 'Switch section')}"><a class="work${study ? '' : ' on'}" href="/?for=work${L('', '&lang=en')}">${SW_WORK}<span>${L('বিদেশে কাজ', 'Work abroad')}</span></a><a class="study${study ? ' on' : ''}" href="/porashona/${L('', '?lang=en')}">${SW_STUDY}<span>${L('বিদেশে পড়াশোনা', 'Study abroad')}</span></a></nav></div>
 <main class="wrap">
-${crumbs.length ? `<nav class="crumb" aria-label="অবস্থান"><a href="/">হোম</a>${crumbs.map(([n, u], i) => ' › ' + (i < crumbs.length - 1 ? `<a href="${u}">${esc(n)}</a>` : esc(n))).join('')}</nav>` : ''}
+${crumbs.length ? `<nav class="crumb" aria-label="${L('অবস্থান', 'You are here')}"><a href="/${L('', '?lang=en')}">${L('হোম', 'Home')}</a>${crumbs.map(([n, u], i) => ' › ' + (i < crumbs.length - 1 ? `<a href="${u}">${esc(n)}</a>` : esc(n))).join('')}</nav>` : ''}
 ${h}
 <div class="adslot" data-slot="bottom"></div>
 </main>
 <footer class="foot"><div class="wrap">
-  <b>দালাল নাকি?</b> বিদেশে কাজ বা পড়াশোনায় যাওয়ার আগে সরকারি তথ্য যাচাই করার বিনামূল্যের সাইট। এটি সরকারি সাইট নয়; তথ্য সরকারি ওয়েবসাইট ও সংবাদপত্র থেকে নেওয়া।
-  <div class="links"><a href="/?for=work">বিদেশে কাজ</a><a href="/porashona/">বিদেশে পড়াশোনা</a><a href="/desh/">সব দেশের খরচ</a><a href="/agency/">এজেন্সি যাচাই</a><a href="/dalal-chenar-upay/">দালাল চেনার উপায়</a><a href="/about/">আমাদের কথা</a><a href="/privacy/">গোপনীয়তা</a></div>
+  ${L(`<b>দালাল নাকি?</b> বিদেশে কাজ বা পড়াশোনায় যাওয়ার আগে সরকারি তথ্য যাচাই করার বিনামূল্যের সাইট। এটি সরকারি সাইট নয়; তথ্য সরকারি ওয়েবসাইট ও সংবাদপত্র থেকে নেওয়া।
+  <div class="links"><a href="/?for=work">বিদেশে কাজ</a><a href="/porashona/">বিদেশে পড়াশোনা</a><a href="/desh/">সব দেশের খরচ</a><a href="/agency/">এজেন্সি যাচাই</a><a href="/dalal-chenar-upay/">দালাল চেনার উপায়</a><a href="/about/">আমাদের কথা</a><a href="/privacy/">গোপনীয়তা</a></div>`,
+  `<b>Dalal Naki?</b> A free site for checking official information before going abroad to work or study. This is not a government site; the information comes from government websites and newspapers.
+  <div class="links"><a href="/?for=work&amp;lang=en">Work abroad</a><a href="/porashona/?lang=en">Study abroad</a><a href="/desh/">Costs by country (Bangla)</a><a href="/agency/">Agency check (Bangla)</a><a href="/about/">About (Bangla)</a><a href="/privacy/">Privacy (Bangla)</a></div>`)}
 </div></footer>
-<script src="/assets/page.js?v=2" defer></script>
+<script src="/assets/page.js?v=3" defer></script>
 </body>
 </html>
 `;
 }
-const shareBox = (label = 'এই পাতাটি পরিবার ও বন্ধুদের পাঠান') => `<section class="card"><h2>${label}</h2><p style="margin:0">একজন জানলে একটি পরিবার দালালের হাত থেকে বাঁচতে পারে।</p>
-  <div class="share"><a class="btn wa" href="#" data-share="wa">WhatsApp</a><a class="btn fb" href="#" data-share="fb">Facebook</a><a class="btn ghost" href="#" data-share="more">অন্য অ্যাপে</a><a class="btn ghost" href="#" data-share="copy">লিংক কপি</a></div></section>`;
+const shareBox = (label = 'এই পাতাটি পরিবার ও বন্ধুদের পাঠান', en) => `<section class="card"><h2>${label}</h2><p style="margin:0">${en ? 'When one person knows, a whole family can be saved from a broker.' : 'একজন জানলে একটি পরিবার দালালের হাত থেকে বাঁচতে পারে।'}</p>
+  <div class="share"><a class="btn wa" href="#" data-share="wa">WhatsApp</a><a class="btn fb" href="#" data-share="fb">Facebook</a><a class="btn ghost" href="#" data-share="more">${en ? 'Other apps' : 'অন্য অ্যাপে'}</a><a class="btn ghost" href="#" data-share="copy">${en ? 'Copy link' : 'লিংক কপি'}</a></div></section>`;
 
 /* ---------- work countries ---------- */
 const countryTitle = c => c.cap
@@ -298,25 +313,32 @@ function agencyLetter(l, rows, letters){
     h, crumbs: [['এজেন্সি যাচাই', '/agency/'], [l, url]], image: `${SITE}/og/agency.jpg`});
 }
 
-/* ---------- study countries ---------- */
-function studyPage(c){
-  const url = `/porashona/${c.id}/`;
+/* ---------- study countries (Bangla at /porashona/<id>/, English at /porashona/<id>/en/) ---------- */
+function studyPage(id, lang = 'bn'){
+  const en = lang === 'en', L = (b, e) => en ? e : b, SD = en ? S_EN : S;
+  const c = SD.COUNTRIES.find(x => x.id === id);
+  const bnUrl = `/porashona/${c.id}/`, enUrl = `${bnUrl}en/`, url = en ? enUrl : bnUrl;
+  const home = '/porashona/' + L('', '?lang=en');
   const fl = c.flag ? '/' + c.flag.replace(/^(\.\.\/)+/, '') : '';
-  let h = `<section class="hero"><h1>${fl ? `<img class="flag" src="${fl}" alt="" width="56">` : ''}${esc(c.name)}-এ পড়তে যেতে কত টাকা লাগে?</h1><p>${esc(c.en)} · ${esc(c.visa)} · যাচাই ${esc(S.META.checked)}</p></section>`;
-  if(c.money) h += `<section class="answer study"><div class="k">ভিসার জন্য অ্যাকাউন্টে দেখাতে হয়</div><div class="big">${esc(c.money.big)}</div><div class="s">${esc(c.money.unit)}</div>${c.money.note ? `<div class="times">${esc(c.money.note)}</div>` : ''}</section>`;
-  if(c.rows) h += `<section class="card"><h2>মূল নিয়ম</h2><dl class="kv stack">${c.rows.map(([k, v]) => `<dt>${esc(k)}</dt><dd style="font-weight:600">${esc(v)}</dd>`).join('')}</dl></section>`;
-  if(c.news && c.news.length) h += `<div class="warn"><b>নতুন পরিবর্তন:</b><ul style="margin:4px 0 0;padding-left:20px">${c.news.map(n => `<li>${esc(n)}</li>`).join('')}</ul></div>`;
-  if(c.docs) h += `<section class="card"><h2>যেসব কাগজ লাগবে</h2><ol class="steps">${c.docs.map(([k, v]) => `<li><b>${esc(k)}</b><span>${esc(v)}</span></li>`).join('')}</ol></section>`;
-  const flags = (S.FLAGS || []).filter(f => f.hi).slice(0, 4);
-  if(flags.length) h += `<section class="card"><h2>কনসালটেন্সি এসব বললে সাবধান</h2>${flags.map(f => `<div class="warn"><b>${esc(f.t)}</b><div>${esc(f.d)}</div></div>`).join('')}<p style="margin:8px 0 0"><a href="/porashona/#flags">সব লক্ষণ দেখুন ›</a></p></section>`;
-  if(c.official) h += `<a class="btn" href="${esc(c.official)}" target="_blank" rel="noopener" style="width:100%">সরকারি ভিসা পাতা: ${esc(c.who || c.en)}</a>`;
-  if(c.src) h += `<div class="src" style="margin-top:12px">সূত্র: ${c.src.map(([t, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`).join(' · ')}</div>`;
-  h += shareBox(`${c.name}-এ পড়তে চায় এমন কাউকে পাঠান`);
-  h += `<section class="card"><h2>অন্য দেশে পড়াশোনা</h2><div class="grid">${S.COUNTRIES.filter(x => x.id !== c.id).map(x => `<a href="/porashona/${x.id}/">${x.flag ? `<img src="/${x.flag.replace(/^(\.\.\/)+/, '')}" alt="" width="28" loading="lazy">` : ''}<span>${esc(x.name)}<small>${esc(x.short || '')}</small></span></a>`).join('')}</div></section>`;
-  return page({url, title: `${c.name}-এ পড়তে যেতে কত টাকা লাগে? স্টুডেন্ট ভিসা, ব্যাংক ব্যালেন্স ও কাগজ (${bnDigits(YEAR)}) | দালাল নাকি?`,
-    desc: `${c.name} (${c.en}) স্টুডেন্ট ভিসা: ${c.money ? c.money.big + ' ' + c.money.unit + '। ' : ''}ভিসা ফি, কাজের নিয়ম, কাগজপত্র আর কনসালটেন্সির ফাঁদ, বাংলায়।`,
-    h, share: `${c.name}-এ পড়তে যেতে আসলে কত টাকা লাগে, কনসালটেন্সির কথায় নয়, সরকারি তথ্যে দেখুন:`,
-    image: `${SITE}/og/study-${c.id}.jpg`, study: true, crumbs: [['বিদেশে পড়াশোনা', '/porashona/'], [c.name, url]]});
+  const year = L(bnDigits(YEAR), YEAR);
+  let h = `<section class="hero"><h1>${fl ? `<img class="flag" src="${fl}" alt="" width="56">` : ''}${L(`${esc(c.name)}-এ পড়তে যেতে কত টাকা লাগে?`, `How much does it cost to study in ${esc(c.en)}?`)}</h1><p>${L(esc(c.en) + ' · ', '')}${esc(c.visa)} · ${L('যাচাই', 'checked')} ${esc(SD.META.checked)}</p></section>`;
+  if(c.money) h += `<section class="answer study"><div class="k">${L('ভিসার জন্য অ্যাকাউন্টে দেখাতে হয়', 'Money to show in your account for the visa')}</div><div class="big">${esc(c.money.big)}</div><div class="s">${esc(c.money.unit)}</div>${c.money.note ? `<div class="times">${esc(c.money.note)}</div>` : ''}</section>`;
+  if(c.rows) h += `<section class="card"><h2>${L('মূল নিয়ম', 'Key rules')}</h2><dl class="kv stack">${c.rows.map(([k, v]) => `<dt>${esc(k)}</dt><dd style="font-weight:600">${esc(v)}</dd>`).join('')}</dl></section>`;
+  if(c.news && c.news.length) h += `<div class="warn"><b>${L('নতুন পরিবর্তন:', 'Recent changes:')}</b><ul style="margin:4px 0 0;padding-left:20px">${c.news.map(n => `<li>${esc(n)}</li>`).join('')}</ul></div>`;
+  if(c.docs) h += `<section class="card"><h2>${L('যেসব কাগজ লাগবে', 'Documents you need')}</h2><ol class="steps">${c.docs.map(([k, v]) => `<li><b>${esc(k)}</b><span>${esc(v)}</span></li>`).join('')}</ol></section>`;
+  const flags = (SD.FLAGS || []).filter(f => f.hi).slice(0, 4);
+  if(flags.length) h += `<section class="card"><h2>${L('কনসালটেন্সি এসব বললে সাবধান', 'Be careful if a consultancy says this')}</h2>${flags.map(f => `<div class="warn"><b>${esc(f.t)}</b><div>${esc(f.d)}</div></div>`).join('')}<p style="margin:8px 0 0"><a href="${home}#flags">${L('সব লক্ষণ দেখুন ›', 'See all the warning signs ›')}</a></p></section>`;
+  if(c.official) h += `<a class="btn" href="${esc(c.official)}" target="_blank" rel="noopener" style="width:100%">${L('সরকারি ভিসা পাতা', 'Official visa page')}: ${esc(c.who || c.en)}</a>`;
+  if(c.src) h += `<div class="src" style="margin-top:12px">${L('সূত্র', 'Sources')}: ${c.src.map(([t, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`).join(' · ')}</div>`;
+  h += shareBox(L(`${c.name}-এ পড়তে চায় এমন কাউকে পাঠান`, `Send this to someone who wants to study in ${c.en}`), en);
+  h += `<section class="card"><h2>${L('অন্য দেশে পড়াশোনা', 'Study in another country')}</h2><div class="grid">${SD.COUNTRIES.filter(x => x.id !== c.id).map(x => `<a href="/porashona/${x.id}/${L('', 'en/')}">${x.flag ? `<img src="/${x.flag.replace(/^(\.\.\/)+/, '')}" alt="" width="28" loading="lazy">` : ''}<span>${esc(x.name)}<small>${esc(x.short || '')}</small></span></a>`).join('')}</div></section>`;
+  return page({url, lang, alt: en ? bnUrl : enUrl,
+    title: L(`${c.name}-এ পড়তে যেতে কত টাকা লাগে? স্টুডেন্ট ভিসা, ব্যাংক ব্যালেন্স ও কাগজ (${year}) | দালাল নাকি?`,
+             `Studying in ${c.en}: student visa, bank balance and documents (${year}) | Dalal Naki?`),
+    desc: L(`${c.name} (${c.en}) স্টুডেন্ট ভিসা: ${c.money ? c.money.big + ' ' + c.money.unit + '। ' : ''}ভিসা ফি, কাজের নিয়ম, কাগজপত্র আর কনসালটেন্সির ফাঁদ, বাংলায়।`,
+            `${c.en} student visa for Bangladeshi students: ${c.money ? c.money.big + ' ' + c.money.unit + '. ' : ''}Visa fee, work rules, documents and consultancy traps.`),
+    h, share: L(`${c.name}-এ পড়তে যেতে আসলে কত টাকা লাগে, কনসালটেন্সির কথায় নয়, সরকারি তথ্যে দেখুন:`, `What it really costs to study in ${c.en}, from official information, not a consultancy's word:`),
+    image: `${SITE}/og/study-${c.id}.jpg`, study: true, crumbs: [[L('বিদেশে পড়াশোনা', 'Study abroad'), home], [c.name, url]]});
 }
 
 /* ---------- guides ---------- */
@@ -370,7 +392,7 @@ for(const r of A.rows){
 for(const d of fs.readdirSync(path.join(ROOT, 'agency'))){
   if(!keep.has(d) && fs.statSync(path.join(ROOT, 'agency', d)).isDirectory()) fs.rmSync(path.join(ROOT, 'agency', d), {recursive: true});
 }
-for(const c of S.COUNTRIES) write(`porashona/${c.id}`, studyPage(c));
+for(const c of S.COUNTRIES){ write(`porashona/${c.id}`, studyPage(c.id)); write(`porashona/${c.id}/en`, studyPage(c.id, 'en')); }
 write('dalal-chenar-upay', dalalPage());
 write('about', aboutPage());
 write('privacy', privacyPage());
