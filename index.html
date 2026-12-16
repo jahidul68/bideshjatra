@@ -1158,7 +1158,7 @@ select{-webkit-appearance:none;appearance:none;background-image:var(--chev)!impo
   <a href="#updates" data-tab="updates"><span class="ic" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 0112 0v5l2 2H4z"/><path d="M10 21h4"/></svg></span>আপডেট</a>
   <a href="#flags" data-tab="flags"><span class="ic" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.01"/></svg></span>সতর্কতা</a>
 </div></nav>
-<div class="visitors" id="visitors" hidden>আজ <b id="vcount">০</b> জন ভিজিট করেছেন</div>
+<div class="visitors" id="visitors" hidden>মোট <b id="vcount">০</b> জন ভিজিট করেছেন</div>
 <div class="toast" id="toast" hidden></div>
 
 <script>(function(){var v=Math.floor(Date.now()/600000);document.write('<script src="data.js?t='+v+'"><\/script><script src="agencies.js?t='+v+'"><\/script>'+(document.documentElement.lang==='en'?'<script src="data-en.js?t='+v+'"><\/script>':''))})()</script>
@@ -2450,12 +2450,12 @@ function fixDigits(root){
 }
 /* digits in results rendered later (RL check, country search) get the same fix */
 new MutationObserver(() => fixDigits(document.body)).observe(document.body, {childList:true, subtree:true});
-/* visitors today: one count per browser per Bangladesh day, via the free Abacus counter (no personal data sent) */
+/* total visitors (all time): one count per browser per Bangladesh day, via the free Abacus counter (no personal data sent) */
 (async function(){
   try{
     const day = bdToday();
     const seen = store.get('visited') === day;
-    const r = await fetch(`https://abacus.jasoncameron.dev/${seen ? 'get' : 'hit'}/bideshjatra-jahid/d-${day}`);
+    const r = await fetch(`https://abacus.jasoncameron.dev/${seen ? 'get' : 'hit'}/bideshjatra-jahid/total`);
     if(!r.ok) return;
     const v = (await r.json()).value;
     if(typeof v !== 'number') return;
@@ -2479,7 +2479,7 @@ if(EN){
   set('.navmore summary', 'More ▾');
   const more = {'#map':'From where, to where? (map)', '#check':'Signs of a broker scam', '#ledger':'Payment record and complaint letter', '#myths':'Myths and facts', '#risk':'Risks of the sea route', '#stats':'Statistics'};
   document.querySelectorAll('.navpanel a').forEach(a => { if(more[a.getAttribute('href')]) a.textContent = more[a.getAttribute('href')]; });
-  document.getElementById('visitors').innerHTML = '<b id="vcount">0</b> visits today';
+  document.getElementById('visitors').innerHTML = '<b id="vcount">0</b> visits in total';
   document.querySelector('meta[name="description"]').content = 'Before going abroad for work, check the official cost, the agency licence and the warning signs of a broker scam.';
 }
 /* language switch: saves the choice and reloads, so the English data file is loaded once */
