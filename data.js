@@ -22,7 +22,7 @@
 window.APP_DATA = {
 
   META: {
-    lastUpdated: "2026-12-15",
+    lastUpdated: "2026-12-16",
     version: "0.2 (পরীক্ষামূলক)",
     // Put the public link here once hosted (used by the Share button)
     siteUrl: "https://dalalnaki.com",
@@ -749,11 +749,7 @@ window.APP_DATA = {
     { date: "2026-11-18", title: "Govt to send 10,000 workers to Malaysia at almost no cost: Tarique", outlet: "দ্য বিজনেস স্ট্যান্ডার্ড", tag: "মালয়েশিয়া",
       url: "https://www.tbsnews.net/bangladesh/govt-send-10000-workers-malaysia-almost-no-cost-tarique-1606826" },
     { date: "2026-11-17", title: "চাকরির প্রলোভনে শ্রীলঙ্কায় বাংলাদেশিরা, অনিশ্চয়তায় বহু কর্মী", outlet: "খোলা কাগজ", tag: "শ্রীলঙ্কা",
-      url: "https://kholakagojbd.com/news/54490" },
-    { date: "2026-11-15", title: "চলতি মাসের শেষ দিকে মালয়েশিয়ায় কর্মী পাঠানো শুরু হবে : প্রবাসীকল্যাণ মন্ত্রী", outlet: "বাংলাদেশ প্রতিদিন", tag: "মালয়েশিয়া",
-      url: "https://www.bd-pratidin.com/national/2026/11/15/1326473" },
-    { date: "2026-11-15", title: "গ্রিসের ডিটেনশন ক্যাম্পে বন্দি বাংলাদেশিদের মানবেতর জীবন", outlet: "চ্যানেল আই অনলাইন", tag: "গ্রিস",
-      url: "https://www.channelionline.com/subhuman-living-conditions-bangladeshis-held-greek-detention-camps/" }
+      url: "https://kholakagojbd.com/news/54490" }
   ],
   NEWS_SEARCH_URL: "https://www.google.com/search?tbm=nws&tbs=qdr:m&q=%E0%A6%AC%E0%A6%BF%E0%A6%AE%E0%A6%BE%E0%A6%A8%E0%A6%AC%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%B0+%E0%A6%A6%E0%A6%BE%E0%A6%B2%E0%A6%BE%E0%A6%B2+%E0%A6%AA%E0%A7%8D%E0%A6%B0%E0%A6%A4%E0%A6%BE%E0%A6%B0%E0%A6%A3%E0%A6%BE",
 
