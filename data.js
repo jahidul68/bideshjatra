@@ -22,7 +22,7 @@
 window.APP_DATA = {
 
   META: {
-    lastUpdated: "2026-12-16",
+    lastUpdated: "2026-12-17",
     version: "0.2 (পরীক্ষামূলক)",
     // Put the public link here once hosted (used by the Share button)
     siteUrl: "https://dalalnaki.com",
@@ -685,6 +685,9 @@ window.APP_DATA = {
   // gist: our own 1-2 sentence Bangla summary (about 200 characters) of the key facts, shown on the photo card;
   //   put its English in data-en.js.
   NEWS: [
+    { date: "2026-12-16", title: "সার্বিয়ায় বাংলাদেশি শ্রমিক বাড়ছে, বাড়ছে প্রতারণার ঝুঁকিও", outlet: "বিডিনিউজ টোয়েন্টিফোর ডটকম", tag: "সার্বিয়া",
+      url: "https://bangla.bdnews24.com/probash/q5m6xuknbn",
+      gist: "সার্বিয়ায় বাংলাদেশিদের কাজের অনুমতি ২০২৪ সালে ৩০০-র কম থেকে ২০২৫ সালে ৯০০ ছাড়িয়েছে। দালালের দেওয়া কথামতো কাজ না পেয়ে অনেকে বড় ঋণে আটকে যাচ্ছেন, কেউ কেউ পাচারের শিকার হচ্ছেন।" },
     { date: "2026-12-14", title: "Two arrested, seven others stranded in Russia after promised jobs ‘fail’", outlet: "বিডিনিউজ টোয়েন্টিফোর ডটকম", tag: "রাশিয়া",
       url: "https://bdnews24.com/bangladesh/5u5czfr18j",
       gist: "কাজের কথা বলে কিউএন ওভারসিজের মাধ্যমে রাশিয়ায় যাওয়া ৯ কর্মী কাজ পাননি, ভিসাও নবায়ন হয়নি। ২ জন পুলিশের হাতে আটক, বাকি ৭ জন পরিত্যক্ত গ্যারেজে থাকছেন। প্রত্যেকে ৭.৫ থেকে ৯.৫ লাখ টাকা দিয়েছিলেন, বেশিরভাগই চড়া সুদে ঋণ করে।" },
