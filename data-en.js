@@ -545,5 +545,11 @@ window.APP_DATA_EN = {
   "অভিবাসী দিবসের অনুষ্ঠানে রাষ্ট্রপতি বিদেশে কর্মী নিয়োগে দালালদের দাপট কমানো, অভিবাসন খরচ কমানো ও বিদেশে কর্মীদের সুরক্ষার আহ্বান জানান। দূতাবাসের দুর্বল সেবারও সমালোচনা করেন।": "At the Migrants Day event, the President called for curbing middlemen in overseas recruitment, lowering migration costs and protecting workers abroad. He also criticised poor service at Bangladesh's missions.",
   "কাজ নিয়ে বিদেশ যেতে বাড়ছে খরচ ও ঋণের বোঝা": "Costs and debt rising for those going abroad for work",
   "অভিবাসন খরচ": "Migration cost",
-  "বিবিএস-আইএলও জরিপে বিদেশ যেতে একজন কর্মীর গড় খরচ প্রায় ৪ লাখ ১৭ হাজার টাকা; ৮১% পুরুষ কর্মী ঋণ নেন। প্রতারণার পর সালিশে খরচের মাত্র ১২–১৫% টাকা ফেরত মেলে।": "A BBS–ILO survey puts the average cost of going abroad for work at about Tk 417,000, and 81% of male workers borrow. After fraud, arbitration returns only 12–15% of the cost."
+  "বিবিএস-আইএলও জরিপে বিদেশ যেতে একজন কর্মীর গড় খরচ প্রায় ৪ লাখ ১৭ হাজার টাকা; ৮১% পুরুষ কর্মী ঋণ নেন। প্রতারণার পর সালিশে খরচের মাত্র ১২–১৫% টাকা ফেরত মেলে।": "A BBS–ILO survey puts the average cost of going abroad for work at about Tk 417,000, and 81% of male workers borrow. After fraud, arbitration returns only 12–15% of the cost.",
+  "এক কোটির বেশি প্রবাসীর জন্য চালু হচ্ছে ‘প্রবাসী কার্ড’: মাহদী আমিন": "'Probashi Card' coming for over 10 million expatriates: Mahdi Amin",
+  "প্রবাসী কার্ড": "Probashi Card",
+  "মাহদী আমিন জানিয়েছেন, এক কোটির বেশি প্রবাসীর জন্য ‘প্রবাসী কার্ড’ চালু হচ্ছে, যাতে তাঁদের পরিবার স্বাস্থ্য, শিক্ষা ও আইনি সহায়তা পায়। কবে থেকে চালু হবে, তা এখনো জানানো হয়নি।": "Mahdi Amin said a 'Probashi Card' is being launched for over 10 million expatriates, so their families get help with health, education and legal aid. No start date has been given yet.",
+  "বৈধভাবে বিদেশে গিয়ে প্রতারিত, দেশে ফিরেও মিলছে না বিচার": "Cheated after going abroad legally, and no justice after coming home",
+  "বিচার": "Justice",
+  "বিএমইটিতে দুই বছরে জমা পড়া ১১ হাজার ৬৫৫ অভিযোগের ৬৭ শতাংশের বেশি এখনো নিষ্পত্তি হয়নি। প্রতারিত কর্মীরা খরচের মাত্র ১২–১৫% ফেরত পান; অনেকে জানেনই না যে আদালতে মামলা করা যায়।": "More than 67% of the 11,655 complaints filed with BMET over two years are still unresolved. Cheated workers get back only 12–15% of their costs, and many don't know they can go to court."
 };
