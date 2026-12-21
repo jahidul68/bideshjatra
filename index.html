@@ -2187,7 +2187,7 @@ function foot(){
   const used = Object.values(D.SOURCES);
   return `<div>${T('সর্বশেষ হালনাগাদ','Last updated')}: ${esc(bnDigits(D.META.lastUpdated))} · ${T('সংস্করণ','version')} ${esc(D.META.version)}</div>
     <div>${T('এটি সরকারি অ্যাপ নয়। তথ্য সংবাদপত্র ও সরকারি ওয়েবসাইট থেকে নেওয়া। সিদ্ধান্ত নেওয়ার আগে সরকারি অফিসে যাচাই করুন।','This is not a government app. Information comes from newspapers and government websites. Check with a government office before you decide.')}</div>
-    <div class="credit">Built by <a href="https://www.facebook.com/oye.jahidul.islam/" target="_blank" rel="noopener">Jahid</a> using Claude · <a href="https://www.facebook.com/oye.jahidul.islam/" target="_blank" rel="noopener">${T('যোগাযোগ','Contact')}</a> · <a href="mailto:jijahidul68@gmail.com">${T('ইমেইল','Email')}</a></div>
+    <div class="credit">Built by <a href="https://www.facebook.com/oye.jahidul.islam/" target="_blank" rel="noopener">Jahid</a> using Claude · <a href="https://www.facebook.com/oye.jahidul.islam/" target="_blank" rel="noopener">${T('যোগাযোগ','Contact')}</a></div><div class="credit">${T('ইমেইল','Email')}: <span style="user-select:all;overflow-wrap:anywhere">jijahidul68@gmail.com</span></div>
     <details><summary>${T('এই তথ্য কোথা থেকে নেওয়া? (খবর ও সরকারি লিংক)','Where does this information come from? (news and government links)')}</summary><ul>${used.map(s=>`<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a></li>`).join('')}</ul></details>`;
 }
 
