@@ -557,5 +557,19 @@ window.APP_DATA_EN = {
   "আমিরাতের শ্রম আইনে পরিবর্তনের ফলে বৈধ কারণ ছাড়া কাজে অনুপস্থিত বিদেশি কর্মীরা শর্তসাপেক্ষে আগের বা নতুন নিয়োগকর্তার কাছে কাজে ফিরতে পারবেন। ভুয়া কোম্পানি চালালে ২ লাখ থেকে ১০ লাখ দিরহাম জরিমানা।": "A change to UAE labour law lets foreign workers who were absent without a valid reason return, under conditions, to their old employer or a new one. Running fake companies can bring fines of 200,000 to 1 million dirhams.",
   "মানবপাচার-অভিবাসী চোরাচালানসহ সংশ্লিষ্ট অপরাধ নতুন আইনের আওতায় আনা হয়েছে": "Human trafficking, migrant smuggling and related crimes brought under a new law",
   "নতুন আইন": "New law",
-  "নতুন আইনে প্রথমবার মানবপাচার ও অভিবাসী চোরাচালানকে আলাদা অপরাধ ধরা হয়েছে। পাসপোর্ট-ভিসা জালিয়াতি ও প্রতারণা চক্রও এর আওতায় আসছে, জানিয়েছে স্বরাষ্ট্র মন্ত্রণালয়।": "A new law treats human trafficking and migrant smuggling as separate crimes for the first time. Passport and visa fraud and deception rings are also covered, the Home Ministry said."
+  "নতুন আইনে প্রথমবার মানবপাচার ও অভিবাসী চোরাচালানকে আলাদা অপরাধ ধরা হয়েছে। পাসপোর্ট-ভিসা জালিয়াতি ও প্রতারণা চক্রও এর আওতায় আসছে, জানিয়েছে স্বরাষ্ট্র মন্ত্রণালয়।": "A new law treats human trafficking and migrant smuggling as separate crimes for the first time. Passport and visa fraud and deception rings are also covered, the Home Ministry said.",
+  "থাইল্যান্ডের জনশূন্য দ্বীপে মিলল ১২২ অভিবাসী, তাঁদের ৮১ জন বাংলাদেশি": "81 Bangladeshis among 122 migrants found on uninhabited Thai island",
+  "বিদেশে কর্মী নিয়োগে দালালের দৌরাত্ম্য কমাতে ব্যবস্থা নেওয়ার আহ্বান রাষ্ট্রপতির": "President urges action to curb middlemen in overseas recruitment",
+  "কথামতো চাকরি না মেলায় রাশিয়ায় দুজন গ্রেপ্তার, আটকে আছেন আরও সাতজন": "Two arrested, seven others stranded in Russia after promised jobs ‘fail’",
+  "মঙ্গোলিয়ায় আটকে পড়া ৫৯ বাংলাদেশি কর্মীর প্রথম চারজন দেশে ফিরছেন": "First four of 59 stranded Bangladeshi workers due home from Mongolia",
+  "লিবিয়া থেকে ফিরলেন বৈধ কাগজহীন ১৭১ বাংলাদেশি": "171 undocumented Bangladeshis return from Libya",
+  "দক্ষ কর্মীরা অদক্ষদের চেয়ে দ্বিগুণ রেমিট্যান্স পাঠাতে পারেন: মন্ত্রী জাহিদ": "Skilled workers can remit twice as much as unskilled migrants: Minister Zahid",
+  "‘জীবিত ফিরব কি না জানি না’: মঙ্গোলিয়ায় বাংলাদেশি কর্মীদের সাহায্যের আকুতি": "‘Don’t know if we’ll return alive’: Bangladeshi workers in Mongolia cry out for help",
+  "বিক্রি, হাতবদল আর নির্যাতন": "Sold, traded and tortured",
+  "বিনা খরচে মালয়েশিয়া: প্রথম দলের ১১২ কর্মীর ১০৩ জন পৌঁছেছেন": "Cost-free migration to Malaysia: 103 of 112 workers in first batch arrive",
+  "বোয়েসেল-ডিএইচএলের বিনা খরচে কর্মী নিয়োগে এমডব্লিউএনের সমর্থন, অনিয়মের অভিযোগ তদন্তের দাবি": "MWN backs BOESL-DHL zero-cost recruitment, urges probe into alleged irregularities",
+  "প্রধানমন্ত্রীর উদ্বোধনে বিনা খরচে মালয়েশিয়া গেলেন ১১২ বাংলাদেশি কর্মী": "112 Bangladeshi workers leave for Malaysia at zero migration cost as PM launches scheme",
+  "অভিবাসী কর্মী: শোষণ শুরু হয় দেশেই": "Migrant workers: Exploitation begins at home",
+  "লটারিতে বাছাই ১১২ বাংলাদেশি কর্মী বিনা খরচে যাচ্ছেন মালয়েশিয়া": "112 Bangladeshi workers selected via lottery to depart for Malaysia at zero cost",
+  "লিবিয়া থেকে দেশে ফিরলেন ১৭৪ বাংলাদেশি": "174 Bangladeshis return home from Libya"
 };
