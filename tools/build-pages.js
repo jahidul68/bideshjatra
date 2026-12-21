@@ -118,9 +118,9 @@ ${h}
 </main>
 <footer class="foot"><div class="wrap">
   ${L(`<b>দালাল নাকি?</b> বিদেশে কাজ বা পড়াশোনায় যাওয়ার আগে সরকারি তথ্য যাচাই করার বিনামূল্যের সাইট। এটি সরকারি সাইট নয়; তথ্য সরকারি ওয়েবসাইট ও সংবাদপত্র থেকে নেওয়া।
-  <div class="links"><a href="/?for=work">বিদেশে কাজ</a><a href="/porashona/">বিদেশে পড়াশোনা</a><a href="/desh/">সব দেশের খরচ</a><a href="/agency/">এজেন্সি যাচাই</a><a href="/dalal-chenar-upay/">দালাল চেনার উপায়</a><a href="/about/">আমাদের কথা</a><a href="/privacy/">গোপনীয়তা</a><a href="https://www.facebook.com/oye.jahidul.islam/" target="_blank" rel="noopener">যোগাযোগ (Facebook)</a></div>`,
+  <div class="links"><a href="/?for=work">বিদেশে কাজ</a><a href="/porashona/">বিদেশে পড়াশোনা</a><a href="/desh/">সব দেশের খরচ</a><a href="/agency/">এজেন্সি যাচাই</a><a href="/dalal-chenar-upay/">দালাল চেনার উপায়</a><a href="/about/">আমাদের কথা</a><a href="/privacy/">গোপনীয়তা</a><a href="https://www.facebook.com/oye.jahidul.islam/" target="_blank" rel="noopener">যোগাযোগ (Facebook)</a><a href="mailto:jijahidul68@gmail.com">ইমেইল</a></div>`,
   `<b>Dalal Naki?</b> A free site for checking official information before going abroad to work or study. This is not a government site; the information comes from government websites and newspapers.
-  <div class="links"><a href="/?for=work&amp;lang=en">Work abroad</a><a href="/porashona/?lang=en">Study abroad</a><a href="/desh/">Costs by country (Bangla)</a><a href="/agency/">Agency check (Bangla)</a><a href="/about/">About (Bangla)</a><a href="/privacy/">Privacy (Bangla)</a><a href="https://www.facebook.com/oye.jahidul.islam/" target="_blank" rel="noopener">Contact (Facebook)</a></div>`)}
+  <div class="links"><a href="/?for=work&amp;lang=en">Work abroad</a><a href="/porashona/?lang=en">Study abroad</a><a href="/desh/">Costs by country (Bangla)</a><a href="/agency/">Agency check (Bangla)</a><a href="/about/">About (Bangla)</a><a href="/privacy/">Privacy (Bangla)</a><a href="https://www.facebook.com/oye.jahidul.islam/" target="_blank" rel="noopener">Contact (Facebook)</a><a href="mailto:jijahidul68@gmail.com">Email</a></div>`)}
 </div></footer>
 <script src="/assets/page.js?v=3" defer></script>
 </body>
@@ -358,7 +358,7 @@ function aboutPage(){
   <p>প্রতি বছর লাখো বাংলাদেশি কাজ বা পড়াশোনার জন্য বিদেশে যান। অনেক পরিবার জমি বিক্রি করে বা ধার করে দালালকে সরকারি খরচের কয়েক গুণ টাকা দেন, কেউ কেউ সব হারান।</p>
   <p><b>দালাল নাকি?</b> একটি বিনামূল্যের ওয়েবসাইট, যেখানে টাকা দেওয়ার আগে সরকারি খরচ, এজেন্সির লাইসেন্স আর দালালের চেনা কৌশল সহজ বাংলায় মিলিয়ে নেওয়া যায়।</p>
   <p>এটি সরকারি সাইট নয়, কোনো এজেন্সি বা কনসালটেন্সির সঙ্গেও যুক্ত নয়। তথ্য সরকারি প্রজ্ঞাপন, BMET-এর এজেন্সি তালিকা ও সংবাদপত্র থেকে নেওয়া, প্রতিটি তথ্যের পাশে সূত্র দেওয়া থাকে। এজেন্সির তালিকা প্রতিদিন নিজে থেকে হালনাগাদ হয়।</p>
-  <p>কোনো তথ্য ভুল মনে হলে বা নতুন তথ্য দিতে চাইলে <a class="fblink" href="https://www.facebook.com/oye.jahidul.islam/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#1877f2"/><path fill="#fff" d="M13.4 19.5v-6h2l.3-2.4h-2.3V9.6c0-.7.2-1.2 1.2-1.2h1.2V6.3c-.2 0-1-.1-1.8-.1-1.8 0-3.1 1.1-3.1 3.2v1.8H9v2.4h2v6z"/></svg>Facebook-এ এখানে জানান</a>।</p></section>`;
+  <p>কোনো তথ্য ভুল মনে হলে বা নতুন তথ্য দিতে চাইলে <a class="fblink" href="https://www.facebook.com/oye.jahidul.islam/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#1877f2"/><path fill="#fff" d="M13.4 19.5v-6h2l.3-2.4h-2.3V9.6c0-.7.2-1.2 1.2-1.2h1.2V6.3c-.2 0-1-.1-1.8-.1-1.8 0-3.1 1.1-3.1 3.2v1.8H9v2.4h2v6z"/></svg>Facebook-এ এখানে জানান</a>, অথবা <a href="mailto:jijahidul68@gmail.com">ইমেইল করুন</a>।</p></section>`;
   return page({url: '/about/', title: 'আমাদের কথা | দালাল নাকি?', desc: 'দালাল নাকি? বিদেশে কাজ ও পড়াশোনায় যাওয়ার আগে সরকারি তথ্য যাচাই করার বিনামূল্যের বাংলা ওয়েবসাইট।', h, crumbs: [['আমাদের কথা', '/about/']]});
 }
 function privacyPage(){
@@ -368,7 +368,7 @@ function privacyPage(){
   <p><b>মানচিত্রে উত্তর:</b> মানচিত্রে আপনি নিজে থেকে জেলা, দেশ বা খরচ জানালে তা নাম ছাড়া জমা হয় এবং সবার জন্য মোট সংখ্যা হিসেবে দেখানো হয়।</p>
   <p><b>ফন্ট:</b> বাংলা লেখা ঠিকভাবে দেখাতে Google Fonts থেকে ফন্ট আনা হয়, তাই Google আপনার IP ঠিকানা দেখতে পারে।</p>
   <p><b>বিজ্ঞাপন:</b> ভবিষ্যতে সাইট চালানোর খরচ মেটাতে বিজ্ঞাপন দেখানো হতে পারে। তখন বিজ্ঞাপনদাতা (যেমন Google AdSense) কুকি ব্যবহার করে আপনার আগ্রহ অনুযায়ী বিজ্ঞাপন দেখাতে পারে, এবং এই পাতা সেই অনুযায়ী হালনাগাদ করা হবে। রিক্রুটিং এজেন্সি বা ভিসা কনসালটেন্সির বিজ্ঞাপন আমরা দেখাব না।</p>
-  <p>প্রশ্ন থাকলে <a class="fblink" href="https://www.facebook.com/oye.jahidul.islam/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#1877f2"/><path fill="#fff" d="M13.4 19.5v-6h2l.3-2.4h-2.3V9.6c0-.7.2-1.2 1.2-1.2h1.2V6.3c-.2 0-1-.1-1.8-.1-1.8 0-3.1 1.1-3.1 3.2v1.8H9v2.4h2v6z"/></svg>Facebook-এ জানান</a>।</p></section>`;
+  <p>প্রশ্ন থাকলে <a class="fblink" href="https://www.facebook.com/oye.jahidul.islam/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#1877f2"/><path fill="#fff" d="M13.4 19.5v-6h2l.3-2.4h-2.3V9.6c0-.7.2-1.2 1.2-1.2h1.2V6.3c-.2 0-1-.1-1.8-.1-1.8 0-3.1 1.1-3.1 3.2v1.8H9v2.4h2v6z"/></svg>Facebook-এ জানান</a>, অথবা <a href="mailto:jijahidul68@gmail.com">ইমেইল করুন</a>।</p></section>`;
   return page({url: '/privacy/', title: 'গোপনীয়তা নীতি | দালাল নাকি?', desc: 'দালাল নাকি? সাইটে আপনার কোন তথ্য কোথায় থাকে।', h, crumbs: [['গোপনীয়তা', '/privacy/']]});
 }
 
