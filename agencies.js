@@ -1,5 +1,5 @@
-/* Snapshot of the official BMET agency list, taken 2026-12-21. Rows: [RL, name, status, expiry]. Rebuild with tools/update-agencies.ps1 */
-window.AGENCY_LIST = { date: "2026-12-21", rows: [
+/* Snapshot of the official BMET agency list, taken 2026-12-22. Rows: [RL, name, status, expiry]. Rebuild with tools/update-agencies.ps1 */
+window.AGENCY_LIST = { date: "2026-12-22", rows: [
 ["2058","Job Wheels","expired","2025-05-19"],
 ["1857","1 Plus Overseas Limited","active","2027-03-01"],
 ["2889","2PLUS OVERSEAS LTD","active","2029-02-07"],
@@ -1252,7 +1252,7 @@ window.AGENCY_LIST = { date: "2026-12-21", rows: [
 ["1915","M/S PANA AVIATION","suspended","2024-10-17"],
 ["0433","M/S PATRIOT INTERNATIONAL","active","2028-12-31"],
 ["2096","M/S PRITHILA INTERNATIONAL","active","2028-06-20"],
-["1190","M/S PROMA OVERSEAS","active","2026-12-31"],
+["1190","M/S PROMA OVERSEAS","active","2029-12-31"],
 ["0369","M/S Penguin International Ltd","active","2028-12-31"],
 ["1379","M/S QUADER ASSOCIATES","active","2029-01-11"],
 ["1533","M/S R R AIR INTERNATIONAL","active","2027-11-18"],
