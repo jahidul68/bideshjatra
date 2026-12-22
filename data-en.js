@@ -571,5 +571,9 @@ window.APP_DATA_EN = {
   "প্রধানমন্ত্রীর উদ্বোধনে বিনা খরচে মালয়েশিয়া গেলেন ১১২ বাংলাদেশি কর্মী": "112 Bangladeshi workers leave for Malaysia at zero migration cost as PM launches scheme",
   "অভিবাসী কর্মী: শোষণ শুরু হয় দেশেই": "Migrant workers: Exploitation begins at home",
   "লটারিতে বাছাই ১১২ বাংলাদেশি কর্মী বিনা খরচে যাচ্ছেন মালয়েশিয়া": "112 Bangladeshi workers selected via lottery to depart for Malaysia at zero cost",
-  "লিবিয়া থেকে দেশে ফিরলেন ১৭৪ বাংলাদেশি": "174 Bangladeshis return home from Libya"
+  "লিবিয়া থেকে দেশে ফিরলেন ১৭৪ বাংলাদেশি": "174 Bangladeshis return home from Libya",
+  "ভিয়েতনামের কারাগারে বন্দি শতাধিক বাংলাদেশি": "Over 100 Bangladeshis held in Vietnamese prisons",
+  "দালালের চাকরির প্রতিশ্রুতিতে জাল ভিসায় ভিয়েতনামে গিয়ে শতাধিক বাংলাদেশি সেখানকার কারাগারে আছেন। পরিবারগুলো দ্রুত ফেরত আনা ও দালালদের শাস্তির দাবি জানিয়েছে।": "More than 100 Bangladeshis who went to Vietnam on fake visas after brokers promised jobs are in Vietnamese prisons. Their families want them brought home quickly and the brokers punished.",
+  "জাপানে দক্ষ কর্মী পাঠাতে আইএম জাপানের সঙ্গে সমঝোতা স্মারক সই": "Bangladesh signs MoU with IM Japan to send skilled workers",
+  "জাপানে দক্ষ বাংলাদেশি কর্মীর কাজের সুযোগ বাড়াতে প্রবাসী কল্যাণ মন্ত্রণালয় ও বিএমইটি আইএম জাপানের সঙ্গে চুক্তি করেছে। কর্মীদের জাপানি ভাষা ও কাজের প্রশিক্ষণ দেওয়া হবে; কতজন বা কত খরচ, তা জানানো হয়নি।": "The expatriates' welfare ministry and BMET signed agreements with IM Japan to create more jobs in Japan for skilled Bangladeshi workers. Workers will be trained in Japanese and job skills; numbers and costs weren't announced."
 };
