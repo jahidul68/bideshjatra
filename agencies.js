@@ -1,5 +1,5 @@
-/* Snapshot of the official BMET agency list, taken 2026-12-22. Rows: [RL, name, status, expiry]. Rebuild with tools/update-agencies.ps1 */
-window.AGENCY_LIST = { date: "2026-12-22", rows: [
+/* Snapshot of the official BMET agency list, taken 2026-12-23. Rows: [RL, name, status, expiry]. Rebuild with tools/update-agencies.ps1 */
+window.AGENCY_LIST = { date: "2026-12-23", rows: [
 ["2058","Job Wheels","expired","2025-05-19"],
 ["1857","1 Plus Overseas Limited","active","2027-03-01"],
 ["2889","2PLUS OVERSEAS LTD","active","2029-02-07"],
@@ -214,7 +214,7 @@ window.AGENCY_LIST = { date: "2026-12-22", rows: [
 ["2881","AL-ISRA OVERSEAS LIMITED","active","2029-02-04"],
 ["0669","AL-JAHANGIR ESTABLISHMENT","active","2028-12-31"],
 ["0829","AL-KHALIJ INTERNATIONAL LTD.","active","2028-12-31"],
-["2334","AL-KHIDMAH OVERSEAS","expired","2026-02-22"],
+["2334","AL-KHIDMAH OVERSEAS","active","2029-02-21"],
 ["2256","AL-Khaled Overseas","active","2029-01-11"],
 ["0312","AL-MAHER INTERNATIONAL LTD","active","2028-12-31"],
 ["1478","AL-MAHIN OVERSEAS","active","2029-07-08"],
@@ -1713,7 +1713,7 @@ window.AGENCY_LIST = { date: "2026-12-22", rows: [
 ["0472","M/S. Royal Rose Overseas","active","2028-12-31"],
 ["1341","M/S. Runway International","active","2028-06-26"],
 ["1659","M/S. Rupali Trade International","active","2028-01-08"],
-["1161","M/S. Ruposhi Bangla Overseas","active","2026-12-31"],
+["1161","M/S. Ruposhi Bangla Overseas","active","2029-12-31"],
 ["0015","M/S. Rupsha Overseas Limited","active","2028-12-31"],
 ["0614","M/S. Russel Associates","cancelled","2009-12-31"],
 ["2825","M/S. S ELIAS OVERSEAS","active","2029-01-26"],
