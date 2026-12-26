@@ -586,5 +586,7 @@ window.APP_DATA_EN = {
   "মালয়েশিয়ার কেলান্তানে একটি হোটেল কক্ষ থেকে ১৯ বাংলাদেশিকে আটক করেছে পুলিশ। কম্বোডিয়ায় এক বছর কাজের পর তাঁরা প্রত্যেকে মালয়েশিয়ায় ঢুকে কাজ পেতে এক দালালকে ৭,৫০০ রিঙ্গিত দিয়েছিলেন।": "Police in Kelantan, Malaysia, detained 19 Bangladeshis in a hotel room. After a year working in Cambodia, each had paid an agent RM7,500 to get into Malaysia and find work.",
   "বঙ্গোপসাগরে মালয়েশিয়াগামী ট্রলারসহ উদ্ধার ২৪, আটক ২": "24 rescued from a Malaysia-bound trawler in the Bay of Bengal, 2 detained",
   "অবৈধ পথে মালয়েশিয়াগামী একটি ট্রলার থেকে বঙ্গোপসাগরে ২৪ জনকে উদ্ধার করেছে নৌবাহিনী। মানবপাচার চক্রের দুই সদস্যকে আটক করা হয়েছে।": "The Navy rescued 24 people from a trawler heading to Malaysia by an illegal sea route in the Bay of Bengal. Two members of a trafficking ring were detained.",
-  "কালের কণ্ঠ": "Kaler Kantho"
+  "কালের কণ্ঠ": "Kaler Kantho",
+  "ঝুঁকিপূর্ণ দেশে কাজে যেতে ছাড়পত্র পেলেন সাড়ে চার হাজারের বেশি কর্মী": "Over 4,500 cleared for jobs in risky destinations",
+  "৪ নভেম্বর থেকে ১২টি ঝুঁকিপূর্ণ দেশে যেতে মন্ত্রণালয়ের অনুমতি বাধ্যতামূলক হওয়ার পর ২৫ ডিসেম্বর পর্যন্ত ৪,৮৮১ জন ছাড়পত্র পেয়েছেন, সবচেয়ে বেশি সার্বিয়ায় (২,১৬৯)। ইউক্রেনগামীদের যুদ্ধে অংশ না নেওয়ার লিখিত অঙ্গীকার দিতে হচ্ছে।": "Since ministry approval became mandatory for 12 risky countries on 4 November, 4,881 workers got clearance up to 25 December, most for Serbia (2,169). Workers going to Ukraine must promise in writing not to join the war."
 };

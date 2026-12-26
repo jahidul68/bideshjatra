@@ -22,7 +22,7 @@
 window.APP_DATA = {
 
   META: {
-    lastUpdated: "2026-12-25",
+    lastUpdated: "2026-12-26",
     version: "0.2 (পরীক্ষামূলক)",
     // Put the public link here once hosted (used by the Share button)
     siteUrl: "https://dalalnaki.com",
@@ -687,6 +687,9 @@ window.APP_DATA = {
   // gist: our own 1-2 sentence Bangla summary (about 200 characters) of the key facts, shown on the photo card;
   //   put its English in data-en.js.
   NEWS: [
+    { date: "2026-12-26", title: "ঝুঁকিপূর্ণ দেশে কাজে যেতে ছাড়পত্র পেলেন সাড়ে চার হাজারের বেশি কর্মী", outlet: "দ্য ডেইলি স্টার", tag: "নতুন নিয়ম",
+      url: "https://www.thedailystar.net/news/bangladesh/news/over-4500-cleared-jobs-risky-destinations-4369581",
+      gist: "৪ নভেম্বর থেকে ১২টি ঝুঁকিপূর্ণ দেশে যেতে মন্ত্রণালয়ের অনুমতি বাধ্যতামূলক হওয়ার পর ২৫ ডিসেম্বর পর্যন্ত ৪,৮৮১ জন ছাড়পত্র পেয়েছেন, সবচেয়ে বেশি সার্বিয়ায় (২,১৬৯)। ইউক্রেনগামীদের যুদ্ধে অংশ না নেওয়ার লিখিত অঙ্গীকার দিতে হচ্ছে।" },
     { date: "2026-12-24", title: "মালয়েশিয়ায় পাচারকারীর আস্তানা থেকে ১৯ বাংলাদেশি আটক", outlet: "বিডিনিউজ টোয়েন্টিফোর ডটকম", tag: "মালয়েশিয়া",
       url: "https://bangla.bdnews24.com/probash/1nsnr692o1",
       gist: "মালয়েশিয়ার কেলান্তানে একটি হোটেল কক্ষ থেকে ১৯ বাংলাদেশিকে আটক করেছে পুলিশ। কম্বোডিয়ায় এক বছর কাজের পর তাঁরা প্রত্যেকে মালয়েশিয়ায় ঢুকে কাজ পেতে এক দালালকে ৭,৫০০ রিঙ্গিত দিয়েছিলেন।" },
