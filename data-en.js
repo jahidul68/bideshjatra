@@ -588,5 +588,8 @@ window.APP_DATA_EN = {
   "অবৈধ পথে মালয়েশিয়াগামী একটি ট্রলার থেকে বঙ্গোপসাগরে ২৪ জনকে উদ্ধার করেছে নৌবাহিনী। মানবপাচার চক্রের দুই সদস্যকে আটক করা হয়েছে।": "The Navy rescued 24 people from a trawler heading to Malaysia by an illegal sea route in the Bay of Bengal. Two members of a trafficking ring were detained.",
   "কালের কণ্ঠ": "Kaler Kantho",
   "ঝুঁকিপূর্ণ দেশে কাজে যেতে ছাড়পত্র পেলেন সাড়ে চার হাজারের বেশি কর্মী": "Over 4,500 cleared for jobs in risky destinations",
-  "৪ নভেম্বর থেকে ১২টি ঝুঁকিপূর্ণ দেশে যেতে মন্ত্রণালয়ের অনুমতি বাধ্যতামূলক হওয়ার পর ২৫ ডিসেম্বর পর্যন্ত ৪,৮৮১ জন ছাড়পত্র পেয়েছেন, সবচেয়ে বেশি সার্বিয়ায় (২,১৬৯)। ইউক্রেনগামীদের যুদ্ধে অংশ না নেওয়ার লিখিত অঙ্গীকার দিতে হচ্ছে।": "Since ministry approval became mandatory for 12 risky countries on 4 November, 4,881 workers got clearance up to 25 December, most for Serbia (2,169). Workers going to Ukraine must promise in writing not to join the war."
+  "৪ নভেম্বর থেকে ১২টি ঝুঁকিপূর্ণ দেশে যেতে মন্ত্রণালয়ের অনুমতি বাধ্যতামূলক হওয়ার পর ২৫ ডিসেম্বর পর্যন্ত ৪,৮৮১ জন ছাড়পত্র পেয়েছেন, সবচেয়ে বেশি সার্বিয়ায় (২,১৬৯)। ইউক্রেনগামীদের যুদ্ধে অংশ না নেওয়ার লিখিত অঙ্গীকার দিতে হচ্ছে।": "Since ministry approval became mandatory for 12 risky countries on 4 November, 4,881 workers got clearance up to 25 December, most for Serbia (2,169). Workers going to Ukraine must promise in writing not to join the war.",
+  "বিনা খরচের অভিবাসন যাত্রায় ধীরগতি": "Zero-cost migration moving slowly",
+  "বিনা খরচে মালয়েশিয়া পাঠানোর প্রকল্পে এখন পর্যন্ত প্রায় ২১৪ জন গেছেন, অথচ প্রথম ধাপের লক্ষ্য ১০ হাজার। কর্মকর্তারা কড়া কাগজপত্র যাচাই আর ই-লটারি ও নিয়োগকর্তার সাক্ষাৎকারকে ধীরগতির কারণ বলছেন।": "About 214 workers have gone to Malaysia so far under the zero-cost scheme, against a first-phase target of 10,000. Officials blame strict document checks, e-lottery selection and employer interviews for the slow pace.",
+  "দৈনিক ইত্তেফাক": "The Daily Ittefaq"
 };
