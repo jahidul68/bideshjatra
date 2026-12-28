@@ -591,5 +591,7 @@ window.APP_DATA_EN = {
   "৪ নভেম্বর থেকে ১২টি ঝুঁকিপূর্ণ দেশে যেতে মন্ত্রণালয়ের অনুমতি বাধ্যতামূলক হওয়ার পর ২৫ ডিসেম্বর পর্যন্ত ৪,৮৮১ জন ছাড়পত্র পেয়েছেন, সবচেয়ে বেশি সার্বিয়ায় (২,১৬৯)। ইউক্রেনগামীদের যুদ্ধে অংশ না নেওয়ার লিখিত অঙ্গীকার দিতে হচ্ছে।": "Since ministry approval became mandatory for 12 risky countries on 4 November, 4,881 workers got clearance up to 25 December, most for Serbia (2,169). Workers going to Ukraine must promise in writing not to join the war.",
   "বিনা খরচের অভিবাসন যাত্রায় ধীরগতি": "Zero-cost migration moving slowly",
   "বিনা খরচে মালয়েশিয়া পাঠানোর প্রকল্পে এখন পর্যন্ত প্রায় ২১৪ জন গেছেন, অথচ প্রথম ধাপের লক্ষ্য ১০ হাজার। কর্মকর্তারা কড়া কাগজপত্র যাচাই আর ই-লটারি ও নিয়োগকর্তার সাক্ষাৎকারকে ধীরগতির কারণ বলছেন।": "About 214 workers have gone to Malaysia so far under the zero-cost scheme, against a first-phase target of 10,000. Officials blame strict document checks, e-lottery selection and employer interviews for the slow pace.",
-  "দৈনিক ইত্তেফাক": "The Daily Ittefaq"
+  "দৈনিক ইত্তেফাক": "The Daily Ittefaq",
+  "এক সপ্তাহে ৯ হাজার প্রবাসীকে ফেরত পাঠাল সৌদি": "Saudi Arabia sends 9,000 expatriates home in one week",
+  "১৭–২৩ ডিসেম্বর এক সপ্তাহে আবাসন, শ্রম ও সীমান্ত আইন ভাঙার অভিযোগে সৌদি আরব ৯,০৮৫ জন প্রবাসীকে ফেরত পাঠিয়েছে। আইন ভঙ্গকারীদের আশ্রয় বা কাজ দিলে ১৫ বছর পর্যন্ত কারাদণ্ড হতে পারে।": "In one week, 17–23 December, Saudi Arabia deported 9,085 expatriates for breaking residency, labour and border laws. Sheltering or employing violators can bring up to 15 years in prison."
 };
