@@ -1,5 +1,5 @@
-/* Snapshot of the official BMET agency list, taken 2026-12-28. Rows: [RL, name, status, expiry]. Rebuild with tools/update-agencies.ps1 */
-window.AGENCY_LIST = { date: "2026-12-28", rows: [
+/* Snapshot of the official BMET agency list, taken 2026-12-29. Rows: [RL, name, status, expiry]. Rebuild with tools/update-agencies.ps1 */
+window.AGENCY_LIST = { date: "2026-12-29", rows: [
 ["2058","Job Wheels","expired","2025-05-19"],
 ["1857","1 Plus Overseas Limited","active","2027-03-01"],
 ["2889","2PLUS OVERSEAS LTD","active","2029-02-07"],
@@ -298,7 +298,7 @@ window.AGENCY_LIST = { date: "2026-12-28", rows: [
 ["0783","ARABIAN SERVICES COMPANY","active","2028-12-31"],
 ["2600","ARCADE OVERSEAS","expired","2026-08-26"],
 ["2001","ARCO OVERSEAS LTD","active","2028-01-17"],
-["2654","ARHAN RECRUITING AGENCY","expired","2026-10-28"],
+["2654","ARHAN RECRUITING AGENCY","active","2029-10-28"],
 ["2726","ARIFEN ENTERPRISE","active","2027-03-14"],
 ["1944","ARIFUR RAHMAN EMPLOYMENT SERVICE","active","2027-11-07"],
 ["1459","ARISHA OVERSEAS","active","2029-07-10"],
@@ -355,7 +355,7 @@ window.AGENCY_LIST = { date: "2026-12-28", rows: [
 ["1714","Air Trade Manpower Services","active","2028-06-26"],
 ["0350","Akbar Enterprise","active","2028-12-31"],
 ["0620","Al AMIR INTERNATIONAL","active","2028-12-31"],
-["0471","Al Abloom International","server locked","2028-12-31"],
+["0471","Al Abloom International","active","2028-12-31"],
 ["2133","Al Aksa International","active","2028-08-28"],
 ["0420","Al Dushary Enterprise","active","2028-12-31"],
 ["2167","Al Enjaz Overseas Ltd.","active","2028-10-19"],
@@ -937,7 +937,7 @@ window.AGENCY_LIST = { date: "2026-12-28", rows: [
 ["2023","JM EMPLOYMENT SERVICES","active","2028-02-23"],
 ["1183","JOB BANK INTERNATIONAL","active","2031-12-31"],
 ["2463","JOB PLATFORM INTERNATIONAL LIMITED.","active","2029-05-23"],
-["1827","JOBA OVERSEAS LIMITED","expired","2026-11-25"],
+["1827","JOBA OVERSEAS LIMITED","active","2029-11-25"],
 ["1899","JOINPURE OVERSEAS LTD","active","2027-06-07"],
 ["0762","JOTI TRADE INTERNATIONAL","active","2028-12-31"],
 ["1648","JOYNOB JAFRIN INTERNATIONAL","active","2028-01-05"],
@@ -1038,7 +1038,7 @@ window.AGENCY_LIST = { date: "2026-12-28", rows: [
 ["1011","Life Line International","expired","2025-12-31"],
 ["0273","Liton Traders Int","cancelled","2027-08-29"],
 ["1870","Lixon Overseas","active","2027-03-13"],
-["2720","Logic Trade International","expired","2026-12-13"],
+["2720","Logic Trade International","active","2029-12-13"],
 ["0548","Lotus trading","active","2028-12-31"],
 ["0044","Lucky International","active","2028-12-31"],
 ["2170","Lulu Global Venture","active","2028-10-22"],
@@ -1212,7 +1212,7 @@ window.AGENCY_LIST = { date: "2026-12-28", rows: [
 ["0036","M/S LINK PERSONS INTERNATIONAL.","active","2028-12-31"],
 ["1261","M/S M. OVERSEAS","expired","2025-12-15"],
 ["0650","M/S MAB ASSOCIATES","active","2028-12-31"],
-["1175","M/S MAKKA OVEASEAS","expired","2026-12-25"],
+["1175","M/S MAKKA OVEASEAS","active","2029-12-25"],
 ["0826","M/S MAMOTA ASSOCIATES LIMITED","active","2028-12-31"],
 ["1756","M/S MANGROVE INTERNATIONAL","active","2028-12-14"],
 ["1497","M/S MANIKGONJ OVERSEAS","active","2029-08-01"],
@@ -2509,7 +2509,7 @@ window.AGENCY_LIST = { date: "2026-12-28", rows: [
 ["1491","SILVEE AND SINTHEE TRAVEL AGENCY LTD.","active","2029-08-29"],
 ["0008","SILVER LINE ASSOCIATE","active","2028-12-31"],
 ["1904","SIM TRADE INTERNATIONAL","active","2027-07-04"],
-["0681","SINAN INTERNATIONAL","server locked","2028-12-31"],
+["0681","SINAN INTERNATIONAL","active","2028-12-31"],
 ["2965","SINDABAD OVERSEAS","active","2029-02-24"],
 ["2363","SIRAJ TRADE INTERNATIONAL","active","2029-03-06"],
 ["2733","SIRAJGANJ OVERSEAS","active","2027-02-11"],
@@ -2673,7 +2673,7 @@ window.AGENCY_LIST = { date: "2026-12-28", rows: [
 ["0715","THE BAPPI ASSOCIATES LTD.","active","2028-12-31"],
 ["1609","THE BENGAL DREAM INTERNATIONAL","active","2027-12-12"],
 ["0909","THE DHAKA TRADE INTERNATIONAL","active","2028-12-31"],
-["2664","THE EUROPE ZONE","expired","2026-11-07"],
+["2664","THE EUROPE ZONE","active","2029-11-06"],
 ["2575","THE FACE OF EUROPE OVERSEAS","active","2029-08-12"],
 ["2939","THE FAITH INTERNATIONAL","active","2029-02-23"],
 ["1482","THE FENI OVERSEAS","active","2029-07-25"],
@@ -2866,6 +2866,6 @@ window.AGENCY_LIST = { date: "2026-12-28", rows: [
 ["0592","perfect international","active","2028-12-31"],
 ["2191","premiumoverseasltd","active","2028-11-02"],
 ["1949","suraya overseas","expired","2024-10-25"],
-["1077","universal overseas","active","2026-12-31"],
+["1077","universal overseas","active","2029-12-31"],
 ["2083","wellup Overseas","active","2028-06-25"]
 ] };
