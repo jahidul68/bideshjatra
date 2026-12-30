@@ -1,5 +1,5 @@
-/* Snapshot of the official BMET agency list, taken 2026-12-29. Rows: [RL, name, status, expiry]. Rebuild with tools/update-agencies.ps1 */
-window.AGENCY_LIST = { date: "2026-12-29", rows: [
+/* Snapshot of the official BMET agency list, taken 2026-12-30. Rows: [RL, name, status, expiry]. Rebuild with tools/update-agencies.ps1 */
+window.AGENCY_LIST = { date: "2026-12-30", rows: [
 ["2058","Job Wheels","expired","2025-05-19"],
 ["1857","1 Plus Overseas Limited","active","2027-03-01"],
 ["2889","2PLUS OVERSEAS LTD","active","2029-02-07"],
@@ -247,7 +247,7 @@ window.AGENCY_LIST = { date: "2026-12-29", rows: [
 ["0375","ALBEE INTERNATIONAL LTD","active","2028-12-31"],
 ["2280","ALFA OVERSEAS","active","2029-02-05"],
 ["0812","ALFINE TOURS & TRAVELS","active","2028-12-31"],
-["2640","ALI I OVERSEAS LTD.","expired","2026-10-08"],
+["2640","ALI I OVERSEAS LTD.","active","2029-10-07"],
 ["1974","ALIF MAJU INTERNATIONAL LTD","active","2027-12-30"],
 ["2262","ALIF MANPOWER SERVICES","active","2029-01-16"],
 ["0847","ALIF OVERSEAS","active","2028-12-31"],
@@ -1169,7 +1169,7 @@ window.AGENCY_LIST = { date: "2026-12-29", rows: [
 ["1623","M/S Global Business Brand","active","2027-12-12"],
 ["0042","M/S Gold Hunt International","active","2028-12-31"],
 ["1487","M/S H A M International Ltd","active","2029-07-25"],
-["1388","M/S H P OVERSEAS LTD","server locked","2029-01-09"],
+["1388","M/S H P OVERSEAS LTD","active","2029-01-09"],
 ["0365","M/S H.M Enterprise","active","2028-12-31"],
 ["2894","M/S HAKIM OVERSEAS","active","2029-02-16"],
 ["2843","M/S HAMDAN OVERSEAS","active","2029-01-26"],
@@ -1223,7 +1223,7 @@ window.AGENCY_LIST = { date: "2026-12-29", rows: [
 ["2107","M/S MAZOR INTERNATIONAL","active","2028-08-03"],
 ["1155","M/S MEGHNA TRADE INTERNATIONAL","suspended","2022-09-28"],
 ["0117","M/S METROPOLITAN INTERNATIONAL","active","2028-12-31"],
-["1152","M/S MID LINE INTERNATIONAL","active","2026-12-31"],
+["1152","M/S MID LINE INTERNATIONAL","active","2029-12-31"],
 ["2917","M/S MILKY OVERSEAS","active","2029-02-17"],
 ["1505","M/S MINHAZ OVERSEAS","active","2029-07-30"],
 ["1839","M/S MM HARAM INTERNATIONAL LTD.","active","2027-04-03"],
@@ -1977,7 +1977,7 @@ window.AGENCY_LIST = { date: "2026-12-29", rows: [
 ["2406","MTL OVERSEAS","expired","2026-04-04"],
 ["2333","MUBASHIRAH OVERSEAS","active","2029-02-12"],
 ["2399","MUEIN INTERNATIONAL.","expired","2026-08-09"],
-["0992","MUJIB TRAVELS AND TOURISM LTD (MTTL)","active","2026-12-31"],
+["0992","MUJIB TRAVELS AND TOURISM LTD (MTTL)","active","2029-12-31"],
 ["0800","MUKTIJODDHA PARIBAR UNNAYAN INTERNATIONAL LIMITED","active","2028-12-31"],
 ["1529","MULTILINK MANAGEMENT CONSULTANT","active","2027-11-14"],
 ["1282","MULTILINK MANPOWER RECRUITING SERVICE","active","2027-10-26"],
@@ -2417,7 +2417,7 @@ window.AGENCY_LIST = { date: "2026-12-29", rows: [
 ["1246","S.Munshi Overseas","active","2028-01-08"],
 ["0033","S.R.P INTERNATIONAL LTD.","active","2028-12-31"],
 ["0975","S.Rana Trading International","active","2028-12-31"],
-["1068","SAAD INTERNATIONAL LTD.","active","2026-12-31"],
+["1068","SAAD INTERNATIONAL LTD.","active","2029-12-31"],
 ["2009","SADEKA OVERSEAS","active","2028-03-05"],
 ["1229","SADIA ASSOCIATE LIMITED","active","2028-12-31"],
 ["0492","SADIA INTERNATIONAL","cancelled","2028-12-31"],
