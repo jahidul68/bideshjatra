@@ -1,5 +1,5 @@
-/* Snapshot of the official BMET agency list, taken 2027-01-01. Rows: [RL, name, status, expiry]. Rebuild with tools/update-agencies.ps1 */
-window.AGENCY_LIST = { date: "2027-01-01", rows: [
+/* Snapshot of the official BMET agency list, taken 2027-01-02. Rows: [RL, name, status, expiry]. Rebuild with tools/update-agencies.ps1 */
+window.AGENCY_LIST = { date: "2027-01-02", rows: [
 ["2058","Job Wheels","expired","2025-05-19"],
 ["1857","1 Plus Overseas Limited","active","2027-03-01"],
 ["2889","2PLUS OVERSEAS LTD","active","2029-02-07"],
@@ -900,7 +900,7 @@ window.AGENCY_LIST = { date: "2027-01-01", rows: [
 ["3016","J KHAN OVERSEAS","active","2029-04-11"],
 ["2754","J N L INTERNATIONAL","active","2027-02-19"],
 ["2523","J S M International","active","2029-06-25"],
-["2727","J S View International Limited","active","2027-01-01"],
+["2727","J S View International Limited","expired","2027-01-01"],
 ["2840","J. ALAM TRADE INTERNATIONAL","active","2029-02-01"],
 ["2136","J. F. S INTERNATIONAL","active","2028-08-28"],
 ["2478","J.A CHOWDHURY INTERNATIONAL LIMITED","active","2029-05-24"],
@@ -2028,7 +2028,7 @@ window.AGENCY_LIST = { date: "2027-01-01", rows: [
 ["0766","Millennium Air Services Ltd.","active","2028-12-31"],
 ["0686","Mir International","active","2028-12-31"],
 ["0916","Miraj Ent PVT","cancelled","2027-08-30"],
-["2708","Miraz & Mahir Overseas","active","2027-01-01"],
+["2708","Miraz & Mahir Overseas","expired","2027-01-01"],
 ["2174","Mishal Trade International","active","2028-10-22"],
 ["2698","Mithi Overseas","active","2029-11-19"],
 ["0438","Mithu Associates Ltd","active","2028-12-31"],
@@ -2175,7 +2175,7 @@ window.AGENCY_LIST = { date: "2027-01-01", rows: [
 ["1872","OMEGA RECRUITING AGENCY LTD","active","2027-03-15"],
 ["2391","OMITH OVERSEAS","active","2029-03-22"],
 ["1921","ONE POINT","active","2027-09-19"],
-["2666","ONUSHKA ORCHI INTERNATIONAL OVERSEAS","active","2027-01-01"],
+["2666","ONUSHKA ORCHI INTERNATIONAL OVERSEAS","expired","2027-01-01"],
 ["2946","OPI EMPLOYMENT SERVICES","active","2029-02-24"],
 ["0597","ORBIT CONSULTANT","active","2028-12-31"],
 ["0010","ORCHARD INTERNATIONAL","active","2028-12-31"],
@@ -2504,7 +2504,7 @@ window.AGENCY_LIST = { date: "2027-01-01", rows: [
 ["2943","SIFAT RECRUITING AGENCY","active","2029-02-22"],
 ["1801","SIGNATURE OVERSEAS","active","2029-07-01"],
 ["0413","SIKDER OVERSEAS","active","2028-12-31"],
-["2731","SILAS RECRUITMENT","active","2027-01-01"],
+["2731","SILAS RECRUITMENT","expired","2027-01-01"],
 ["2085","SILICON OVERSEAS LTD.","active","2028-07-25"],
 ["1491","SILVEE AND SINTHEE TRAVEL AGENCY LTD.","active","2029-08-29"],
 ["0008","SILVER LINE ASSOCIATE","active","2028-12-31"],
